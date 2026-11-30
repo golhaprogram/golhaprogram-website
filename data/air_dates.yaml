@@ -36,10 +36,15 @@ golhaye-rangarang:
     status: confirmed
     basis: "Amir: memorial for Abolhasan Saba: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاویدان نهاد», «بگریم خون که ناگه صبا رفت». Saba died the night before Friday 29 Azar 1336 (20 Dec 1957). 172 is the last program in our files with Saba playing. Not on our site."
     basis_fa: "در سوگ ابوالحسن صبا: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاوید نهاد». صبا شب جمعه ۲۹ آذر ۱۳۳۶ درگذشت."
-  - program: "209B"
-    date: "1338-01-01"            # 1959-03-21, Nowruz
+  - program: "205"
+    date: "1337-12"               # Esfand 1337, the run-up to Nowruz
     status: likely
-    basis: "Amir: 209 and 209B are spring/Nowruz programs (209 «نوبهار است بیا تا به چمن روی کنیم»; 209B has 7 spring words). The whole spring run is 205–212 (Amir): 205, 206 and 209 share «نوبهار است بیا تا به چمن روی کنیم», 212 «درخت غنچه برآورد و بلبلان مستند». The next Nowruz cluster is 224B/224C, a year later."
+    basis: "Amir: very spring-like, start of the spring run 205–212: «نوبهار است، بیا تا به چمن روی کنیم» and «آراسته باغ و بلبلان یکسره مست / یاران همه از نشاط گل باده به دست». Without this point the curve from 174 (Dey 1336) put it in Dey 1337. Esfand, with 209B in Farvardin, gives about a program every 7–10 days through Nowruz."
+    basis_fa: "آغاز برنامه‌های بهاری ۲۰۵ تا ۲۱۲: «نوبهار است، بیا تا به چمن روی کنیم» و «آراسته باغ و بلبلان یکسره مست». اسفند ۱۳۳۷، در آستانهٔ نوروز."
+  - program: "209B"
+    date: "1338-01"               # Farvardin 1338, Nowruz holidays
+    status: likely
+    basis: "Changed from 1 Farvardin to the month of Farvardin (Amir): with 205 in Esfand at a program every 7–10 days, 208 falls around Nowruz and 209/209B in Farvardin. Amir: 209 and 209B are spring/Nowruz programs (209 «نوبهار است بیا تا به چمن روی کنیم»; 209B has 7 spring words). The whole spring run is 205–212 (Amir): 205, 206 and 209 share «نوبهار است بیا تا به چمن روی کنیم», 212 «درخت غنچه برآورد و بلبلان مستند». The next Nowruz cluster is 224B/224C, a year later."
     basis_fa: "برنامه‌های ۲۰۵ تا ۲۱۲ بهاری‌اند («نوبهار است بیا تا به چمن روی کنیم»)؛ ۲۰۹ب برنامهٔ نوروز ۱۳۳۸."
   - program: "216"
     date: "1337"                  # 1958-03 to 1959-03
