@@ -8,6 +8,9 @@
 /rss/                 /programs/golhaye-rangarang/podcast.xml  301
 /  feed=podcast       /programs/golhaye-rangarang/podcast.xml  301
 /  feed=rss2          /programs/golhaye-rangarang/podcast.xml  301
+# Old WordPress category feed for Yek Shakhe Gol; that series has no feed of its own.
+/category/%DB%8C%DA%A9-%D8%B4%D8%A7%D8%AE%D9%87-%DA%AF%D9%84/feed/ /programs/golhaye-rangarang/podcast.xml 301
+/category/%DB%8C%DA%A9-%D8%B4%D8%A7%D8%AE%D9%87-%DA%AF%D9%84/feed /programs/golhaye-rangarang/podcast.xml 301
 # Artwork named in the old feed, for apps that haven't re-read a feed yet.
 # Points to the current show cover; temporary (302) because the cover's name
 # changes when params.podcast.artVersion is bumped.
@@ -328,6 +331,8 @@
 /dastgahs/* /dastgah/:splat 301
 /poets/%D8%BA%D9%84%D8%A7%D9%85%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86-%D8%B1%DB%8C%DB%8C%D8%B3/ /poets/%D8%BA%D9%84%D8%A7%D9%85%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86-%D8%B1%D8%A6%DB%8C%D8%B3/ 301
 /composers/%D8%B3%DB%8C%D8%AF%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ /composers/%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ 301
+/composers/%D8%B3%DB%8C%D8%AF%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D8%AF%DB%8C%D8%B9%D8%B2%D8%A7%D8%AF%D9%87/ /composers/%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D8%AF%DB%8C%D8%B9%D8%B2%D8%A7%D8%AF%D9%87/ 301
+/poets/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86-%D8%AC%D8%A7%D9%85%DB%8C/ /poets/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%AC%D8%A7%D9%85%DB%8C/ 301
 
 # Old WordPress monthly archives. Every post from these months was a
 # Golha-ye Rangarang program, so send them to that series.
