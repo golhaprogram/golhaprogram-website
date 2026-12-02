@@ -36,6 +36,11 @@ golhaye-rangarang:
     status: confirmed
     basis: "Amir: memorial for Abolhasan Saba: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاویدان نهاد», «بگریم خون که ناگه صبا رفت». Saba died the night before Friday 29 Azar 1336 (20 Dec 1957). 172 is the last program in our files with Saba playing. Not on our site."
     basis_fa: "در سوگ ابوالحسن صبا: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاوید نهاد». صبا شب جمعه ۲۹ آذر ۱۳۳۶ درگذشت."
+  - program: "204"
+    date: "1337-11-03"            # 1959-01-23, 13 Rajab 1378, Imam Ali's birthday
+    status: likely
+    basis: "Amir: religious program, probably for Imam Ali's birthday (13 Rajab 1378 = 3 Bahman 1337, 23 Jan 1959): «مولا منم اندر جهان، اندر مکان و لامکان», «پنهان نیم، من نور مولاناستم». Esfand 1337 holds only 15 Sha'ban (5 Esfand), so Bahman fits better before the spring run 205–212."
+    basis_fa: "برنامه‌ای در ستایش مولا علی («مولا منم اندر جهان، اندر مکان و لامکان»)، احتمالاً برای میلاد امام علی، ۱۳ رجب ۱۳۷۸ (۳ بهمن ۱۳۳۷)."
   - program: "205"
     date: "1337-12"               # Esfand 1337, the run-up to Nowruz
     status: likely
