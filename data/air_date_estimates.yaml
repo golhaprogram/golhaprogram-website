@@ -60,6 +60,11 @@
   gregorian: '1959-02-18'
   precision_days: 41
   fixed: false
+'204':
+  estimate: '1337-12-07'
+  gregorian: '1959-02-26'
+  precision_days: 28
+  fixed: false
 '205':
   estimate: '1337-12-15'
   gregorian: '1959-03-06'
