@@ -55,6 +55,10 @@
 #   nothing from 214-218, the programs before it; single poems recur in 227,
 #   227B, 232, 233, 241C and later. Like Azar 1338, it points to programs we
 #   lack or a longer, varying lag.
+#   Khordad 1338 p. 21: no match (only Maghrebi «من که در صورت خوبان همه او
+#   می‌بینم», in 457). Tir 1338: issue not found in IRDC.
+#   Mordad 1338 p. 21: only Molana's rubai «ای زندگی تن و توانم همه تو», which is
+#   in 225 and printed again in Esfand 1338: a recurring piece.
 #   Ordibehesht 1338 pp. 20-21: single poems only, each in a different program:
 #   «دل به سودای تو بستیم، خدا می‌داند» (215, also 236, 490), Varzi «یک روز در
 #   آغوش تو آرام گرفتم» (201), Eraqi «دل در گره زلف تو بستیم» (286), Rahi «ما
@@ -173,8 +177,8 @@ golhaye-rangarang:
   - program: "225"
     date: "1338-12"               # Esfand 1338 (upper bound)
     kind: released_by
-    status: likely
-    basis: "Radio Iran, Esfand 1338 (IRDC press archive, dated 1338/12/01, p. 21, «گل‌های رنگارنگ» verse page): «ای زندگی تن و توانم همه تو» and «دانی شب چیست؟ بشنو ای فرزانه», both in our 225. The verse pages print poems listeners asked for after hearing them, so 225 aired by Esfand 1338."
+    status: possible
+    basis: "Radio Iran, Esfand 1338 (IRDC press archive, dated 1338/12/01, p. 21, «گل‌های رنگارنگ» verse page): «ای زندگی تن و توانم همه تو» and «دانی شب چیست؟ بشنو ای فرزانه», both in our 225. The verse pages print poems listeners asked for after hearing them, so 225 aired by Esfand 1338. Weaker than it looks: the Mordad 1338 page already prints «ای زندگی تن و توانم همه تو», so that rubai was sung in an earlier program too, leaving one verse for 225. 226 (three verses) carries the date."
     basis_fa: "مجلهٔ رادیو ایران، اسفند ۱۳۳۸: دو رباعی این برنامه («ای زندگی تن و توانم همه تو» و «دانی شب چیست؟ بشنو ای فرزانه») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ پس این برنامه پیش از آن پخش شده بود."
   - program: "226"
     date: "1338-12"               # Esfand 1338
