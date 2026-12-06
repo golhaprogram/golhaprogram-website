@@ -39,6 +39,14 @@
 #   روز بازار گل و نسرین است» and Saadi's «… خاصه اکنون که بهار آمد و فروردین
 #   است»). Runi's poem is in none of our programs (Saadi's is in 427); see 264.
 #
+# - Radio Iran printed pages of verses from recent programs, by poet («گل‌های
+#   رنگارنگ», e.g. 25 Shahrivar 1337 p. 17, Azar 1338 p. 21), for listeners who
+#   wrote in asking for them (Amir). A single matching verse proves little: of
+#   the Azar 1338 page, only Eraqi «بود آیا که خرامان ز درم باز آیی» (231, est.
+#   Shahrivar 1339) and Rahi «آنقدر با آتش دل ساختم تا سوختم» (241B, est.
+#   Farvardin 1340) are in our files, and both programs are firmly later (219B is
+#   Azar 1338, 224B Nowruz 1339), so those poems were sung again. Use a page
+#   only when several verses point to the same program (190).
 # - Rangarang "Specials" (not on our site) carry titles on golha.co.uk:
 #   1 "Persian Gulf", 2 "yadegar", 3 "year 9", 4 "Extra Aref"
 #   (https://www.golha.co.uk/en/programme/598 to 601). Special 3 is a
@@ -78,14 +86,15 @@ golhaye-rangarang:
     basis: "Amir: memorial for Abolhasan Saba: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاویدان نهاد», «بگریم خون که ناگه صبا رفت». Saba died the night before Friday 29 Azar 1336 (20 Dec 1957). 172 is the last program in our files with Saba playing. Not on our site."
     basis_fa: "در سوگ ابوالحسن صبا: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاوید نهاد». صبا شب جمعه ۲۹ آذر ۱۳۳۶ درگذشت."
   - program: "190"
-    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date
-    status: possible
-    basis: "Radio Iran, 25 Shahrivar 1337 (IRDC press archive, p. 17, «گل‌های رنگارنگ»): a page of verses from several Rangarang programs, by poet. Five are in our 190: Amir Khosrow Dehlavi «بخدا که سینهٔ من بشکاف و دل برون کن», Zoghi Esfahani, Saadi «بخدا اگر به دردم بکشی که برنگردم», Kalim («کلیم همدانی» there, «کلیم کاشانی» in our file), and «سر کوی دوست عمری قدم از وفا زدم من» credited to «ایزد» (in our file under Kazem Rajavi Dilmaqani). Most other verses are in none of our programs, probably from the 180s-190s we lack. If the page shows programs of the month around the issue (as the Nowruz 1341 issue printed the coming Nowruz program), 190 aired around Shahrivar 1337; the estimate is Khordad 1337. Not a fixed point until we know what period these pages cover."
-    basis_fa: "مجلهٔ رادیو ایران، ۲۵ شهریور ۱۳۳۷: صفحه‌ای از شعرهای چند برنامهٔ گل‌های رنگارنگ. پنج شعر این برنامه در آن هست: «بخدا که سینهٔ من بشکاف» از امیرخسرو دهلوی، ذوقی اصفهانی، «بخدا اگر به دردم بکشی که برنگردم» از سعدی، کلیم و «سر کوی دوست عمری قدم از وفا زدم من»."
+    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, 25 Shahrivar 1337 (IRDC press archive, p. 17, «گل‌های رنگارنگ»): a page of verses from several Rangarang programs, by poet. Five are in our 190: Amir Khosrow Dehlavi «بخدا که سینهٔ من بشکاف و دل برون کن», Zoghi Esfahani, Saadi «بخدا اگر به دردم بکشی که برنگردم», Kalim («کلیم همدانی» there, «کلیم کاشانی» in our file), and «سر کوی دوست عمری قدم از وفا زدم من» credited to «ایزد» (in our file under Kazem Rajavi Dilmaqani). Most other verses are in none of our programs, probably from the 180s-190s we lack. Amir: listeners wrote to the magazine asking for poems they had heard, so the pages print poems after broadcast: 190 aired by Shahrivar 1337 (estimate: Khordad 1337)."
+    basis_fa: "مجلهٔ رادیو ایران، ۲۵ شهریور ۱۳۳۷: صفحه‌ای از شعرهای چند برنامهٔ گل‌های رنگارنگ که شنوندگان خواسته بودند. پنج شعر این برنامه در آن هست: «بخدا که سینهٔ من بشکاف» از امیرخسرو دهلوی، ذوقی اصفهانی، «بخدا اگر به دردم بکشی که برنگردم» از سعدی، کلیم و «سر کوی دوست عمری قدم از وفا زدم من». پس این برنامه پیش از آن پخش شده بود."
   - program: "201"
     date: "1337-06-25"            # 1958-09-16, Radio Iran issue date
     status: possible
-    basis: "Same Radio Iran page (25 Shahrivar 1337): Emad Faqih Kermani «من ذکر روضه کردم و کوی تو خواستم», which is in our 201. Estimate: Aban 1337. As an upper bound (released_by) it can't be applied alone: 200 and 200B, which come before it, are estimated in Mehr, so it would have to be a fixed point."
+    basis: "Same Radio Iran page (25 Shahrivar 1337): Emad Faqih Kermani «من ذکر روضه کردم و کوی تو خواستم», which is in our 201 (estimate: Aban 1337). Only one verse, and poems recur across programs (the Azar 1338 page has verses found only in 231 and 241B, both at least nine months later), so it may come from an earlier program we lack. Not used."
     basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (۲۵ شهریور ۱۳۳۷): «من ذکر روضه کردم و کوی تو خواستم» از عماد فقیه کرمانی."
   - program: "204"
     date: "1337-11-03"            # 1959-01-23, 13 Rajab 1378, Imam Ali's birthday
