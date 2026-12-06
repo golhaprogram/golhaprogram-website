@@ -244,9 +244,14 @@ golhaye-rangarang:
   # --- 1342-1346 ---------------------------------------------------------
   - program: "246"
     date: "1340-05-14"            # 1961-08-05, Constitution Day
-    status: likely
+    status: possible              # 248 aired by Khordad 1340 (see there)
     basis: "Constitution Day (14 Mordad). 246 and 246B are almost all Aref, the poet of the Constitutional Revolution, and both have «از خون جوانان وطن لاله دمیده» with Elaheh; 246 also «پیام دوشم از پیر می‌فروش آمد… یک ملتی به جوش آمد». Bijan Taraqqi recalls Pirnia asking him to replace «از خون جوانان وطن»; Taraqqi refused and suggested recording the tasnif and broadcasting it on the morning of the Constitution celebration, which Pirnia did (parand.se, via Amir). The year is the timeline's: 246 falls between Nowruz 1340 (241C) and Khaleghi's piece in 250 (composed Tir 1340). Replaces Amir's earlier Ordibehesht 1340 reading."
     basis_fa: "جشن مشروطیت (۱۴ مرداد): ۲۴۶ و ۲۴۶ب تقریباً همه از عارف‌اند و هر دو «از خون جوانان وطن لاله دمیده» را با صدای الهه دارند. به روایت بیژن ترقی، داوود پیرنیا خواست شعر این تصنیف عوض شود؛ ترقی نپذیرفت و پیشنهاد کرد تصنیف ضبط و صبح جشن مشروطیت پخش شود، و همین کار شد. سال را از جای برنامه در گاه‌شمار برآورد کرده‌ایم."
+  - program: "248"
+    date: "1340-02"               # Ordibehesht 1340: before the Khordad issue
+    status: likely
+    basis: "Radio Iran, Khordad 1340 (IRDC press archive, dated 1340/03/01, p. 21, «گل‌های رنگارنگ» verse page): Hafez's «نوید وصال» («نسیم باد صبا دوشم آگهی آورد») and Neshat's «فرخنده پیکری است که سر در هوای توست», two different poems, both in our 248 and in no other program. So 248 aired by Khordad 1340; the estimate was Shahrivar 1340. Used as a fixed point in Ordibehesht 1340 (an upper bound alone conflicts with the programs before it). This also means 246 did not air on Constitution Day (14 Mordad) 1340, and not in 1339 either (237, composed Azar 1339, comes before it): Taraqqi's story is about the tasnif being broadcast on that morning, not necessarily as program 246. 246 is now 'possible'."
+    basis_fa: "مجلهٔ رادیو ایران، خرداد ۱۳۴۰: دو شعر این برنامه («نسیم باد صبا دوشم آگهی آورد» از حافظ و «فرخنده پیکری است که سر در هوای توست» از نشاط) در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ پس این برنامه پیش از آن پخش شده بود."
   - program: "250"
     date: "1340-04"               # 1961-06 or later (composed)
     kind: not_before
