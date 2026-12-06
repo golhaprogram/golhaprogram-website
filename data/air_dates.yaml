@@ -59,6 +59,9 @@
 #   می‌بینم», in 457). Tir 1338: issue not found in IRDC.
 #   Mordad 1338 p. 21: only Molana's rubai «ای زندگی تن و توانم همه تو», which is
 #   in 225 and printed again in Esfand 1338: a recurring piece.
+#   Shahrivar 1338 p. 21 → 205B (two Vahshi ghazals), about six months after
+#   its estimate: the lag between broadcast and print varies from weeks to
+#   months, so the pages give upper bounds only.
 #   Ordibehesht 1338 pp. 20-21: single poems only, each in a different program:
 #   «دل به سودای تو بستیم، خدا می‌داند» (215, also 236, 490), Varzi «یک روز در
 #   آغوش تو آرام گرفتم» (201), Eraqi «دل در گره زلف تو بستیم» (286), Rahi «ما
@@ -130,6 +133,12 @@ golhaye-rangarang:
     status: likely
     basis: "Amir: very spring-like, start of the spring run 205–212: «نوبهار است، بیا تا به چمن روی کنیم» and «آراسته باغ و بلبلان یکسره مست / یاران همه از نشاط گل باده به دست». Without this point the curve from 174 (Dey 1336) put it in Dey 1337. Esfand, with 209B in Farvardin, gives about a program every 7–10 days through Nowruz."
     basis_fa: "آغاز برنامه‌های بهاری ۲۰۵ تا ۲۱۲: «نوبهار است، بیا تا به چمن روی کنیم» و «آراسته باغ و بلبلان یکسره مست». اسفند ۱۳۳۷، در آستانهٔ نوروز."
+  - program: "205B"
+    date: "1338-06"               # Shahrivar 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Shahrivar 1338 (IRDC press archive, dated 1338/06/01, p. 21, «گل‌های رنگارنگ» verse page) prints two Vahshi Bafqi ghazals, «روزگاری من و دل ساکن کویی بودیم» and «عشق من شد سبب خوبی و رعنایی او», both in our 205B and in no other program. Consistent with the estimate (Esfand 1337); it shows a verse page can reach back about six months."
+    basis_fa: "مجلهٔ رادیو ایران، شهریور ۱۳۳۸: دو غزل وحشی بافقی این برنامه («روزگاری من و دل ساکن کویی بودیم» و «عشق من شد سبب خوبی و رعنایی او») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است."
   - program: "209B"
     date: "1338-01"               # Farvardin 1338, Nowruz holidays
     status: likely
