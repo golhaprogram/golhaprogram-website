@@ -5,6 +5,27 @@
 # Programs seem to have aired in number order, so programs between two
 # anchors can be spaced evenly between them.
 #
+# Background notes (not used by the estimator):
+# - Pirnia "always had seven or eight programs in reserve" (Nader Golchin, as
+#   recalled by Hossein Moeini Kermanshahi; fa.wikiquote.org «گل‌ها (برنامه
+#   رادیویی)»), so a broadcast could follow its recording by weeks.
+# - Farvardin 1343: Pirnia fell ill during a recording and went to hospital;
+#   nothing was recorded until he recovered (YJC «استعفایی که گلها را پژمرده
+#   کرد!», https://www.yjc.ir/fa/news/8910506 ; HarmonyTalk «درباره برنامه گلها و
+#   نقش داوود پیرنیا (۳)», https://www.harmonytalk.com/133605/).
+# - Some numbers were skipped when an artist didn't turn up (Lewisohn, "From
+#   Dust to Digital", ch. 18, nn. 61-62,
+#   https://books.openbookpublishers.com/10.11647/obp.0052/18.Lewisohn.xhtml).
+# - Where to look for more evidence:
+#   * Radio Tehran/Iran monthly, Shahrivar 1335 - Khordad 1345, issues 1-114,
+#     printed Javidan and Rangarang transcripts in its centre pages (Lewisohn
+#     ch. 18): British Library EAP1200/1/18, https://eap.bl.uk/collection/EAP1200-1-18
+#   * Its music supplement, 1336-1341, 62 issues: EAP1200/1/17
+#   * Tamasha, NIRT weekly, 27 Esfand 1349 - 2 Dey 1357, with weekly radio
+#     schedules: EAP1200/1/11, https://eap.bl.uk/collection/EAP1200-1-11
+#   * Iranian press archive (IRDC), full-text OCR, e.g. Javanan, Ettela'at-e
+#     Haftegi: https://archive.irdc.ir/ — covers the 1345-1349 gap between the two.
+#
 #   program:  file name (without .md)
 #   date:     Solar Hijri YYYY-MM-DD (Gregorian in the comment)
 #   status:   confirmed | likely | possible   (possible = needs Amir's review)
@@ -62,6 +83,11 @@ golhaye-rangarang:
     status: likely
     basis: "Azerbaijan Day (21 Azar): «آهنگ آذربایجان کن… ای قبلهٔ آزادگان، وی خاک آذربادگان، فرخنده باد ایام تو… آشفته‌خاطر دشمن دون شد». Found after Amir's note on 329; the estimates already put 219B in late Aban 1338."
     basis_fa: "سالروز آذربایجان (۲۱ آذر): «ای خاک آذربادگان، فرخنده باد ایام تو… آشفته‌خاطر دشمن دون شد»."
+  - program: "221"
+    date: ""                      # New Year's eve, year unknown
+    status: possible
+    basis: "Ettela'at-e Haftegi (IRDC press archive, issue not yet identified): Marzieh's first Golha-ye Javidan program was in Abu Ata, opening «چه شود اگر چو چنگم تو شبی به بر بگیری», aired on New Year's eve; Pirnia invited her 'two years' before the article. That is Javidan, not Rangarang, but our 221 (Marzieh, Abu Ata) has the same ghazal, as does 227 (Marzieh and Golpa, Abu Ata). If 221 was that New Year's eve program it would be the eve of Nowruz 1339 (estimate: Bahman 1338). Needs the issue date."
+    basis_fa: "به نوشتهٔ اطلاعات هفتگی، نخستین برنامهٔ مرضیه در گل‌های جاویدان در ابوعطا بود با غزل «چه شود اگر چو چنگم تو شبی به بر بگیری» و در شب سال نو پخش شد. همین غزل در ابوعطا با صدای مرضیه در این برنامه هم هست. تاریخ این شمارهٔ مجله هنوز معلوم نیست."
   - program: "224B"
     date: "1339-01-01"            # 1960-03-21, Nowruz
     status: likely
@@ -183,7 +209,7 @@ golhaye-rangarang:
   - program: "337"
     date: ""                      # undated event
     status: possible
-    basis: "Amir: «بازآمد، بازآمد، گل من ز سفر بازآمد» was made for the Shah and Farah's reconciliation after she left Iran upset (per Mansoureh Pirnia, Radio Farda interview). No date for the event. Amir: no trip by Farah to Europe, or return, is recorded for winter 1342, where the estimates put 337."
+    basis: "Amir: «بازآمد، بازآمد، گل من ز سفر بازآمد» was made for the Shah and Farah's reconciliation after she left Iran upset (per Mansoureh Pirnia, Radio Farda «۴۰ سال، ۴۰ گفتگو», Azar 1398, https://www.radiofarda.com/a/forty-years-forty-interviews-mansoureh-pirnia/30297020.html ; also pirastehfar.blogsky.com, which credits the lyric to Moeini Kermanshahi). No date for the event. Amir: no trip by Farah to Europe, or return, is recorded for winter 1342, where the estimates put 337."
     basis_fa: "«بازآمد، گل من ز سفر بازآمد» برای آشتی شاه و فرح ساخته شد (به روایت منصوره پیرنیا). تاریخ رویداد معلوم نیست: در زمستان ۱۳۴۲، که برآورد ما برای این برنامه است، سفر یا بازگشتی از اروپا برای فرح ثبت نشده است."
   - program: "338"
     date: "1342-11"               # 1964-01 or later (composed)
@@ -257,7 +283,7 @@ golhaye-rangarang:
   - program: "405"
     date: "1345"                  # ~1966
     status: likely
-    basis: "Amir: the last program recorded under Davud Pirnia. He left after the 1345 inspection by the Ministry of Information (Donya-e-Eqtesad); Radio Farda says he ran Golha for eleven years, until 1346. Recorded, not necessarily aired, then."
+    basis: "Amir: the last program recorded under Davud Pirnia. He left after the 1345 inspection by the Ministry of Information (Donya-e-Eqtesad); Radio Farda says he ran Golha for eleven years, until 1346. Recorded, not necessarily aired, then. Aban 1345: two singers agitated against him, inspectors were sent by Information Minister Houshang Ansari and he resigned at once; 405 named as the last (YJC https://www.yjc.ir/fa/news/8910506 ; HarmonyTalk https://www.harmonytalk.com/133605/ ; fa.wikipedia «داوود پیرنیا»). His son Bijan: he left in Aban 1345 and died 'exactly five years later', Aban 1350 (interview, 3 Dey 1394, f-malekpoor.blogfa.com). Other dates in print: 1344 (Daneshnameh-ye Jahan-e Eslam, WikiFeqh) and 1346 (Encyclopaedia Iranica «GOLHĀ, BARNĀMA-YE»; Lewisohn's 'eleven years'). Against Aban 1345: Shajarian's debut, Barg-e Sabz 216 on 15 Azar 1346, is told as approved by Pirnia (iranmusicology.com)."
     basis_fa: "آخرین برنامه‌ای که زیر نظر داوود پیرنیا ضبط شد. پیرنیا پس از بازرسی وزارت اطلاعات در ۱۳۴۵ از گل‌ها کناره گرفت."
   - program: "420"
     date: "1345-10-22"            # 1967-01-12, Thursday
@@ -303,6 +329,19 @@ golhaye-rangarang:
     status: likely
     basis: "Hayedeh's first program: her career began in 1347 with «آزاده» (Tajvidi, on Rahi Moayyeri's last poem) with the Golha orchestra (Persian Wikipedia via last.fm). 470 is her first in our files and contains «آزاده‌ام من». Matches Amir's note that 470 is tied to Rahi."
     basis_fa: "نخستین برنامهٔ هایده: «آزاده»، ساختهٔ علی تجویدی بر آخرین سرودهٔ رهی معیری، در ۱۳۴۷."
+  - program: "471"
+    date: "1347-08"               # Aban 1347 (upper bound)
+    kind: released_by
+    status: confirmed
+    basis: "Javanan magazine, Aban 1347 (IRDC press archive, archive.irdc.ir): Homeira's 'latest song' «مرا نفریبی» 'was broadcast as number 471 in Golha-ye Rangarang', and its record could not be had even at several times the price, so it had aired some weeks before. Our 471 is Homeira with Taraghi's «خدا کند ای گل، مرا نفریبی»."
+    basis_fa: "مجلهٔ جوانان، آبان ۱۳۴۷: آخرین ترانهٔ حمیرا، «مرا نفریبی»، «با شمارهٔ ۴۷۱ در برنامهٔ گل‌های رنگارنگ رادیو پخش شد» و صفحه‌اش در بازار به چند برابر قیمت هم به دست نمی‌آمد."
+  - program: "471"
+    date: "1346-12"               # after Homeira's wedding (lower bound, approximate)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Same Javanan article: Parviz gave Homeira the song «هدیه عشق» as a wedding present, and «مرا نفریبی» is her answer, 'now'; they had been married about eight and a half months, so the wedding was around Bahman/Esfand 1346. Lower bound only if the song came after the wedding."
+    basis_fa: "به نوشتهٔ همان مقاله، پرویز ترانهٔ «هدیهٔ عشق» را هدیهٔ عروسی به حمیرا داد و «مرا نفریبی» پاسخ اوست؛ ازدواجشان حدود هشت ماه و نیم پیش از آبان ۱۳۴۷ بود."
   - program: "474"
     date: "1347-06"               # Shahrivar 1347, after the earthquake of 9 Shahrivar
     status: likely
@@ -398,16 +437,24 @@ performers:
     source: "Amir"
   - name: "اکبر گلپایگانی"
     joined: "1337"
-    first_program: "225"
-    source: "Ecoiran: joined Golha in 1337 at Pirnia's invitation (started in Golha-ye Javidan)"
+    first_program: "197B"
+    source: "Ecoiran: joined Golha in 1337 at Pirnia's invitation (started in Golha-ye Javidan). fa.wikipedia «اکبر گلپایگانی»: first Golha broadcast with instruments «مست مستم ساقیا دستم بگیر» (lyric Bijan Taraghi), 3 Farvardin 1338 — but 197B (estimated Shahrivar 1337) already has him, so that date may be for Javidan only. He told CGIE he was 18 when Pirnia invited him (~1330), https://www.cgie.org.ir/fa/news/9149 ."
   - name: "مهستی"
     joined: "~1344"
     first_program: "420"
     source: "Started about three years before Hayedeh (1347), per Persian Wikipedia via last.fm"
   - name: "محمدرضا شجریان"
-    joined: "1346-07"
+    joined: "1346-09"
     first_program: "472"
-    source: "First broadcast in autumn 1346, Barg-e Sabz 216 (Tejarat News)"
+    source: "First broadcast Barg-e Sabz 216 (Afshari, santur Reza Varzandeh), eve of Friday 15 Azar 1346, as «سیاوش بیدکانی» (VOA Persian 17 May 2010, https://ir.voanews.com/persiannewsarts/shajarian-2010-5-17-93943429 ; CRI Persian 22 Jul 2011; Tejarat News: autumn 1346). Sang as «سیاوش» until 1350 (Gooya, https://news.gooya.com/2020/10/post-44074.php)."
+  - name: "ایرج"
+    joined: "1336"
+    first_program: "220B"
+    source: "Joined at Pirnia's invitation in 1336; first program Barg-e Sabz 43 (HarmonyTalk «نگاهی به آثار و توانایی های حسین خواجه امیری (۱)»; Mehr via Noandish, https://noandish.com/fa/news/218880)"
+  - name: "عبدالوهاب شهیدی"
+    joined: "1339"
+    first_program: "264B"
+    source: "fa.wikipedia «عبدالوهاب شهیدی» and HarmonyTalk: with Golha from 1339 to 1357, three to six programs a month; another bio says 1336-37 (abdolvahab-shahidi.blogfa.com)"
   - name: "هایده"
     joined: "1347"
     first_program: "470"
