@@ -53,10 +53,11 @@
 #   Tir 1339 p. 21 (Molana «شاد آمدی» in 449, Moayyed Sabeti in 495; Rahi «کوکب
 #   امید», Saadi «توانگر حسن», Baba Faghani, Sheikh-ol-Raeis: nowhere): again
 #   nothing from 225-230, all of which we have.
+#   Mehr 1339 p. 21 → 233 (seven or more poems). Shahrivar 1339: not in IRDC.
 #   Mordad 1339 p. 21 (mostly a feature on royal poets): Saadi's «من چه در پای
 #   تو ریزم که سزای تو بود» is in 235 (est. Aban 1339), and only there. One
-#   poem, so not used; if 235 had other poems from this page it would move to
-#   Mordad 1339 or earlier. Molana «ما در دو جهان غیر خدا یار نداریم»: nowhere.
+#   poem, so not used; and 233 is only in the Mehr 1339 issue, so 235 aired
+#   later than Mordad: the poem was sung earlier too. Molana «ما در دو جهان غیر خدا یار نداریم»: nowhere.
 #   Farvardin 1339 p. 21 (tasnifs «عشق و بهار» Nezami, «رسوای عشق» Khaleghi,
 #   «آه سحر», «وادل من», «دیار حافظ» Rahi): none in our files as a whole; only
 #   stray lines recur (241B, 502). Probably from the programs we lack.
@@ -206,6 +207,12 @@ golhaye-rangarang:
     status: likely
     basis: "Same page (Radio Iran, Esfand 1338): «تا خواسته‌ام از تو تو را خواسته‌ام», «گر نور ده دیدهٔ گریان منی» and «عیبم مکن ای خواجه اگر می نوشم», all three in our 226. The verse pages print poems listeners asked for after hearing them, so 226 aired by Esfand 1338, most likely within the weeks before; used as a fixed point (mid-Esfand). Most other verses on the page are in none of our files."
     basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (اسفند ۱۳۳۸): سه رباعی این برنامه («تا خواسته‌ام از تو تو را خواسته‌ام»، «گر نور ده دیدهٔ گریان منی»، «عیبم مکن ای خواجه اگر می نوشم»)؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "233"
+    date: "1339-07"               # Mehr 1339 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Mehr 1339 (IRDC press archive, dated 1339/07/01, p. 21, «گل‌های رنگارنگ» verse page): almost the whole page is from our 233: Saadi's «دل سوخته» («آن را که غمی چون غم ما نیست چه داند… سوز دل یعقوب ستمدیده ز من پرس»), Saadi's «ترسم که نمانم من از این درد و دریغا», and the run of couplets «خواهند عاشقان…», «صد بار آشنا شده…», «بی تو هر روز مرا…», «ای بیوفا چه چاره کنم…», «تا کی جفا برم…». So 233 aired by Mehr 1339, consistent with the estimate (late Shahrivar 1339). It also means 235 cannot have aired by Mordad 1339 (see the Mordad 1339 note)."
+    basis_fa: "مجلهٔ رادیو ایران، مهر ۱۳۳۹: بیشتر شعرهای صفحهٔ گل‌های رنگارنگ از این برنامه است: «آن را که غمی چون غم ما نیست چه داند» و «ترسم که نمانم» از سعدی و دوبیتی‌های «خواهند عاشقان…»، «بی تو هر روز مرا…»، «ای بیوفا چه چاره کنم…»."
   - program: "237"
     date: "1339-09"               # Azar 1339 (composed; lower bound)
     kind: not_before
