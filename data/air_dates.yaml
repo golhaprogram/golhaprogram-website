@@ -5,6 +5,139 @@
 # Programs seem to have aired in number order, so programs between two
 # anchors can be spaced evenly between them.
 #
+# Background notes (not used by the estimator):
+# - Pirnia "always had seven or eight programs in reserve" (Nader Golchin, as
+#   recalled by Hossein Moeini Kermanshahi; fa.wikiquote.org «گل‌ها (برنامه
+#   رادیویی)»), so a broadcast could follow its recording by weeks.
+# - Farvardin 1343: Pirnia fell ill during a recording and went to hospital;
+#   nothing was recorded until he recovered (YJC «استعفایی که گلها را پژمرده
+#   کرد!», https://www.yjc.ir/fa/news/8910506 ; HarmonyTalk «درباره برنامه گلها و
+#   نقش داوود پیرنیا (۳)», https://www.harmonytalk.com/133605/).
+# - Some numbers were skipped when an artist didn't turn up (Lewisohn, "From
+#   Dust to Digital", ch. 18, nn. 61-62,
+#   https://books.openbookpublishers.com/10.11647/obp.0052/18.Lewisohn.xhtml).
+# - Where to look for more evidence:
+#   * Radio Tehran/Iran monthly, Shahrivar 1335 - Khordad 1345, issues 1-114,
+#     printed Javidan and Rangarang transcripts in its centre pages (Lewisohn
+#     ch. 18): British Library EAP1200/1/18, https://eap.bl.uk/collection/EAP1200-1-18
+#   * Its music supplement, 1336-1341, 62 issues: EAP1200/1/17
+#   * Tamasha, NIRT weekly, 27 Esfand 1349 - 2 Dey 1357, with weekly radio
+#     schedules: EAP1200/1/11, https://eap.bl.uk/collection/EAP1200-1-11
+#   * Iranian press archive (IRDC), full-text OCR, e.g. Javanan, Ettela'at-e
+#     Haftegi: https://archive.irdc.ir/ — covers the 1345-1349 gap between the two.
+# - Radio Iran magazine no. 67, Esfand 1340, Nowruz special issue (editor
+#   Naser al-Din Shah-Hosseini; IRDC press archive, dated 1340/12/01), p. 7,
+#   «برنامهٔ گلها»: with the new year Golha "steps into its eighth year" and "has
+#   so far made 637 programs" (all series together). Javidan 129 (Farvardin 1338) likewise says
+#   it enters Golha's fifth year. Both count from 1334, a year before the usual
+#   start date (Nowruz 1335, Iranica, Lewisohn).
+# - Davud Pirnia's own article «گل‌ها», Radio Iran, Farvardin 1340 (IRDC, dated
+#   1340/01/01, pp. 20-21, signed «داوود پیرنیا»): "six full years have passed"
+#   since it began (again 1334); Golha-ye Javidan began after talks with Dr
+#   Parviz Adl; the first program was Hafez «سلامی چو بوی خوش آشنائی» set to
+#   Ali-Naqi Vaziri's tune, the second Molana «من مست و تو دیوانه», the third
+#   Saadi, the fourth Eraqi; the offshoots of Javidan by then were Rangarang,
+#   Barg-e Sabz, Shakh-e Gol and Golha-ye Sahra'i (folk songs, footnote); he
+#   thanks Zolfaghari and the current head of Publications and Radio, Moinian.
+#   As read from a phone screenshot: worth checking against the page.
+#   The same issue's radio schedule has «برنامهٔ گلها» weekly on Monday at 21:30
+#   (Barg-e Sabz on Thursday, same slot) and «برنامهٔ گلها» at 01:15 in the
+#   overnight block (pp. 9, 11): one new program a week.
+#   It also prints transcripts: Golha-ye Javidan (p. 20, Habib Khorasani) and
+#   Golha-ye Rangarang (p. 25, «عید فرخنده»: Runi's «جشن فرخندهٔ فروردین است /
+#   روز بازار گل و نسرین است» and Saadi's «… خاصه اکنون که بهار آمد و فروردین
+#   است»). Runi's poem is in none of our programs (Saadi's is in 427); see 264.
+#
+# - Radio Iran printed pages of verses from recent programs, by poet («گل‌های
+#   رنگارنگ», e.g. 25 Shahrivar 1337 p. 17, Azar 1338 p. 21), for listeners who
+#   wrote in asking for them (Amir). A single matching verse proves little: of
+#   the Azar 1338 page, only Eraqi «بود آیا که خرامان ز درم باز آیی» (231, est.
+#   Shahrivar 1339) and Rahi «آنقدر با آتش دل ساختم تا سوختم» (241B, est.
+#   Farvardin 1340) are in our files, and both programs are firmly later (219B is
+#   Azar 1338, 224B Nowruz 1339), so those poems were sung again. Use a page
+#   only when several verses point to the same program (190).
+#   Ordibehesht 1339 p. 21: only Rahi's «تمنا» («آن را که جفاجوست نمی‌باید
+#   خواست»), in 485 and 520. Khordad 1339 p. 21 (mostly a Saeb feature): only
+#   Saadi's «از همه باز آمدیم و با تو نشستیم», in 210B. No 1339 program.
+#   Tir 1339 p. 21 (Molana «شاد آمدی» in 449, Moayyed Sabeti in 495; Rahi «کوکب
+#   امید», Saadi «توانگر حسن», Baba Faghani, Sheikh-ol-Raeis: nowhere): again
+#   nothing from 225-230, all of which we have.
+#   Mehr 1339 p. 21 → 233 (seven or more poems). Shahrivar 1339: not in IRDC.
+#   Aban, Azar 1339: not in IRDC. Dey 1339 p. 21 (Nezami «گذشت جوانی», Neshat
+#   «کشور دل»…): only Molana's «چنان مستم چنان مستم من امروز», in 238 (est.
+#   Bahman 1339) and 280. One poem, not used.
+#   Bahman 1339 p. 21: nothing from 234-240; single poems recur years later
+#   (Ahli Shirazi in 503, Sabri Esfahani in 408, «ای ناصبور دل» in 419).
+#   Esfand 1339 p. 21: a spring anthology (Saadi «باد بهاری», «بهار و باده»,
+#   «عمر دوباره», Kasai, Daqiqi, Khayyam…); its poems recur only years later
+#   (334, 385, 408, 495, 496, 534). Not a program page.
+#   Farvardin 1340 pp. 20-21: Pirnia's article (see above), no program page.
+#   Ordibehesht 1340 p. 21 (Molana «اسیر بلا», Rahi «مستانه», Sheyda Esfahani,
+#   Abu Said, Amiri Firuzkuhi «کار جهان», Lesani, Fayyaz, Fekri, Foroughi
+#   Qazvini): nothing in any of our programs.
+#   Khordad 1340 p. 21 → 248 (two poems; see 248).
+#   Tir 1340 p. 21 (short titled pieces: Orfi «گریستن», Faridun «رسم نو»…, and a
+#   note on Mohtasham with Sheyda's tasnif «چشم بی‌سرمه سیاهش»): only recurring
+#   pieces (Sheyda in 291, 487; Sharif Tabrizi in 420). Nothing near 249-251.
+#   Mordad 1340 p. 21 («خوان وحدت», Molana «حال ما بی آن مه زیبا مپرس»,
+#   Khajuye «شاهد سرمست من»…): nothing in our programs.
+#   Shahrivar 1340 p. 21 (Hafez «نظربازی», «پردهٔ پندار», «جام جهان‌بین»; Saadi
+#   «وجود روحانی»; Rahi «صبح بهار»…): only far-off recurrences (Saadi in 109,
+#   Hafez in 573). Nothing near 250-254.
+#   Mehr 1340 p. 21: Rahi's «شب تنهائی» («هر شب فزاید تاب و تب من») is in 258,
+#   but 258 has a Khaleghi piece composed Bahman 1340, so the poem was sung
+#   earlier too (also in 395): another case for the one-poem rule.
+#   Aban 1340 p. 21: Khajuye's «یاد کنید» («همچو شمعم به شبستان حرم یاد کنید»)
+#   is in 261, which has a Khaleghi piece composed Esfand 1340: sung earlier
+#   too. Owhadi «دور مرو» is in 200 (1337). Nothing usable.
+#   Azar 1340 p. 21 (Rahi «نازک‌اندام», Molana rubais, Vahshi «یار نو», Saeb
+#   «مقام رضا»…): reprints and recurrences only («دانی شب چیست» of 225 again;
+#   «گفتم چشمم» in 314). Nothing near 254-257.
+#   Dey 1340 p. 21 (Saadi «آشنای خرابات», Rahi «خانه به دوش», Amiri «ذوق و
+#   حال», Khajuye «بادهٔ روشن», Saeb «جلوهٔ مستانه»…): nothing in our programs.
+#   Bahman 1340 p. 21: largely reprints of earlier pages (Rahi «باید و نیست»
+#   from Ordibehesht 1339, Moshtagh «آینهٔ رخسار» from Bahman 1339, Fekri
+#   «ترانه» from Ordibehesht 1340); nothing from 256-261.
+#   Mordad 1339 p. 21 (mostly a feature on royal poets): Saadi's «من چه در پای
+#   تو ریزم که سزای تو بود» is in 235 (est. Aban 1339), and only there. One
+#   poem, so not used; and 233 is only in the Mehr 1339 issue, so 235 aired
+#   later than Mordad: the poem was sung earlier too. Molana «ما در دو جهان غیر خدا یار نداریم»: nowhere.
+#   Farvardin 1339 p. 21 (tasnifs «عشق و بهار» Nezami, «رسوای عشق» Khaleghi,
+#   «آه سحر», «وادل من», «دیار حافظ» Rahi): none in our files as a whole; only
+#   stray lines recur (241B, 502). Probably from the programs we lack.
+#   Mehr 1338 p. 21: only Rahi's «ساقی بده پیمانه‌ای زان می که بی‌خویشم کند»,
+#   also in 226 (Esfand 1338), so sung earlier too; one line of Molana in 238.
+#   Aban 1338 p. 21 (Saadi «خبرت هست که بی روی تو آرامم نیست», Hafez «تا ز
+#   میخانه و می نام و نشان خواهد بود», Zohuri, Rahi «ساقیا در ساغر هستی»…):
+#   nothing from 214-218, the programs before it; single poems recur in 227,
+#   227B, 232, 233, 241C and later. Like Azar 1338, it points to programs we
+#   lack or a longer, varying lag.
+#   Khordad 1338 p. 21: no match (only Maghrebi «من که در صورت خوبان همه او
+#   می‌بینم», in 457). Tir 1338: issue not found in IRDC.
+#   Mordad 1338 p. 21: only Molana's rubai «ای زندگی تن و توانم همه تو», which is
+#   in 225 and printed again in Esfand 1338: a recurring piece.
+#   Shahrivar 1338 p. 21 → 205B (two Vahshi ghazals), about six months after
+#   its estimate: the lag between broadcast and print varies from weeks to
+#   months, so the pages give upper bounds only.
+#   Ordibehesht 1338 pp. 20-21: single poems only, each in a different program:
+#   «دل به سودای تو بستیم، خدا می‌داند» (215, also 236, 490), Varzi «یک روز در
+#   آغوش تو آرام گرفتم» (201), Eraqi «دل در گره زلف تو بستیم» (286), Rahi «ما
+#   نقد عافیت به می ناب داده‌ایم» (375), Foroughi «اندوه نوشد وارد کاشانه‌ام
+#   امشب» (494). Not used.
+#   Farvardin 1338 p. 19 → 210 (named: «برنامهٔ شمارهٔ ۲۱۰») and 210B.
+#   Dey 1338 p. 21 → 219/219B (Azar 1338, dated independently by Azerbaijan
+#   Day): the pattern holds for a program we can date another way.
+#   Bahman 1338 p. 21 (Rahi «نیلوفر», Amiri Firuzkuhi «من کیستم», Kalim «شب
+#   وصال», Hasan Mirza Safavi, Heyrat): nothing in our files, not even 220-222
+#   (est. Dey 1338). If each issue prints the previous weeks' programs (Esfand
+#   1338 → 225, 226), these would be 223 and 224, which we lack (BL has 224).
+# - Rangarang "Specials" (not on our site) carry titles on golha.co.uk:
+#   1 "Persian Gulf", 2 "yadegar", 3 "year 9", 4 "Extra Aref"
+#   (https://www.golha.co.uk/en/programme/598 to 601). Special 3 is a
+#   compilation with Pirnia as commentator and many singers (Shahidi, Golpa,
+#   Parvin, Pouran, Sima Bina…): likely Golha's ninth-year program, i.e. Nowruz
+#   1342 by the radio's own count above (1343 if counted from 1335).
+#
 #   program:  file name (without .md)
 #   date:     Solar Hijri YYYY-MM-DD (Gregorian in the comment)
 #   status:   confirmed | likely | possible   (possible = needs Amir's review)
@@ -36,6 +169,17 @@ golhaye-rangarang:
     status: confirmed
     basis: "Amir: memorial for Abolhasan Saba: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاویدان نهاد», «بگریم خون که ناگه صبا رفت». Saba died the night before Friday 29 Azar 1336 (20 Dec 1957). 172 is the last program in our files with Saba playing. Not on our site."
     basis_fa: "در سوگ ابوالحسن صبا: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاوید نهاد». صبا شب جمعه ۲۹ آذر ۱۳۳۶ درگذشت."
+  - program: "190"
+    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, 25 Shahrivar 1337 (IRDC press archive, p. 17, «گل‌های رنگارنگ»): a page of verses from several Rangarang programs, by poet. Five are in our 190: Amir Khosrow Dehlavi «بخدا که سینهٔ من بشکاف و دل برون کن», Zoghi Esfahani, Saadi «بخدا اگر به دردم بکشی که برنگردم», Kalim («کلیم همدانی» there, «کلیم کاشانی» in our file), and «سر کوی دوست عمری قدم از وفا زدم من» credited to «ایزد» (in our file under Kazem Rajavi Dilmaqani). Most other verses are in none of our programs, probably from the 180s-190s we lack. Amir: listeners wrote to the magazine asking for poems they had heard, so the pages print poems after broadcast: 190 aired by Shahrivar 1337 (estimate: Khordad 1337)."
+    basis_fa: "مجلهٔ رادیو ایران، ۲۵ شهریور ۱۳۳۷: صفحه‌ای از شعرهای چند برنامهٔ گل‌های رنگارنگ که شنوندگان خواسته بودند. پنج شعر این برنامه در آن هست: «بخدا که سینهٔ من بشکاف» از امیرخسرو دهلوی، ذوقی اصفهانی، «بخدا اگر به دردم بکشی که برنگردم» از سعدی، کلیم و «سر کوی دوست عمری قدم از وفا زدم من». پس این برنامه پیش از آن پخش شده بود."
+  - program: "201"
+    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date
+    status: possible
+    basis: "Same Radio Iran page (25 Shahrivar 1337): Emad Faqih Kermani «من ذکر روضه کردم و کوی تو خواستم», which is in our 201 (estimate: Aban 1337). Only one verse, and poems recur across programs (the Azar 1338 page has verses found only in 231 and 241B, both at least nine months later), so it may come from an earlier program we lack. Not used."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (۲۵ شهریور ۱۳۳۷): «من ذکر روضه کردم و کوی تو خواستم» از عماد فقیه کرمانی."
   - program: "204"
     date: "1337-11-03"            # 1959-01-23, 13 Rajab 1378, Imam Ali's birthday
     status: likely
@@ -46,11 +190,29 @@ golhaye-rangarang:
     status: likely
     basis: "Amir: very spring-like, start of the spring run 205–212: «نوبهار است، بیا تا به چمن روی کنیم» and «آراسته باغ و بلبلان یکسره مست / یاران همه از نشاط گل باده به دست». Without this point the curve from 174 (Dey 1336) put it in Dey 1337. Esfand, with 209B in Farvardin, gives about a program every 7–10 days through Nowruz."
     basis_fa: "آغاز برنامه‌های بهاری ۲۰۵ تا ۲۱۲: «نوبهار است، بیا تا به چمن روی کنیم» و «آراسته باغ و بلبلان یکسره مست». اسفند ۱۳۳۷، در آستانهٔ نوروز."
+  - program: "205B"
+    date: "1338-06"               # Shahrivar 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Shahrivar 1338 (IRDC press archive, dated 1338/06/01, p. 21, «گل‌های رنگارنگ» verse page) prints two Vahshi Bafqi ghazals, «روزگاری من و دل ساکن کویی بودیم» and «عشق من شد سبب خوبی و رعنایی او», both in our 205B and in no other program. Consistent with the estimate (Esfand 1337); it shows a verse page can reach back about six months."
+    basis_fa: "مجلهٔ رادیو ایران، شهریور ۱۳۳۸: دو غزل وحشی بافقی این برنامه («روزگاری من و دل ساکن کویی بودیم» و «عشق من شد سبب خوبی و رعنایی او») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است."
   - program: "209B"
     date: "1338-01"               # Farvardin 1338, Nowruz holidays
     status: likely
     basis: "Changed from 1 Farvardin to the month of Farvardin (Amir): with 205 in Esfand at a program every 7–10 days, 208 falls around Nowruz and 209/209B in Farvardin. Amir: 209 and 209B are spring/Nowruz programs (209 «نوبهار است بیا تا به چمن روی کنیم»; 209B has 7 spring words). The whole spring run is 205–212 (Amir): 205, 206 and 209 share «نوبهار است بیا تا به چمن روی کنیم», 212 «درخت غنچه برآورد و بلبلان مستند». The next Nowruz cluster is 224B/224C, a year later."
     basis_fa: "برنامه‌های ۲۰۵ تا ۲۱۲ بهاری‌اند («نوبهار است بیا تا به چمن روی کنیم»)؛ ۲۰۹ب برنامهٔ نوروز ۱۳۳۸."
+  - program: "210"
+    date: "1338-01"               # Farvardin 1338 (upper bound)
+    kind: released_by
+    status: confirmed
+    basis: "Radio Iran, Farvardin 1338 (IRDC press archive, dated 1338/01/01, p. 19, «گل‌های رنگارنگ» verse page) prints Shahriar's «آمدی جانم به قربانت ولی حالا چرا» headed «برنامهٔ شمارهٔ ۲۱۰»: the only verse page so far that names its program. Our 210 has it, and Rahi's «عزم وداع کرد جوانی به روستای» from the same page."
+    basis_fa: "مجلهٔ رادیو ایران، فروردین ۱۳۳۸: غزل شهریار «آمدی جانم به قربانت ولی حالا چرا» با عنوان «برنامهٔ شمارهٔ ۲۱۰» چاپ شده است؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "210B"
+    date: "1338-01"               # Farvardin 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Same page (Radio Iran, Farvardin 1338): Saadi's «گویند رفیقانم در عشق چه سرداری», in our 210B (and again in 395 and 427), plus Shahriar's poem, which 210B repeats."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (فروردین ۱۳۳۸): «گویند رفیقانم در عشق چه سرداری» از سعدی."
   - program: "216"
     date: "1337"                  # 1958-03 to 1959-03
     status: possible              # Amir: weak source; not used as a fixed point
@@ -62,11 +224,39 @@ golhaye-rangarang:
     status: likely
     basis: "Azerbaijan Day (21 Azar): «آهنگ آذربایجان کن… ای قبلهٔ آزادگان، وی خاک آذربادگان، فرخنده باد ایام تو… آشفته‌خاطر دشمن دون شد». Found after Amir's note on 329; the estimates already put 219B in late Aban 1338."
     basis_fa: "سالروز آذربایجان (۲۱ آذر): «ای خاک آذربادگان، فرخنده باد ایام تو… آشفته‌خاطر دشمن دون شد»."
-  - program: "224B"
-    date: "1339-01-01"            # 1960-03-21, Nowruz
+  - program: "221"
+    date: ""                      # New Year's eve, year unknown
+    status: possible
+    basis: "Ettela'at-e Haftegi (IRDC press archive, issue not yet identified): Marzieh's first Golha-ye Javidan program was in Abu Ata, opening «چه شود اگر چو چنگم تو شبی به بر بگیری», aired on New Year's eve; Pirnia invited her 'two years' before the article. That is Javidan, not Rangarang, but our 221 (Marzieh, Abu Ata) has the same ghazal, as does 227 (Marzieh and Golpa, Abu Ata). If 221 was that New Year's eve program it would be the eve of Nowruz 1339 (estimate: Bahman 1338). Needs the issue date."
+    basis_fa: "به نوشتهٔ اطلاعات هفتگی، نخستین برنامهٔ مرضیه در گل‌های جاویدان در ابوعطا بود با غزل «چه شود اگر چو چنگم تو شبی به بر بگیری» و در شب سال نو پخش شد. همین غزل در ابوعطا با صدای مرضیه در این برنامه هم هست. تاریخ این شمارهٔ مجله هنوز معلوم نیست."
+  - program: "219"
+    date: "1338-10"               # Dey 1338 (upper bound)
+    kind: released_by
     status: likely
-    basis: "Amir: 224B and 224C fit Nowruz/spring (9 and 8 spring words, «چون نسیم نوبهار بر آشیانم کن گذر»). One year after 209B; 237 (composed Azar 1339) comes after."
+    basis: "Radio Iran, Dey 1338 (IRDC press archive, dated 1338/10/01, p. 21, «گل‌های رنگارنگ» verse page) prints Eraqi's ghazal «خوشا دردی که درمانش تو باشی… خوشا چشمی که رخسار تو بیند», which is in our 219 and again in 219B (Azerbaijan Day, 21 Azar 1338). The rest of the page (Rahi «ما را دلی بود که ز دنیای دیگر است», Nezami's «پیرزنی را ستمی درگرفت», Moayyed Sabeti, Attar «چیست عشق؟ از خویش بیرون آمدن») is in none of our files. Checks the method: an issue prints programs from the weeks before it, and 219B is dated independently."
+    basis_fa: "مجلهٔ رادیو ایران، دی ۱۳۳۸: غزل عراقی «خوشا دردی که درمانش تو باشی» در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ این غزل در برنامه‌های ۲۱۹ و ۲۱۹ب (۲۱ آذر ۱۳۳۸) هست."
+  - program: "224B"
+    date: "1338-12"               # Esfand 1338, the run-up to Nowruz 1339
+    status: possible              # not a fixed point now: 226 (Esfand 1338) is
+    basis: "Amir: 224B and 224C fit Nowruz/spring (9 and 8 spring words, «چون نسیم نوبهار بر آشیانم کن گذر»). One year after 209B; 237 (composed Azar 1339) comes after. Moved from 1 Farvardin 1339 to Esfand 1338 and no longer a fixed point: the Radio Iran issue of Esfand 1338 already prints verses from 225 and 226 (see there), so 224B aired before Nowruz, in the spring run-up, like 205 a year earlier; 226 is now the fixed point and 224B-225 fall in the weeks before it."
     basis_fa: "۲۲۴ب و ۲۲۴ث بهاری‌اند («چون نسیم نوبهار بر آشیانم کن گذر»)؛ برنامهٔ نوروز ۱۳۳۹."
+  - program: "225"
+    date: "1338-12"               # Esfand 1338 (upper bound)
+    kind: released_by
+    status: possible
+    basis: "Radio Iran, Esfand 1338 (IRDC press archive, dated 1338/12/01, p. 21, «گل‌های رنگارنگ» verse page): «ای زندگی تن و توانم همه تو» and «دانی شب چیست؟ بشنو ای فرزانه», both in our 225. The verse pages print poems listeners asked for after hearing them, so 225 aired by Esfand 1338. Weaker than it looks: the Mordad 1338 page already prints «ای زندگی تن و توانم همه تو», so that rubai was sung in an earlier program too, leaving one verse for 225. 226 (three verses) carries the date."
+    basis_fa: "مجلهٔ رادیو ایران، اسفند ۱۳۳۸: دو رباعی این برنامه («ای زندگی تن و توانم همه تو» و «دانی شب چیست؟ بشنو ای فرزانه») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "226"
+    date: "1338-12"               # Esfand 1338
+    status: likely
+    basis: "Same page (Radio Iran, Esfand 1338): «تا خواسته‌ام از تو تو را خواسته‌ام», «گر نور ده دیدهٔ گریان منی» and «عیبم مکن ای خواجه اگر می نوشم», all three in our 226. The verse pages print poems listeners asked for after hearing them, so 226 aired by Esfand 1338, most likely within the weeks before; used as a fixed point (mid-Esfand). Most other verses on the page are in none of our files."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (اسفند ۱۳۳۸): سه رباعی این برنامه («تا خواسته‌ام از تو تو را خواسته‌ام»، «گر نور ده دیدهٔ گریان منی»، «عیبم مکن ای خواجه اگر می نوشم»)؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "233"
+    date: "1339-07"               # Mehr 1339 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Mehr 1339 (IRDC press archive, dated 1339/07/01, p. 21, «گل‌های رنگارنگ» verse page): almost the whole page is from our 233: Saadi's «دل سوخته» («آن را که غمی چون غم ما نیست چه داند… سوز دل یعقوب ستمدیده ز من پرس»), Saadi's «ترسم که نمانم من از این درد و دریغا», and the run of couplets «خواهند عاشقان…», «صد بار آشنا شده…», «بی تو هر روز مرا…», «ای بیوفا چه چاره کنم…», «تا کی جفا برم…». So 233 aired by Mehr 1339, consistent with the estimate (late Shahrivar 1339). It also means 235 cannot have aired by Mordad 1339 (see the Mordad 1339 note)."
+    basis_fa: "مجلهٔ رادیو ایران، مهر ۱۳۳۹: بیشتر شعرهای صفحهٔ گل‌های رنگارنگ از این برنامه است: «آن را که غمی چون غم ما نیست چه داند» و «ترسم که نمانم» از سعدی و دوبیتی‌های «خواهند عاشقان…»، «بی تو هر روز مرا…»، «ای بیوفا چه چاره کنم…»."
   - program: "237"
     date: "1339-09"               # Azar 1339 (composed; lower bound)
     kind: not_before
@@ -77,9 +267,14 @@ golhaye-rangarang:
   # --- 1342-1346 ---------------------------------------------------------
   - program: "246"
     date: "1340-05-14"            # 1961-08-05, Constitution Day
-    status: likely
+    status: possible              # 248 aired by Khordad 1340 (see there)
     basis: "Constitution Day (14 Mordad). 246 and 246B are almost all Aref, the poet of the Constitutional Revolution, and both have «از خون جوانان وطن لاله دمیده» with Elaheh; 246 also «پیام دوشم از پیر می‌فروش آمد… یک ملتی به جوش آمد». Bijan Taraqqi recalls Pirnia asking him to replace «از خون جوانان وطن»; Taraqqi refused and suggested recording the tasnif and broadcasting it on the morning of the Constitution celebration, which Pirnia did (parand.se, via Amir). The year is the timeline's: 246 falls between Nowruz 1340 (241C) and Khaleghi's piece in 250 (composed Tir 1340). Replaces Amir's earlier Ordibehesht 1340 reading."
     basis_fa: "جشن مشروطیت (۱۴ مرداد): ۲۴۶ و ۲۴۶ب تقریباً همه از عارف‌اند و هر دو «از خون جوانان وطن لاله دمیده» را با صدای الهه دارند. به روایت بیژن ترقی، داوود پیرنیا خواست شعر این تصنیف عوض شود؛ ترقی نپذیرفت و پیشنهاد کرد تصنیف ضبط و صبح جشن مشروطیت پخش شود، و همین کار شد. سال را از جای برنامه در گاه‌شمار برآورد کرده‌ایم."
+  - program: "248"
+    date: "1340-02"               # Ordibehesht 1340: before the Khordad issue
+    status: likely
+    basis: "Radio Iran, Khordad 1340 (IRDC press archive, dated 1340/03/01, p. 21, «گل‌های رنگارنگ» verse page): Hafez's «نوید وصال» («نسیم باد صبا دوشم آگهی آورد») and Neshat's «فرخنده پیکری است که سر در هوای توست», two different poems, both in our 248 and in no other program. So 248 aired by Khordad 1340; the estimate was Shahrivar 1340. Used as a fixed point in Ordibehesht 1340 (an upper bound alone conflicts with the programs before it). This also means 246 did not air on Constitution Day (14 Mordad) 1340, and not in 1339 either (237, composed Azar 1339, comes before it): Taraqqi's story is about the tasnif being broadcast on that morning, not necessarily as program 246. 246 is now 'possible'."
+    basis_fa: "مجلهٔ رادیو ایران، خرداد ۱۳۴۰: دو شعر این برنامه («نسیم باد صبا دوشم آگهی آورد» از حافظ و «فرخنده پیکری است که سر در هوای توست» از نشاط) در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ پس این برنامه پیش از آن پخش شده بود."
   - program: "250"
     date: "1340-04"               # 1961-06 or later (composed)
     kind: not_before
@@ -121,6 +316,25 @@ golhaye-rangarang:
     status: confirmed
     basis: "A Khaleghi piece in it was composed 1340/12 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در اسفند ۱۳۴۰ ساخته شده است (فهرست آثار خالقی)."
+  - program: "263"
+    date: "1341-01-01"            # Nowruz 1341 (lower bound)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Radio Iran no. 67, Esfand 1340, Nowruz issue (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341."
+    basis_fa: "مجلهٔ رادیو ایران، شمارهٔ ۶۷ (اسفند ۱۳۴۰، ویژهٔ نوروز): برنامهٔ گل‌ها در سال نو «ساقی‌نامه»ای با اشعاری از حافظ و نظامی عرضه خواهد کرد. این برنامه ساقی‌نامهٔ نظامی («بیا ساقی آن می که جان‌پرور است») را پس از غزلی از حافظ دارد."
+  - program: "264"
+    date: "1341-01-01"            # Nowruz 1341
+    status: possible
+    basis: "Radio Iran no. 67 (Esfand 1340, Nowruz issue) prints a Golha-ye Rangarang transcript headed «عید فرخنده» with Runi's «جشن فرخندهٔ فروردین است» and Saadi's «وقت آن است که مردم ره صحرا گیرند / خاصه اکنون که بهار آمد و فروردین است». No program in our files has Runi's poem. 264 (held by the British Library and the Golha Project, not on our site; we have only 264B) falls at Nowruz 1341 between 263 (est. 30 Farvardin) and 264B; 253 is the other gap but falls in autumn 1340. To confirm against the 264 transcript on golha.co.uk."
+    basis_fa: "مجلهٔ رادیو ایران، شمارهٔ ۶۷ (اسفند ۱۳۴۰، ویژهٔ نوروز)، متن برنامه‌ای از گل‌های رنگارنگ را با عنوان «عید فرخنده» چاپ کرده است: «جشن فرخندهٔ فروردین است، روز بازار گل و نسرین است» از رونی و «خاصه اکنون که بهار آمد و فروردین است» از سعدی. این شعرها در برنامه‌های موجود در سایت نیست؛ احتمالاً برنامهٔ ۲۶۴ است."
+  - program: "265"
+    date: "1341-01-01"            # Nowruz 1341 (lower bound)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Same Radio Iran article: new pieces by Vaziri, Aref and Sheyda announced for 1341. 265 opens the run of tasnifs by Ali-Akbar Sheyda (265, 269, 270, 275, 276, 280–291, 298, 302…); before it only 229 has one. The estimate puts 265 in Ordibehesht 1341."
+    basis_fa: "به نوشتهٔ همان مقاله، گل‌ها در سال ۱۳۴۱ آهنگ‌هایی از وزیری، عارف و شیدا عرضه خواهد کرد. تصنیف‌های علی‌اکبر شیدا از همین برنامه پیاپی در گل‌های رنگارنگ می‌آیند."
   - program: "267"
     date: "1340-09"               # 1961-11 or later (composed)
     kind: not_before
@@ -183,7 +397,7 @@ golhaye-rangarang:
   - program: "337"
     date: ""                      # undated event
     status: possible
-    basis: "Amir: «بازآمد، بازآمد، گل من ز سفر بازآمد» was made for the Shah and Farah's reconciliation after she left Iran upset (per Mansoureh Pirnia, Radio Farda interview). No date for the event. Amir: no trip by Farah to Europe, or return, is recorded for winter 1342, where the estimates put 337."
+    basis: "Amir: «بازآمد، بازآمد، گل من ز سفر بازآمد» was made for the Shah and Farah's reconciliation after she left Iran upset (per Mansoureh Pirnia, Radio Farda «۴۰ سال، ۴۰ گفتگو», Azar 1398, https://www.radiofarda.com/a/forty-years-forty-interviews-mansoureh-pirnia/30297020.html ; also pirastehfar.blogsky.com, which credits the lyric to Moeini Kermanshahi). No date for the event. Amir: no trip by Farah to Europe, or return, is recorded for winter 1342, where the estimates put 337."
     basis_fa: "«بازآمد، گل من ز سفر بازآمد» برای آشتی شاه و فرح ساخته شد (به روایت منصوره پیرنیا). تاریخ رویداد معلوم نیست: در زمستان ۱۳۴۲، که برآورد ما برای این برنامه است، سفر یا بازگشتی از اروپا برای فرح ثبت نشده است."
   - program: "338"
     date: "1342-11"               # 1964-01 or later (composed)
@@ -257,7 +471,7 @@ golhaye-rangarang:
   - program: "405"
     date: "1345"                  # ~1966
     status: likely
-    basis: "Amir: the last program recorded under Davud Pirnia. He left after the 1345 inspection by the Ministry of Information (Donya-e-Eqtesad); Radio Farda says he ran Golha for eleven years, until 1346. Recorded, not necessarily aired, then."
+    basis: "Amir: the last program recorded under Davud Pirnia. He left after the 1345 inspection by the Ministry of Information (Donya-e-Eqtesad); Radio Farda says he ran Golha for eleven years, until 1346. Recorded, not necessarily aired, then. Aban 1345: two singers agitated against him, inspectors were sent by Information Minister Houshang Ansari and he resigned at once; 405 named as the last (YJC https://www.yjc.ir/fa/news/8910506 ; HarmonyTalk https://www.harmonytalk.com/133605/ ; fa.wikipedia «داوود پیرنیا»). His son Bijan: he left in Aban 1345 and died 'exactly five years later', Aban 1350 (interview, 3 Dey 1394, f-malekpoor.blogfa.com). Other dates in print: 1344 (Daneshnameh-ye Jahan-e Eslam, WikiFeqh) and 1346 (Encyclopaedia Iranica «GOLHĀ, BARNĀMA-YE»; Lewisohn's 'eleven years'). Against Aban 1345: Shajarian's debut, Barg-e Sabz 216 on 15 Azar 1346, is told as approved by Pirnia (iranmusicology.com)."
     basis_fa: "آخرین برنامه‌ای که زیر نظر داوود پیرنیا ضبط شد. پیرنیا پس از بازرسی وزارت اطلاعات در ۱۳۴۵ از گل‌ها کناره گرفت."
   - program: "420"
     date: "1345-10-22"            # 1967-01-12, Thursday
@@ -303,6 +517,19 @@ golhaye-rangarang:
     status: likely
     basis: "Hayedeh's first program: her career began in 1347 with «آزاده» (Tajvidi, on Rahi Moayyeri's last poem) with the Golha orchestra (Persian Wikipedia via last.fm). 470 is her first in our files and contains «آزاده‌ام من». Matches Amir's note that 470 is tied to Rahi."
     basis_fa: "نخستین برنامهٔ هایده: «آزاده»، ساختهٔ علی تجویدی بر آخرین سرودهٔ رهی معیری، در ۱۳۴۷."
+  - program: "471"
+    date: "1347-08"               # Aban 1347 (upper bound)
+    kind: released_by
+    status: confirmed
+    basis: "Javanan magazine, Aban 1347 (IRDC press archive, archive.irdc.ir): Homeira's 'latest song' «مرا نفریبی» 'was broadcast as number 471 in Golha-ye Rangarang', and its record could not be had even at several times the price, so it had aired some weeks before. Our 471 is Homeira with Taraghi's «خدا کند ای گل، مرا نفریبی»."
+    basis_fa: "مجلهٔ جوانان، آبان ۱۳۴۷: آخرین ترانهٔ حمیرا، «مرا نفریبی»، «با شمارهٔ ۴۷۱ در برنامهٔ گل‌های رنگارنگ رادیو پخش شد» و صفحه‌اش در بازار به چند برابر قیمت هم به دست نمی‌آمد."
+  - program: "471"
+    date: "1346-12"               # after Homeira's wedding (lower bound, approximate)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Same Javanan article: Parviz gave Homeira the song «هدیه عشق» as a wedding present, and «مرا نفریبی» is her answer, 'now'; they had been married about eight and a half months, so the wedding was around Bahman/Esfand 1346. Lower bound only if the song came after the wedding."
+    basis_fa: "به نوشتهٔ همان مقاله، پرویز ترانهٔ «هدیهٔ عشق» را هدیهٔ عروسی به حمیرا داد و «مرا نفریبی» پاسخ اوست؛ ازدواجشان حدود هشت ماه و نیم پیش از آبان ۱۳۴۷ بود."
   - program: "474"
     date: "1347-06"               # Shahrivar 1347, after the earthquake of 9 Shahrivar
     status: likely
@@ -398,16 +625,24 @@ performers:
     source: "Amir"
   - name: "اکبر گلپایگانی"
     joined: "1337"
-    first_program: "225"
-    source: "Ecoiran: joined Golha in 1337 at Pirnia's invitation (started in Golha-ye Javidan)"
+    first_program: "197B"
+    source: "Ecoiran: joined Golha in 1337 at Pirnia's invitation (started in Golha-ye Javidan). fa.wikipedia «اکبر گلپایگانی»: first Golha broadcast with instruments «مست مستم ساقیا دستم بگیر» (lyric Bijan Taraghi), 3 Farvardin 1338 — but 197B (estimated Shahrivar 1337) already has him, so that date may be for Javidan only. He told CGIE he was 18 when Pirnia invited him (~1330), https://www.cgie.org.ir/fa/news/9149 ."
   - name: "مهستی"
     joined: "~1344"
     first_program: "420"
     source: "Started about three years before Hayedeh (1347), per Persian Wikipedia via last.fm"
   - name: "محمدرضا شجریان"
-    joined: "1346-07"
+    joined: "1346-09"
     first_program: "472"
-    source: "First broadcast in autumn 1346, Barg-e Sabz 216 (Tejarat News)"
+    source: "First broadcast Barg-e Sabz 216 (Afshari, santur Reza Varzandeh), eve of Friday 15 Azar 1346, as «سیاوش بیدکانی» (VOA Persian 17 May 2010, https://ir.voanews.com/persiannewsarts/shajarian-2010-5-17-93943429 ; CRI Persian 22 Jul 2011; Tejarat News: autumn 1346). Sang as «سیاوش» until 1350 (Gooya, https://news.gooya.com/2020/10/post-44074.php)."
+  - name: "ایرج"
+    joined: "1336"
+    first_program: "220B"
+    source: "Joined at Pirnia's invitation in 1336; first program Barg-e Sabz 43 (HarmonyTalk «نگاهی به آثار و توانایی های حسین خواجه امیری (۱)»; Mehr via Noandish, https://noandish.com/fa/news/218880)"
+  - name: "عبدالوهاب شهیدی"
+    joined: "1339"
+    first_program: "264B"
+    source: "fa.wikipedia «عبدالوهاب شهیدی» and HarmonyTalk: with Golha from 1339 to 1357, three to six programs a month; another bio says 1336-37 (abdolvahab-shahidi.blogfa.com)"
   - name: "هایده"
     joined: "1347"
     first_program: "470"
