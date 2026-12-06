@@ -131,10 +131,21 @@ golhaye-rangarang:
     basis: "Ettela'at-e Haftegi (IRDC press archive, issue not yet identified): Marzieh's first Golha-ye Javidan program was in Abu Ata, opening «چه شود اگر چو چنگم تو شبی به بر بگیری», aired on New Year's eve; Pirnia invited her 'two years' before the article. That is Javidan, not Rangarang, but our 221 (Marzieh, Abu Ata) has the same ghazal, as does 227 (Marzieh and Golpa, Abu Ata). If 221 was that New Year's eve program it would be the eve of Nowruz 1339 (estimate: Bahman 1338). Needs the issue date."
     basis_fa: "به نوشتهٔ اطلاعات هفتگی، نخستین برنامهٔ مرضیه در گل‌های جاویدان در ابوعطا بود با غزل «چه شود اگر چو چنگم تو شبی به بر بگیری» و در شب سال نو پخش شد. همین غزل در ابوعطا با صدای مرضیه در این برنامه هم هست. تاریخ این شمارهٔ مجله هنوز معلوم نیست."
   - program: "224B"
-    date: "1339-01-01"            # 1960-03-21, Nowruz
-    status: likely
-    basis: "Amir: 224B and 224C fit Nowruz/spring (9 and 8 spring words, «چون نسیم نوبهار بر آشیانم کن گذر»). One year after 209B; 237 (composed Azar 1339) comes after."
+    date: "1338-12"               # Esfand 1338, the run-up to Nowruz 1339
+    status: possible              # not a fixed point now: 226 (Esfand 1338) is
+    basis: "Amir: 224B and 224C fit Nowruz/spring (9 and 8 spring words, «چون نسیم نوبهار بر آشیانم کن گذر»). One year after 209B; 237 (composed Azar 1339) comes after. Moved from 1 Farvardin 1339 to Esfand 1338 and no longer a fixed point: the Radio Iran issue of Esfand 1338 already prints verses from 225 and 226 (see there), so 224B aired before Nowruz, in the spring run-up, like 205 a year earlier; 226 is now the fixed point and 224B-225 fall in the weeks before it."
     basis_fa: "۲۲۴ب و ۲۲۴ث بهاری‌اند («چون نسیم نوبهار بر آشیانم کن گذر»)؛ برنامهٔ نوروز ۱۳۳۹."
+  - program: "225"
+    date: "1338-12"               # Esfand 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Esfand 1338 (IRDC press archive, dated 1338/12/01, p. 21, «گل‌های رنگارنگ» verse page): «ای زندگی تن و توانم همه تو» and «دانی شب چیست؟ بشنو ای فرزانه», both in our 225. The verse pages print poems listeners asked for after hearing them, so 225 aired by Esfand 1338."
+    basis_fa: "مجلهٔ رادیو ایران، اسفند ۱۳۳۸: دو رباعی این برنامه («ای زندگی تن و توانم همه تو» و «دانی شب چیست؟ بشنو ای فرزانه») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "226"
+    date: "1338-12"               # Esfand 1338
+    status: likely
+    basis: "Same page (Radio Iran, Esfand 1338): «تا خواسته‌ام از تو تو را خواسته‌ام», «گر نور ده دیدهٔ گریان منی» and «عیبم مکن ای خواجه اگر می نوشم», all three in our 226. The verse pages print poems listeners asked for after hearing them, so 226 aired by Esfand 1338, most likely within the weeks before; used as a fixed point (mid-Esfand). Most other verses on the page are in none of our files."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (اسفند ۱۳۳۸): سه رباعی این برنامه («تا خواسته‌ام از تو تو را خواسته‌ام»، «گر نور ده دیدهٔ گریان منی»، «عیبم مکن ای خواجه اگر می نوشم»)؛ پس این برنامه پیش از آن پخش شده بود."
   - program: "237"
     date: "1339-09"               # Azar 1339 (composed; lower bound)
     kind: not_before
