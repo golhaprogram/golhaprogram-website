@@ -25,6 +25,11 @@
 #     schedules: EAP1200/1/11, https://eap.bl.uk/collection/EAP1200-1-11
 #   * Iranian press archive (IRDC), full-text OCR, e.g. Javanan, Ettela'at-e
 #     Haftegi: https://archive.irdc.ir/ — covers the 1345-1349 gap between the two.
+# - Radio Iran magazine, Nowruz 1341 (IRDC press archive, p. 7, «برنامهٔ گلها»):
+#   with the new year Golha "steps into its eighth year" and "has so far made 637
+#   programs" (all series together). Javidan 129 (Farvardin 1338) likewise says
+#   it enters Golha's fifth year. Both count from 1334, a year before the usual
+#   start date (Nowruz 1335, Iranica, Lewisohn).
 #
 #   program:  file name (without .md)
 #   date:     Solar Hijri YYYY-MM-DD (Gregorian in the comment)
@@ -147,6 +152,20 @@ golhaye-rangarang:
     status: confirmed
     basis: "A Khaleghi piece in it was composed 1340/12 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در اسفند ۱۳۴۰ ساخته شده است (فهرست آثار خالقی)."
+  - program: "263"
+    date: "1341-01-01"            # Nowruz 1341 (lower bound)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Radio Iran magazine, Nowruz 1341 (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341."
+    basis_fa: "مجلهٔ رادیو ایران، نوروز ۱۳۴۱: برنامهٔ گل‌ها در سال نو «ساقی‌نامه»ای با اشعاری از حافظ و نظامی عرضه خواهد کرد. این برنامه ساقی‌نامهٔ نظامی («بیا ساقی آن می که جان‌پرور است») را پس از غزلی از حافظ دارد."
+  - program: "265"
+    date: "1341-01-01"            # Nowruz 1341 (lower bound)
+    kind: not_before
+    point: false
+    status: possible
+    basis: "Same Radio Iran article: new pieces by Vaziri, Aref and Sheyda announced for 1341. 265 opens the run of tasnifs by Ali-Akbar Sheyda (265, 269, 270, 275, 276, 280–291, 298, 302…); before it only 229 has one. The estimate puts 265 in Ordibehesht 1341."
+    basis_fa: "به نوشتهٔ همان مقاله، گل‌ها در سال ۱۳۴۱ آهنگ‌هایی از وزیری، عارف و شیدا عرضه خواهد کرد. تصنیف‌های علی‌اکبر شیدا از همین برنامه پیاپی در گل‌های رنگارنگ می‌آیند."
   - program: "267"
     date: "1340-09"               # 1961-11 or later (composed)
     kind: not_before
