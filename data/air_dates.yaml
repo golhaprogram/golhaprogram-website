@@ -25,11 +25,19 @@
 #     schedules: EAP1200/1/11, https://eap.bl.uk/collection/EAP1200-1-11
 #   * Iranian press archive (IRDC), full-text OCR, e.g. Javanan, Ettela'at-e
 #     Haftegi: https://archive.irdc.ir/ — covers the 1345-1349 gap between the two.
-# - Radio Iran magazine, Nowruz 1341 (IRDC press archive, p. 7, «برنامهٔ گلها»):
-#   with the new year Golha "steps into its eighth year" and "has so far made 637
-#   programs" (all series together). Javidan 129 (Farvardin 1338) likewise says
+# - Radio Iran magazine no. 67, Esfand 1340, Nowruz special issue (editor
+#   Naser al-Din Shah-Hosseini; IRDC press archive, dated 1340/12/01), p. 7,
+#   «برنامهٔ گلها»: with the new year Golha "steps into its eighth year" and "has
+#   so far made 637 programs" (all series together). Javidan 129 (Farvardin 1338) likewise says
 #   it enters Golha's fifth year. Both count from 1334, a year before the usual
 #   start date (Nowruz 1335, Iranica, Lewisohn).
+#   The same issue's radio schedule has «برنامهٔ گلها» weekly on Monday at 21:30
+#   (Barg-e Sabz on Thursday, same slot) and «برنامهٔ گلها» at 01:15 in the
+#   overnight block (pp. 9, 11): one new program a week.
+#   It also prints transcripts: Golha-ye Javidan (p. 20, Habib Khorasani) and
+#   Golha-ye Rangarang (p. 25, «عید فرخنده»: Runi's «جشن فرخندهٔ فروردین است /
+#   روز بازار گل و نسرین است» and Saadi's «… خاصه اکنون که بهار آمد و فروردین
+#   است»). Runi's poem is in none of our programs (Saadi's is in 427); see 264.
 #
 #   program:  file name (without .md)
 #   date:     Solar Hijri YYYY-MM-DD (Gregorian in the comment)
@@ -157,8 +165,13 @@ golhaye-rangarang:
     kind: not_before
     point: false
     status: possible
-    basis: "Radio Iran magazine, Nowruz 1341 (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341."
-    basis_fa: "مجلهٔ رادیو ایران، نوروز ۱۳۴۱: برنامهٔ گل‌ها در سال نو «ساقی‌نامه»ای با اشعاری از حافظ و نظامی عرضه خواهد کرد. این برنامه ساقی‌نامهٔ نظامی («بیا ساقی آن می که جان‌پرور است») را پس از غزلی از حافظ دارد."
+    basis: "Radio Iran no. 67, Esfand 1340, Nowruz issue (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341."
+    basis_fa: "مجلهٔ رادیو ایران، شمارهٔ ۶۷ (اسفند ۱۳۴۰، ویژهٔ نوروز): برنامهٔ گل‌ها در سال نو «ساقی‌نامه»ای با اشعاری از حافظ و نظامی عرضه خواهد کرد. این برنامه ساقی‌نامهٔ نظامی («بیا ساقی آن می که جان‌پرور است») را پس از غزلی از حافظ دارد."
+  - program: "264"
+    date: "1341-01-01"            # Nowruz 1341
+    status: possible
+    basis: "Radio Iran no. 67 (Esfand 1340, Nowruz issue) prints a Golha-ye Rangarang transcript headed «عید فرخنده» with Runi's «جشن فرخندهٔ فروردین است» and Saadi's «وقت آن است که مردم ره صحرا گیرند / خاصه اکنون که بهار آمد و فروردین است». No program in our files has Runi's poem. 264 (held by the British Library and the Golha Project, not on our site; we have only 264B) falls at Nowruz 1341 between 263 (est. 30 Farvardin) and 264B; 253 is the other gap but falls in autumn 1340. To confirm against the 264 transcript on golha.co.uk."
+    basis_fa: "مجلهٔ رادیو ایران، شمارهٔ ۶۷ (اسفند ۱۳۴۰، ویژهٔ نوروز)، متن برنامه‌ای از گل‌های رنگارنگ را با عنوان «عید فرخنده» چاپ کرده است: «جشن فرخندهٔ فروردین است، روز بازار گل و نسرین است» از رونی و «خاصه اکنون که بهار آمد و فروردین است» از سعدی. این شعرها در برنامه‌های موجود در سایت نیست؛ احتمالاً برنامهٔ ۲۶۴ است."
   - program: "265"
     date: "1341-01-01"            # Nowruz 1341 (lower bound)
     kind: not_before
