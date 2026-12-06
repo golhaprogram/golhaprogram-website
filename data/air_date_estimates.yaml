@@ -106,8 +106,8 @@
   precision_days: 31
   fixed: false
 210B:
-  estimate: '1338-02-05'
-  gregorian: '1959-04-26'
+  estimate: '1338-01-31'
+  gregorian: '1959-04-21'
   precision_days: 46
   fixed: false
 '211':

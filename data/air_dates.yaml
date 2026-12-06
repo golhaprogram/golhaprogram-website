@@ -55,6 +55,7 @@
 #   nothing from 214-218, the programs before it; single poems recur in 227,
 #   227B, 232, 233, 241C and later. Like Azar 1338, it points to programs we
 #   lack or a longer, varying lag.
+#   Farvardin 1338 p. 19 → 210 (named: «برنامهٔ شمارهٔ ۲۱۰») and 210B.
 #   Dey 1338 p. 21 → 219/219B (Azar 1338, dated independently by Azerbaijan
 #   Day): the pattern holds for a program we can date another way.
 #   Bahman 1338 p. 21 (Rahi «نیلوفر», Amiri Firuzkuhi «من کیستم», Kalim «شب
@@ -125,6 +126,18 @@ golhaye-rangarang:
     status: likely
     basis: "Changed from 1 Farvardin to the month of Farvardin (Amir): with 205 in Esfand at a program every 7–10 days, 208 falls around Nowruz and 209/209B in Farvardin. Amir: 209 and 209B are spring/Nowruz programs (209 «نوبهار است بیا تا به چمن روی کنیم»; 209B has 7 spring words). The whole spring run is 205–212 (Amir): 205, 206 and 209 share «نوبهار است بیا تا به چمن روی کنیم», 212 «درخت غنچه برآورد و بلبلان مستند». The next Nowruz cluster is 224B/224C, a year later."
     basis_fa: "برنامه‌های ۲۰۵ تا ۲۱۲ بهاری‌اند («نوبهار است بیا تا به چمن روی کنیم»)؛ ۲۰۹ب برنامهٔ نوروز ۱۳۳۸."
+  - program: "210"
+    date: "1338-01"               # Farvardin 1338 (upper bound)
+    kind: released_by
+    status: confirmed
+    basis: "Radio Iran, Farvardin 1338 (IRDC press archive, dated 1338/01/01, p. 19, «گل‌های رنگارنگ» verse page) prints Shahriar's «آمدی جانم به قربانت ولی حالا چرا» headed «برنامهٔ شمارهٔ ۲۱۰»: the only verse page so far that names its program. Our 210 has it, and Rahi's «عزم وداع کرد جوانی به روستای» from the same page."
+    basis_fa: "مجلهٔ رادیو ایران، فروردین ۱۳۳۸: غزل شهریار «آمدی جانم به قربانت ولی حالا چرا» با عنوان «برنامهٔ شمارهٔ ۲۱۰» چاپ شده است؛ پس این برنامه پیش از آن پخش شده بود."
+  - program: "210B"
+    date: "1338-01"               # Farvardin 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Same page (Radio Iran, Farvardin 1338): Saadi's «گویند رفیقانم در عشق چه سرداری», in our 210B (and again in 395 and 427), plus Shahriar's poem, which 210B repeats."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (فروردین ۱۳۳۸): «گویند رفیقانم در عشق چه سرداری» از سعدی."
   - program: "216"
     date: "1337"                  # 1958-03 to 1959-03
     status: possible              # Amir: weak source; not used as a fixed point
