@@ -77,6 +77,16 @@ golhaye-rangarang:
     status: confirmed
     basis: "Amir: memorial for Abolhasan Saba: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاویدان نهاد», «بگریم خون که ناگه صبا رفت». Saba died the night before Friday 29 Azar 1336 (20 Dec 1957). 172 is the last program in our files with Saba playing. Not on our site."
     basis_fa: "در سوگ ابوالحسن صبا: «شب جمعه بیست و نهم آذر بود که… سالکی به نام ابوالحسن صبا… پای به عرصهٔ زندگانی جاوید نهاد». صبا شب جمعه ۲۹ آذر ۱۳۳۶ درگذشت."
+  - program: "190"
+    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date
+    status: possible
+    basis: "Radio Iran, 25 Shahrivar 1337 (IRDC press archive, p. 17, «گل‌های رنگارنگ»): a page of verses from several Rangarang programs, by poet. Five are in our 190: Amir Khosrow Dehlavi «بخدا که سینهٔ من بشکاف و دل برون کن», Zoghi Esfahani, Saadi «بخدا اگر به دردم بکشی که برنگردم», Kalim («کلیم همدانی» there, «کلیم کاشانی» in our file), and «سر کوی دوست عمری قدم از وفا زدم من» credited to «ایزد» (in our file under Kazem Rajavi Dilmaqani). Most other verses are in none of our programs, probably from the 180s-190s we lack. If the page shows programs of the month around the issue (as the Nowruz 1341 issue printed the coming Nowruz program), 190 aired around Shahrivar 1337; the estimate is Khordad 1337. Not a fixed point until we know what period these pages cover."
+    basis_fa: "مجلهٔ رادیو ایران، ۲۵ شهریور ۱۳۳۷: صفحه‌ای از شعرهای چند برنامهٔ گل‌های رنگارنگ. پنج شعر این برنامه در آن هست: «بخدا که سینهٔ من بشکاف» از امیرخسرو دهلوی، ذوقی اصفهانی، «بخدا اگر به دردم بکشی که برنگردم» از سعدی، کلیم و «سر کوی دوست عمری قدم از وفا زدم من»."
+  - program: "201"
+    date: "1337-06-25"            # 1958-09-16, Radio Iran issue date
+    status: possible
+    basis: "Same Radio Iran page (25 Shahrivar 1337): Emad Faqih Kermani «من ذکر روضه کردم و کوی تو خواستم», which is in our 201. Estimate: Aban 1337. As an upper bound (released_by) it can't be applied alone: 200 and 200B, which come before it, are estimated in Mehr, so it would have to be a fixed point."
+    basis_fa: "همان صفحهٔ مجلهٔ رادیو ایران (۲۵ شهریور ۱۳۳۷): «من ذکر روضه کردم و کوی تو خواستم» از عماد فقیه کرمانی."
   - program: "204"
     date: "1337-11-03"            # 1959-01-23, 13 Rajab 1378, Imam Ali's birthday
     status: likely
