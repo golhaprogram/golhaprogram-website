@@ -50,6 +50,8 @@
 #   Farvardin 1339 p. 21 (tasnifs «عشق و بهار» Nezami, «رسوای عشق» Khaleghi,
 #   «آه سحر», «وادل من», «دیار حافظ» Rahi): none in our files as a whole; only
 #   stray lines recur (241B, 502). Probably from the programs we lack.
+#   Dey 1338 p. 21 → 219/219B (Azar 1338, dated independently by Azerbaijan
+#   Day): the pattern holds for a program we can date another way.
 #   Bahman 1338 p. 21 (Rahi «نیلوفر», Amiri Firuzkuhi «من کیستم», Kalim «شب
 #   وصال», Hasan Mirza Safavi, Heyrat): nothing in our files, not even 220-222
 #   (est. Dey 1338). If each issue prints the previous weeks' programs (Esfand
@@ -134,6 +136,12 @@ golhaye-rangarang:
     status: possible
     basis: "Ettela'at-e Haftegi (IRDC press archive, issue not yet identified): Marzieh's first Golha-ye Javidan program was in Abu Ata, opening «چه شود اگر چو چنگم تو شبی به بر بگیری», aired on New Year's eve; Pirnia invited her 'two years' before the article. That is Javidan, not Rangarang, but our 221 (Marzieh, Abu Ata) has the same ghazal, as does 227 (Marzieh and Golpa, Abu Ata). If 221 was that New Year's eve program it would be the eve of Nowruz 1339 (estimate: Bahman 1338). Needs the issue date."
     basis_fa: "به نوشتهٔ اطلاعات هفتگی، نخستین برنامهٔ مرضیه در گل‌های جاویدان در ابوعطا بود با غزل «چه شود اگر چو چنگم تو شبی به بر بگیری» و در شب سال نو پخش شد. همین غزل در ابوعطا با صدای مرضیه در این برنامه هم هست. تاریخ این شمارهٔ مجله هنوز معلوم نیست."
+  - program: "219"
+    date: "1338-10"               # Dey 1338 (upper bound)
+    kind: released_by
+    status: likely
+    basis: "Radio Iran, Dey 1338 (IRDC press archive, dated 1338/10/01, p. 21, «گل‌های رنگارنگ» verse page) prints Eraqi's ghazal «خوشا دردی که درمانش تو باشی… خوشا چشمی که رخسار تو بیند», which is in our 219 and again in 219B (Azerbaijan Day, 21 Azar 1338). The rest of the page (Rahi «ما را دلی بود که ز دنیای دیگر است», Nezami's «پیرزنی را ستمی درگرفت», Moayyed Sabeti, Attar «چیست عشق؟ از خویش بیرون آمدن») is in none of our files. Checks the method: an issue prints programs from the weeks before it, and 219B is dated independently."
+    basis_fa: "مجلهٔ رادیو ایران، دی ۱۳۳۸: غزل عراقی «خوشا دردی که درمانش تو باشی» در صفحهٔ شعرهای گل‌های رنگارنگ آمده است؛ این غزل در برنامه‌های ۲۱۹ و ۲۱۹ب (۲۱ آذر ۱۳۳۸) هست."
   - program: "224B"
     date: "1338-12"               # Esfand 1338, the run-up to Nowruz 1339
     status: possible              # not a fixed point now: 226 (Esfand 1338) is
