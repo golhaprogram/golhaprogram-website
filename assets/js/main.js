@@ -4,6 +4,7 @@ import { initializeSearch } from './components/Search.js';
 import { initializeThisMonth } from './components/ThisMonth.js';
 import { initializeLyricsSync } from './components/LyricsSync.js';
 import { initializeStickyPlayer } from './components/StickyPlayer.js';
+import { initializeTimeLinks } from './components/TimeLinks.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -42,6 +43,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeStickyPlayer();
   } catch (err) {
     console.error('Error initializing sticky player:', err);
+  }
+
+  // Links to a moment (#t=…) and the share button (program pages)
+  try {
+    initializeTimeLinks();
+  } catch (err) {
+    console.error('Error initializing time links:', err);
   }
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)

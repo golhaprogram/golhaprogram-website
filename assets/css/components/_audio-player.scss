@@ -125,8 +125,49 @@
 }
 
 .program .audio-container audio,
-.program .download-button {
+.program .download-button,
+.program .share-button {
   margin-top: 0;
+}
+
+/* Share the current moment (TimeLinks.js): looks like the download button. */
+.share-button {
+  @extend .download-button;
+  font: inherit;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* A shared link (#t=…) the browser won't start by itself: one tap plays. */
+.play-from {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0.35rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.share-toast {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 /* «همراهی با شعر» toggle, shown only when the program has timed lyrics */
@@ -192,6 +233,30 @@
   background: color-mix(in srgb, var(--accent-color) 16%, transparent);
   box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--accent-color) 16%, transparent);
   font-weight: 600;
+}
+
+/* Share button on the line being sung (LyricsSync.js) */
+.line-share {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 0.4em;
+  padding: 0.15em;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent-color);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  }
+}
+
+/* The line a shared link points to, for a few seconds after it opens */
+.lyric-line.is-linked {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 0.15em;
 }
 
 /* Between lines, while only the music plays: a thin bar where the text is
