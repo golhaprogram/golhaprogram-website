@@ -4,8 +4,7 @@
 // Without this, Chrome guesses: the page title, the URL as the second line,
 // the site icon, and only play/pause. Here: «گل‌های رنگارنگ ۱۰۳», singers ·
 // dastgah, the program's podcast cover, and ±10 s buttons (also headphone
-// buttons, where the device maps them; on Android, as the previous/next
-// track buttons, see below). The values come from data-media-*
+// buttons, where the device maps them). The values come from data-media-*
 // on the player (layouts/partials/audio-player.html).
 
 const SKIP = 10; // seconds, when the system doesn't say how far
@@ -54,14 +53,6 @@ export function initializeMediaSession() {
       else seekTo(e.seekTime);
     },
   };
-  // Android (13+) builds the buttons beside play/pause only from previous/next
-  // track; Chrome doesn't show seekbackward/seekforward there. So on Android
-  // the track buttons skip ±10 s too (with track icons: the best it offers).
-  // Not elsewhere: iOS would show track buttons instead of its ±skip ones.
-  if (/Android/i.test(navigator.userAgent)) {
-    handlers.previoustrack = () => seekTo(audio.currentTime - SKIP);
-    handlers.nexttrack = () => seekTo(audio.currentTime + SKIP);
-  }
   for (const [action, fn] of Object.entries(handlers)) {
     try { ms.setActionHandler(action, fn); } catch {} // an action this browser doesn't know
   }
