@@ -3,7 +3,17 @@
 
 {{- /* Marks where the player starts, so JS can tell when it's stuck to the top. */}}
 <div class="audio-player-sentinel" aria-hidden="true"></div>
-<div class="audio-player"{{ with $vtt }} data-lyrics-sync{{ end }}>
+{{- /* For the phone's lock screen / notification (MediaSession.js): title,
+     singers · dastgah, and the program's podcast cover (Golha-ye Rangarang),
+     else the site icon. */}}
+{{- $title := printf "%s %s" (replace .Params.program_type "-" " ") .Params.program_number -}}
+{{- $artist := delimit (.Params.singers | default slice) "، " -}}
+{{- with .Params.dastgah }}{{ $artist = cond (eq $artist "") . (printf "%s · %s" $artist .) }}{{ end -}}
+{{- $art := dict "url" ("android-chrome-512x512.png" | absURL) "size" "512x512" -}}
+{{- if .Parent.Params.podcast }}{{ $art = dict "url" (partial "podcast-art.html" .).url "size" "1400x1400" }}{{ end -}}
+<div class="audio-player"{{ with $vtt }} data-lyrics-sync{{ end }}
+  data-media-title="{{ $title }}" data-media-artist="{{ $artist }}"
+  data-media-art="{{ $art.url }}" data-media-art-size="{{ $art.size }}">
   {{- /* One-line title, shown only while the player is stuck to the top. */}}
   <div class="player-title" aria-hidden="true">
     {{- replace .Params.program_type "-" " " }} {{ .Params.program_number -}}

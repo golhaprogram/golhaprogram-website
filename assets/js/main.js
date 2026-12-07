@@ -5,6 +5,7 @@ import { initializeThisMonth } from './components/ThisMonth.js';
 import { initializeLyricsSync } from './components/LyricsSync.js';
 import { initializeStickyPlayer } from './components/StickyPlayer.js';
 import { initializeTimeLinks } from './components/TimeLinks.js';
+import { initializeMediaSession } from './components/MediaSession.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -50,6 +51,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeTimeLinks();
   } catch (err) {
     console.error('Error initializing time links:', err);
+  }
+
+  // Lock screen / notification: title, singers, cover, ±10 s (program pages)
+  try {
+    initializeMediaSession();
+  } catch (err) {
+    console.error('Error initializing media session:', err);
   }
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)
