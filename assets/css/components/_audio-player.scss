@@ -28,6 +28,246 @@
   margin: 1rem auto 0;
 }
 
+/* The player's own controls (assets/js/components/PlayerControls.js), over
+   the same <audio>. Left to right like other players. One row on wide
+   screens; on phones the bar gets its own row, except when stuck. */
+.has-controls .audio-container audio {
+  display: none;
+}
+
+.has-controls .audio-container {
+  max-width: 760px;
+}
+
+.pc {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-areas: "buttons cur bar dur extra";
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+  min-width: 0;
+  color: var(--text-color);
+}
+
+.pc-buttons {
+  grid-area: buttons;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.pc-cur { grid-area: cur; }
+.pc-bar { grid-area: bar; }
+.pc-dur { grid-area: dur; }
+
+.pc-extra {
+  grid-area: extra;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0.3rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  }
+}
+
+.pc-play {
+  width: 44px;
+  height: 44px;
+  margin-inline: 0.15rem;
+  background: var(--accent-color);
+  color: var(--player-background);
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 85%, var(--text-color));
+  }
+
+  &.is-loading {
+    animation: pc-loading 1s ease-in-out infinite;
+  }
+}
+
+@keyframes pc-loading {
+  50% { opacity: 0.55; }
+}
+
+.pc-time {
+  min-width: 3.1em;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.pc-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.pc-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-color) 14%, transparent);
+}
+
+.pc-loaded,
+.pc-played {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 0;
+  border-radius: inherit;
+}
+
+.pc-loaded {
+  background: color-mix(in srgb, var(--text-color) 22%, transparent);
+}
+
+.pc-played {
+  background: var(--accent-color);
+}
+
+/* Where each poem starts */
+.pc-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pc-mark {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text-color);
+  opacity: 0.5;
+}
+
+.pc-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--player-background);
+  transform: translate(-50%, -50%);
+  transition: width 0.1s, height 0.1s;
+}
+
+.pc-bar:focus-visible .pc-thumb {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.pc-bar.is-dragging .pc-thumb {
+  width: 18px;
+  height: 18px;
+}
+
+.pc-speed {
+  min-width: 2.9em;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+
+  &.is-changed {
+    color: var(--accent-color);
+    font-weight: 600;
+  }
+}
+
+.pc-volume {
+  width: 72px;
+  accent-color: var(--accent-color);
+}
+
+/* Phones and tablets use their own volume buttons. */
+@media (pointer: coarse) {
+  .pc-vol,
+  .pc-volume {
+    display: none;
+  }
+}
+
+/* Phones: the bar on its own row, the buttons under it. */
+@media (max-width: 600px) {
+  .pc {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "cur bar dur"
+      "buttons buttons buttons";
+  }
+
+  .pc-buttons {
+    justify-self: center;
+  }
+
+  .pc-extra {
+    grid-area: buttons;
+    justify-self: end;
+  }
+
+  /* Stuck (usually the case while following the lyrics): one row, so the
+     player stays short. Skip buttons stay; the total time and speed go. */
+  .program .audio-player.is-stuck {
+    .pc {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "buttons bar cur";
+      column-gap: 0.35rem;
+    }
+
+    .pc-dur,
+    .pc-extra {
+      display: none;
+    }
+
+    .pc-btn {
+      min-width: 32px;
+      min-height: 32px;
+      padding: 0.2rem;
+    }
+
+    .pc-play {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+    }
+  }
+}
+
 /* Keep the player in view while the lyrics scroll (program pages). Once it's
    stuck (.is-stuck, set by assets/js/components/StickyPlayer.js) it gets
    compact and shows a one-line title. */
@@ -131,8 +371,10 @@
   }
 }
 
-/* A shared link (#t=…) the browser won't start by itself: one tap plays. */
-.play-from {
+/* A shared link (#t=…) the browser won't start by itself: one tap plays.
+   Same look: «ادامه از …», going back to where this browser left off. */
+.play-from,
+.resume-from {
   display: block;
   margin: 0.6rem auto 0;
   padding: 0.35rem 1rem;

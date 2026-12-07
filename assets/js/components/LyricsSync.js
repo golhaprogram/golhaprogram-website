@@ -142,6 +142,30 @@ export async function initializeLyricsSync() {
     .map(([cue, line]) => ({ start: cue.startTime, end: cue.endTime, line }))
     .sort((a, b) => a.start - b.start);
 
+  // Where each poem starts, for the marks on the progress bar
+  // (PlayerControls.js): a poem is what lies between two --- rules, and its
+  // label is the first «(…)» line in it. A reprise starts a poem again.
+  const sectionOf = new Map(); // <p> -> section { n, label }
+  {
+    let sec = { n: 0, label: '' };
+    for (const el of content.children) {
+      if (el.tagName === 'HR') { sec = { n: sec.n + 1, label: '' }; continue; }
+      if (el.tagName !== 'P') continue;
+      const t = el.textContent.trim();
+      if (!sec.label && /^\(.*\)$/.test(t)) sec.label = t.slice(1, -1);
+      sectionOf.set(el, sec);
+    }
+  }
+  const poems = [];
+  let lastSection = null;
+  for (const c of timeline) {
+    const sec = sectionOf.get(c.line.closest('p'));
+    if (sec && sec.n !== lastSection) poems.push({ t: c.start, label: sec.label });
+    if (sec) lastSection = sec.n;
+  }
+  audio._golhaPoems = poems;
+  audio.dispatchEvent(new CustomEvent('golha:poems', { detail: poems }));
+
   const gap = document.createElement('span');
   gap.className = 'music-gap';
   gap.setAttribute('aria-hidden', 'true');
