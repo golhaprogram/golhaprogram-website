@@ -7,7 +7,8 @@
 // - Play/pause, 10 s back and forward.
 // - A progress bar, left to right like other players (the page is RTL, the
 //   timeline isn't): what has loaded, what has played, and where each poem
-//   starts (marks from LyricsSync.js, a reprise gets its own). Drag or tap it;
+//   starts (marks from LyricsSync.js, a reprise gets its own; dragging near
+//   one snaps to it). Drag or tap it;
 //   with the keyboard it's a slider (←/→ 5 s, PageUp/PageDown 30 s,
 //   Home/End). While dragging, the time shows where you'd land; the audio
 //   only seeks on release.
@@ -23,6 +24,7 @@
 // (they're only hidden once this has started, and come back on an error).
 
 const SKIP = 10;
+const SNAP_PX = { mouse: 8, touch: 16 }; // how close to a poem mark snaps to it
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 const RESUME_MIN = 30; // seconds: don't offer to resume the first half minute…
 const RESUME_TAIL = 30; // …or the last half minute (that's finished)
@@ -170,26 +172,47 @@ export function initializePlayerControls() {
   audio.addEventListener('loadedmetadata', renderDuration);
   audio.addEventListener('durationchange', renderDuration);
 
-  const timeAt = (x) => {
+  // The time under the pointer, pulled onto a poem mark when it's within a
+  // few pixels of one (more for a finger), so the start of a poem is easy to
+  // hit. The mark lights up, and phones give a short buzz.
+  let snapped = null;
+  const timeAt = (x, pointerType = 'mouse') => {
     const r = bar.getBoundingClientRect();
-    return Math.min(1, Math.max(0, (x - r.left) / r.width)) * duration();
+    let t = Math.min(1, Math.max(0, (x - r.left) / r.width)) * duration();
+    const reach = (SNAP_PX[pointerType] ?? SNAP_PX.touch) / r.width * duration();
+    let best = null;
+    for (const m of poemStarts) {
+      if (Math.abs(m.t - t) <= reach && (!best || Math.abs(m.t - t) < Math.abs(best.t - t))) best = m;
+    }
+    if (best) t = best.t;
+    if (best !== snapped) {
+      snapped = best;
+      marks.querySelectorAll('.pc-mark').forEach((el, i) => el.classList.toggle('is-snapped', poemStarts[i] === best));
+      if (best && dragging != null) try { navigator.vibrate?.(8); } catch {}
+    }
+    return t;
   };
   bar.addEventListener('pointerdown', (e) => {
     if (!duration() || e.button > 0) return;
+    e.preventDefault(); // no text selection, which would turn the drag into a drag-and-drop
+    bar.focus({ preventScroll: true });
     bar.setPointerCapture(e.pointerId);
     bar.classList.add('is-dragging');
-    dragging = timeAt(e.clientX);
+    dragging = 0;
+    dragging = timeAt(e.clientX, e.pointerType);
     render();
   });
   bar.addEventListener('pointermove', (e) => {
     if (dragging == null) return;
-    dragging = timeAt(e.clientX);
+    dragging = timeAt(e.clientX, e.pointerType);
     render();
   });
   const endDrag = (e) => {
     if (dragging == null) return;
-    const t = e.type === 'pointercancel' ? null : timeAt(e.clientX);
+    const t = e.type === 'pointercancel' ? null : timeAt(e.clientX, e.pointerType);
     dragging = null;
+    snapped = null;
+    marks.querySelectorAll('.is-snapped').forEach((el) => el.classList.remove('is-snapped'));
     bar.classList.remove('is-dragging');
     if (t != null) seek(t);
     render();

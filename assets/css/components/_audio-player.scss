@@ -49,6 +49,8 @@
   row-gap: 0.1rem;
   min-width: 0;
   color: var(--text-color);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .pc-buttons {
@@ -173,6 +175,16 @@
   border-radius: 1px;
   background: var(--text-color);
   opacity: 0.5;
+}
+
+/* Snapped to while dragging */
+.pc-mark.is-snapped {
+  top: -7px;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  background: var(--accent-color);
+  opacity: 1;
 }
 
 .pc-thumb {
