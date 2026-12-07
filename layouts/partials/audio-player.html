@@ -18,15 +18,6 @@
       {{- end }}
       Your browser does not support the audio element.
     </audio>
-    <a href="{{ $audioURL }}" download="{{ path.Base $audioURL }}" class="download-button" title="دانلود"
-      onclick="event.preventDefault(); window.open(this.href, '_blank');">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-    </a>
   </div>
   <div class="player-actions">
     {{- with $vtt }}
@@ -35,10 +26,8 @@
       همراهی با شعر
     </button>
     {{- end }}
-    {{- /* Shares a link to the current moment (#t=…); shown by TimeLinks.js.
-         Here rather than next to download, so the audio controls keep their
-         width on phones. */}}
-    <button type="button" class="share-button" title="اشتراک از این لحظه" hidden>
+    {{- /* Shares a link to the current moment (#t=…); shown by TimeLinks.js. */}}
+    <button type="button" class="player-action share-button" title="اشتراک از این لحظه" hidden>
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="18" cy="5" r="3" />
@@ -49,6 +38,16 @@
       </svg>
       اشتراک
     </button>
+    <a href="{{ $audioURL }}" download="{{ path.Base $audioURL }}" class="player-action download-button" title="دانلود فایل صوتی"
+      onclick="event.preventDefault(); window.open(this.href, '_blank');">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      دانلود
+    </a>
   </div>
   {{- /* A shared link (#t=…) whose audio the browser won't start by itself. */}}
   <button type="button" class="play-from" hidden></button>
