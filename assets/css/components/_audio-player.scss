@@ -117,7 +117,8 @@
     display: block;
   }
 
-  .lyrics-follow {
+  .lyrics-follow,
+  .share-button {
     margin-top: 0.25rem;
     padding-block: 0;
     font-size: 0.8rem;
@@ -125,16 +126,42 @@
 }
 
 .program .audio-container audio,
-.program .download-button,
-.program .share-button {
+.program .download-button {
   margin-top: 0;
 }
 
-/* Share the current moment (TimeLinks.js): looks like the download button. */
+/* The row under the controls: «همراهی با شعر» and «اشتراک» */
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 1.25rem;
+}
+
+/* Share the current moment (TimeLinks.js) */
 .share-button {
-  @extend .download-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-color);
   font: inherit;
+  font-size: 0.9rem;
   cursor: pointer;
+
+  svg {
+    color: var(--accent-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+  }
 
   &[hidden] {
     display: none;

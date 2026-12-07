@@ -27,9 +27,19 @@
         <line x1="12" y1="15" x2="12" y2="3" />
       </svg>
     </a>
-    {{- /* Shares a link to the current moment (#t=…); shown by TimeLinks.js. */}}
-    <button type="button" class="share-button" title="اشتراک از این لحظه" aria-label="اشتراک از این لحظه" hidden>
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+  </div>
+  <div class="player-actions">
+    {{- with $vtt }}
+    <button type="button" class="lyrics-follow" aria-pressed="true" hidden>
+      <span class="lyrics-follow-switch" aria-hidden="true"></span>
+      همراهی با شعر
+    </button>
+    {{- end }}
+    {{- /* Shares a link to the current moment (#t=…); shown by TimeLinks.js.
+         Here rather than next to download, so the audio controls keep their
+         width on phones. */}}
+    <button type="button" class="share-button" title="اشتراک از این لحظه" hidden>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="18" cy="5" r="3" />
         <circle cx="6" cy="12" r="3" />
@@ -37,15 +47,10 @@
         <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
         <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
       </svg>
+      اشتراک
     </button>
   </div>
   {{- /* A shared link (#t=…) whose audio the browser won't start by itself. */}}
   <button type="button" class="play-from" hidden></button>
   <span class="share-toast" role="status" aria-live="polite" hidden></span>
-  {{- with $vtt }}
-  <button type="button" class="lyrics-follow" aria-pressed="true" hidden>
-    <span class="lyrics-follow-switch" aria-hidden="true"></span>
-    همراهی با شعر
-  </button>
-  {{- end }}
 </div>
