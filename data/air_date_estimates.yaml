@@ -45,6 +45,11 @@
   gregorian: '1958-05-23'
   precision_days: 199
   fixed: false
+'197':
+  estimate: '1337-05-23'
+  gregorian: '1958-08-14'
+  precision_days: 112
+  fixed: false
 197B:
   estimate: '1337-06-06'
   gregorian: '1958-08-28'
