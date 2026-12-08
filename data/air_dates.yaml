@@ -104,6 +104,7 @@
 #   Ordibehesht 1341 p. 21 (Khaqani «دلستان کیستی», Amiri «افسانهٔ ناتمام»,
 #   Rahi «آئینهٔ بی‌غبار», Sheyda Shirazi «غم دل»): Amiri's ghazal is in 552
 #   (1350), a line of Rahi in 487. Nothing from 260-268.
+#   Khordad 1341 p. 21 → 275 (two poems) and 270B (one), see 275.
 #   Mordad 1339 p. 21 (mostly a feature on royal poets): Saadi's «من چه در پای
 #   تو ریزم که سزای تو بود» is in 235 (est. Aban 1339), and only there. One
 #   poem, so not used; and 233 is only in the Mehr 1339 issue, so 235 aired
@@ -351,11 +352,9 @@ golhaye-rangarang:
     basis: "A Khaleghi piece in it was composed 1340/12 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در اسفند ۱۳۴۰ ساخته شده است (فهرست آثار خالقی)."
   - program: "263"
-    date: "1341-01-01"            # Nowruz 1341 (lower bound)
-    kind: not_before
-    point: false
-    status: possible
-    basis: "Radio Iran no. 67, Esfand 1340, Nowruz issue (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341."
+    date: "1341-01-01"            # Nowruz 1341
+    status: likely                # fixed point since 275 (Ordibehesht 1341)
+    basis: "Radio Iran no. 67, Esfand 1340, Nowruz issue (IRDC press archive, p. 7): in the new year Golha 'will present' new pieces by Vaziri, the late Aref and Sheyda, and a «ساقی‌نامه» set to verses of Hafez and Nezami. 263 (Ghavami) has Hafez and then Nezami's Saqi-nameh «بیا ساقی آن می که جان‌پرور است»; the estimate already puts it in Farvardin 1341. Made a fixed point at Nowruz 1341 once 275 was dated to Ordibehesht 1341: the Saqi-nameh announced for the new year, and 263-275 then fall about a week apart from Nowruz on."
     basis_fa: "مجلهٔ رادیو ایران، شمارهٔ ۶۷ (اسفند ۱۳۴۰، ویژهٔ نوروز): برنامهٔ گل‌ها در سال نو «ساقی‌نامه»ای با اشعاری از حافظ و نظامی عرضه خواهد کرد. این برنامه ساقی‌نامهٔ نظامی («بیا ساقی آن می که جان‌پرور است») را پس از غزلی از حافظ دارد."
     sources:
       - title: "مجلهٔ رادیو ایران، شمارهٔ ۶۷، اسفند ۱۳۴۰، ویژهٔ نوروز، ص ۷ (آرشیو مطبوعات ایران)"
@@ -384,6 +383,14 @@ golhaye-rangarang:
     status: confirmed
     basis: "A Khaleghi piece in it was composed 1340/09 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در آذر ۱۳۴۰ ساخته شده است (فهرست آثار خالقی)."
+  - program: "275"
+    date: "1341-02-20"            # Ordibehesht 1341: before the Khordad issue
+    status: likely
+    basis: "Radio Iran, Khordad 1341 (IRDC press archive, dated 1341/03/01, p. 21, «گل‌های رنگارنگ» verse page): Emadi Shahriari's «افسوس» («خاکی و تو را مشک ختن دانستم… افسوس، تو آن نه که من دانستم») and Taleb Amoli's «مُردم ز رشک، چند ببینم که جام می / لب بر لبت گذارد و قالب تهی کند», two different poems, both in our 275 and in no other program. The same page also has Akhsikati's «مقصود تویی» («بر ما رقم خطاپرستی همه هست»), from 270B. So 270B and 275 aired by Khordad 1341. Used as a fixed point in late Ordibehesht 1341 (an upper bound alone conflicts with the programs before it, which are held after Nowruz 1341 by 263 and 265)."
+    basis_fa: "مجلهٔ رادیو ایران، خرداد ۱۳۴۱: دو شعر این برنامه («خاکی و تو را مشک ختن دانستم» از عمادی شهریاری و «مُردم ز رشک، چند ببینم که جام می» از طالب آملی) در صفحهٔ شعرهای گل‌های رنگارنگ آمده است، و رباعی اخسیکتی «بر ما رقم خطاپرستی همه هست» از برنامهٔ ۲۷۰ب هم؛ پس این برنامه‌ها پیش از آن پخش شده بودند."
+    sources:
+      - title: "مجلهٔ رادیو ایران، خرداد ۱۳۴۱، ص ۲۱ (آرشیو مطبوعات ایران)"
+        url: "https://archive.irdc.ir/"
   - program: "280"
     date: "1341-05"               # 1962-07 or later (composed)
     kind: not_before
