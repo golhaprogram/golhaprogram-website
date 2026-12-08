@@ -1,0 +1,6 @@
+{{- /* Source links of one evidence entry from data/air_dates.yaml. */ -}}
+{{- with .sources }}
+<span class="evidence-sources">
+  {{- range $i, $s := . }}{{ if $i }}<span class="sep">؛ </span>{{ end }}<a href="{{ $s.url }}" rel="noopener" target="_blank">{{ $s.title }}</a>{{ end -}}
+</span>
+{{- end -}}

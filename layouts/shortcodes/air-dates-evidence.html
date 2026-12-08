@@ -24,7 +24,7 @@
       </td>
       <td>{{ index $kinds $kind }}</td>
       <td>{{ index $status .status }}</td>
-      <td class="basis">{{ .basis_fa }}</td>
+      <td class="basis">{{ .basis_fa }}{{ partial "air-date-sources.html" . }}</td>
     </tr>
   {{- end }}
   </tbody>
