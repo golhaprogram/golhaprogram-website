@@ -171,6 +171,10 @@
 #   Aban 1343 p. 21 («ناله‌های آتشین» couplets, unattributed couplets): nothing.
 #   From about 1342 the page is a themed anthology plus loose couplets, not
 #   recent programs.
+#   Azar, Dey, Bahman 1343: same anthology format (Amir). Esfand 1343 (Nowruz
+#   1344 issue): p. 22 calligraphy greeting «ارمغان برنامهٔ گل‌ها برای فرخنده جشن
+#   نوروزی ۱۳۴۴» (Farrokhi «بهار تازه دمید…», Saeb); p. 23 «شکوفه‌های بهاری»: Rahi
+#   «بهار عاشق» from 370 (see 370), Saadi «چون است حال بستان» (385).
 # - Composition dates from Khaleghi's works list (rkac.com) may be off by weeks
 #   or months (Amir, Dec 2026); where they contradict the magazine, the magazine
 #   wins (280, 311 removed).
@@ -571,8 +575,8 @@ golhaye-rangarang:
   - program: "370"
     date: "1344-01-01"            # 1965-03-21, Nowruz
     status: possible
-    basis: "«عَلَم دولت نوروز به صحرا برخاست»; 371 also «عید آمد، عید آمد»"
-    basis_fa: "«عَلَم دولت نوروز به صحرا برخاست»؛ ۳۷۱: «عید آمد». احتمالاً نوروز ۱۳۴۴."
+    basis: "«عَلَم دولت نوروز به صحرا برخاست»; 371 also «عید آمد، عید آمد». Radio Iran's Nowruz 1344 issue (Esfand 1343, p. 23, «شکوفه‌های بهاری») prints Rahi's «بهار عاشق» («روان‌پرور بود خرم بهاری»), which is in 370 and no other program: a spring poem from 370 in the Nowruz issue. One poem, so it stays 'possible'."
+    basis_fa: "«عَلَم دولت نوروز به صحرا برخاست»؛ ۳۷۱: «عید آمد». احتمالاً نوروز ۱۳۴۴. شمارهٔ نوروزی مجلهٔ رادیو ایران (اسفند ۱۳۴۳) هم شعر بهاری رهی «روان‌پرور بود خرم بهاری» را از همین برنامه چاپ کرده است."
   - program: "371"
     date: "1343-10"               # 1964-12 or later (composed)
     kind: not_before
