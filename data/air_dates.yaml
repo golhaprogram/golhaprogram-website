@@ -574,8 +574,8 @@ golhaye-rangarang:
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در شهریور ۱۳۴۳ ساخته شده است (فهرست آثار خالقی)."
   - program: "370"
     date: "1344-01-01"            # 1965-03-21, Nowruz
-    status: possible
-    basis: "«عَلَم دولت نوروز به صحرا برخاست»; 371 also «عید آمد، عید آمد». Radio Iran's Nowruz 1344 issue (Esfand 1343, p. 23, «شکوفه‌های بهاری») prints Rahi's «بهار عاشق» («روان‌پرور بود خرم بهاری»), which is in 370 and no other program: a spring poem from 370 in the Nowruz issue. One poem, so it stays 'possible'."
+    status: likely
+    basis: "«عَلَم دولت نوروز به صحرا برخاست»; 371 also «عید آمد، عید آمد». Radio Iran's Nowruz 1344 issue (Esfand 1343, p. 23, «شکوفه‌های بهاری») prints Rahi's «بهار عاشق» («روان‌پرور بود خرم بهاری»), which is in 370 and no other program: a spring poem from 370 in the Nowruz issue. Amir: 370 is the Nowruz 1344 program (likely, Dec 2026)."
     basis_fa: "«عَلَم دولت نوروز به صحرا برخاست»؛ ۳۷۱: «عید آمد». احتمالاً نوروز ۱۳۴۴. شمارهٔ نوروزی مجلهٔ رادیو ایران (اسفند ۱۳۴۳) هم شعر بهاری رهی «روان‌پرور بود خرم بهاری» را از همین برنامه چاپ کرده است."
   - program: "371"
     date: "1343-10"               # 1964-12 or later (composed)

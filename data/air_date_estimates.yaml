@@ -801,104 +801,104 @@
   precision_days: 60
   fixed: false
 '363':
-  estimate: '1343-07-28'
-  gregorian: '1964-10-20'
-  precision_days: 57
+  estimate: '1343-08-03'
+  gregorian: '1964-10-25'
+  precision_days: 60
   fixed: false
 '370':
-  estimate: '1343-10-21'
-  gregorian: '1965-01-11'
-  precision_days: 69
-  fixed: false
+  estimate: '1344-01-01'
+  gregorian: '1965-03-21'
+  precision_days: 0
+  fixed: true
 370B:
-  estimate: '1343-11-03'
-  gregorian: '1965-01-23'
-  precision_days: 57
+  estimate: '1344-01-15'
+  gregorian: '1965-04-04'
+  precision_days: 11
   fixed: false
 '371':
-  estimate: '1343-11-16'
-  gregorian: '1965-02-05'
-  precision_days: 45
-  fixed: true
+  estimate: '1344-01-29'
+  gregorian: '1965-04-18'
+  precision_days: 22
+  fixed: false
 '373':
-  estimate: '1343-12-11'
-  gregorian: '1965-03-02'
-  precision_days: 70
+  estimate: '1344-02-24'
+  gregorian: '1965-05-14'
+  precision_days: 44
   fixed: false
 '375':
-  estimate: '1344-01-07'
-  gregorian: '1965-03-27'
-  precision_days: 83
+  estimate: '1344-03-17'
+  gregorian: '1965-06-07'
+  precision_days: 66
   fixed: false
 '378':
-  estimate: '1344-02-15'
-  gregorian: '1965-05-05'
-  precision_days: 45
-  fixed: true
+  estimate: '1344-04-17'
+  gregorian: '1965-07-08'
+  precision_days: 100
+  fixed: false
 '379':
-  estimate: '1344-02-27'
-  gregorian: '1965-05-17'
-  precision_days: 56
+  estimate: '1344-04-26'
+  gregorian: '1965-07-17'
+  precision_days: 111
   fixed: false
 '380':
-  estimate: '1344-03-09'
-  gregorian: '1965-05-30'
-  precision_days: 68
+  estimate: '1344-05-05'
+  gregorian: '1965-07-27'
+  precision_days: 122
   fixed: false
 '381':
-  estimate: '1344-03-21'
-  gregorian: '1965-06-11'
-  precision_days: 79
+  estimate: '1344-05-14'
+  gregorian: '1965-08-05'
+  precision_days: 133
   fixed: false
 381B:
-  estimate: '1344-04-02'
-  gregorian: '1965-06-23'
-  precision_days: 91
+  estimate: '1344-05-22'
+  gregorian: '1965-08-13'
+  precision_days: 144
   fixed: false
 '383':
-  estimate: '1344-04-25'
-  gregorian: '1965-07-16'
-  precision_days: 114
+  estimate: '1344-06-08'
+  gregorian: '1965-08-30'
+  precision_days: 166
   fixed: false
 '384':
-  estimate: '1344-05-06'
-  gregorian: '1965-07-28'
-  precision_days: 125
+  estimate: '1344-06-17'
+  gregorian: '1965-09-08'
+  precision_days: 177
   fixed: false
 384B:
-  estimate: '1344-05-17'
-  gregorian: '1965-08-08'
-  precision_days: 137
+  estimate: '1344-06-25'
+  gregorian: '1965-09-16'
+  precision_days: 177
   fixed: false
 '385':
-  estimate: '1344-05-29'
-  gregorian: '1965-08-20'
-  precision_days: 148
+  estimate: '1344-07-03'
+  gregorian: '1965-09-25'
+  precision_days: 166
   fixed: false
 '387':
-  estimate: '1344-06-21'
-  gregorian: '1965-09-12'
-  precision_days: 171
+  estimate: '1344-07-21'
+  gregorian: '1965-10-13'
+  precision_days: 144
   fixed: false
 387B:
-  estimate: '1344-07-02'
-  gregorian: '1965-09-24'
-  precision_days: 182
+  estimate: '1344-07-30'
+  gregorian: '1965-10-22'
+  precision_days: 133
   fixed: false
 '392':
-  estimate: '1344-09-07'
-  gregorian: '1965-11-28'
-  precision_days: 106
-  fixed: false
-392B:
   estimate: '1344-09-21'
   gregorian: '1965-12-12'
-  precision_days: 91
+  precision_days: 77
+  fixed: false
+392B:
+  estimate: '1344-10-03'
+  gregorian: '1965-12-24'
+  precision_days: 66
   fixed: false
 '395':
-  estimate: '1344-11-07'
-  gregorian: '1966-01-27'
-  precision_days: 46
+  estimate: '1344-11-13'
+  gregorian: '1966-02-02'
+  precision_days: 33
   fixed: false
 '398':
   estimate: '1345-01-01'
@@ -906,13 +906,13 @@
   precision_days: 0
   fixed: true
 '401':
-  estimate: '1345-03-19'
-  gregorian: '1966-06-09'
+  estimate: '1345-03-17'
+  gregorian: '1966-06-07'
   precision_days: 156
   fixed: false
 '403':
-  estimate: '1345-05-17'
-  gregorian: '1966-08-08'
+  estimate: '1345-05-16'
+  gregorian: '1966-08-07'
   precision_days: 182
   fixed: false
 '407':
