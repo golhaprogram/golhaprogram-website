@@ -4,7 +4,9 @@ import { initializeSearch } from './components/Search.js';
 import { initializeThisMonth } from './components/ThisMonth.js';
 import { initializeLyricsSync } from './components/LyricsSync.js';
 import { initializeStickyPlayer } from './components/StickyPlayer.js';
+import { initializeTimeLinks } from './components/TimeLinks.js';
 import { initializeMediaSession } from './components/MediaSession.js';
+import { initializePlayerControls } from './components/PlayerControls.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -43,6 +45,21 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeStickyPlayer();
   } catch (err) {
     console.error('Error initializing sticky player:', err);
+  }
+
+  // The player's own controls (program pages); the browser's stay without JS
+  try {
+    initializePlayerControls();
+  } catch (err) {
+    console.error('Error initializing player controls:', err);
+    document.querySelectorAll('.audio-player audio').forEach((a) => { a.controls = true; });
+  }
+
+  // Links to a moment (#t=…) and the share button (program pages)
+  try {
+    initializeTimeLinks();
+  } catch (err) {
+    console.error('Error initializing time links:', err);
   }
 
   // Lock screen / notification: title, singers, cover, ±10 s (program pages)
