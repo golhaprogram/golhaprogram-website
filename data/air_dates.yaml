@@ -129,6 +129,12 @@
 #   Simin Behbahani «خاطره‌ها», Amir Khosrow «راز عشق», Yaghma «روزگار
 #   جوانی»): only Helali's ghazal, in 438 (1346). Nothing near 295-305.
 #   Bahman 1341 p. 21 → 312 (two Sabahi poems), with 310 and 302 (see 312).
+#   Esfand 1341 p. 20: a spring anthology (Abdolvase Jabali «روزگار گل», Kamal
+#   Esmail «دامن گل», Orfi, Anvari, Saeb «خوی گل»…): stray lines only (242, 262,
+#   327B, 424, 430, 536).
+# - Composition dates from Khaleghi's works list (rkac.com) may be off by weeks
+#   or months (Amir, Dec 2026); where they contradict the magazine, the magazine
+#   wins (280, 311 removed).
 #   Mordad 1339 p. 21 (mostly a feature on royal poets): Saadi's «من چه در پای
 #   تو ریزم که سزای تو بود» is in 235 (est. Aban 1339), and only there. One
 #   poem, so not used; and 233 is only in the Mehr 1339 issue, so 235 aired
@@ -431,16 +437,10 @@ golhaye-rangarang:
     status: confirmed
     basis: "A Khaleghi piece in it was composed 1341/05 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
     basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در مرداد ۱۳۴۱ ساخته شده است (فهرست آثار خالقی)."
-  - program: "311"
-    date: "1341-12"               # 1963-02 or later (composed)
-    kind: not_before
-    status: confirmed
-    basis: "A Khaleghi piece in it was composed 1341/12 — Khaleghi's works list with composition month/year (rkac.com, archived 2020, via Amir)"
-    basis_fa: "یکی از قطعه‌های این برنامه، ساختهٔ روح‌الله خالقی، در اسفند ۱۳۴۱ ساخته شده است (فهرست آثار خالقی)."
   - program: "312"
     date: "1341-11-01"            # 1 Bahman 1341: the Bahman issue's date
-    status: possible              # conflicts with 311 (Khaleghi, Esfand 1341)
-    basis: "Radio Iran, Bahman 1341 (IRDC press archive, dated 1341/11/01, p. 21, «گل‌های رنگارنگ» verse page). The right column is Sabahi Bidgoli: «مگذار که دور از رخت ای یار بمیرم» with the couplet «مردن به قفس بهتر از آن است که در باغ…» as sung in our 312 (300 has the same ghazal with other couplets), and the rubai «نالم همه دم که همدمی نیست مرا», also in 312: two different poems from 312. The same column has «گفتی که دریغ از تو غم خویش ندارم» from 310, and the page has Rahi's «خاشاک» («او را به رنگ و بوی نگویم نظیر نیست») from 302. So 302, 310 and 312 aired by Bahman 1341; the estimates were Azar 1341, Esfand 1341 and Ordibehesht 1342. CONFLICT: 311 has a Khaleghi piece composed in Esfand 1341 (rkac.com), after this issue. The same happened with 280/286 (Mordad 1341). Kept as 'possible' until Amir decides."
+    status: likely
+    basis: "Radio Iran, Bahman 1341 (IRDC press archive, dated 1341/11/01, p. 21, «گل‌های رنگارنگ» verse page). The right column is Sabahi Bidgoli: «مگذار که دور از رخت ای یار بمیرم» with the couplet «مردن به قفس بهتر از آن است که در باغ…» as sung in our 312 (300 has the same ghazal with other couplets), and the rubai «نالم همه دم که همدمی نیست مرا», also in 312: two different poems from 312. The same column has «گفتی که دریغ از تو غم خویش ندارم» from 310, and the page has Rahi's «خاشاک» («او را به رنگ و بوی نگویم نظیر نیست») from 302. So 302, 310 and 312 aired by Bahman 1341; the estimates were Azar 1341, Esfand 1341 and Ordibehesht 1342. It conflicted with 311 (a Khaleghi piece composed Esfand 1341, rkac.com), as 280 did with 286; Amir trusts the magazine over the rkac.com list (Dec 2026), so the 311 entry was removed."
     basis_fa: "مجلهٔ رادیو ایران، بهمن ۱۳۴۱: دو شعر صباحی بیدگلی از این برنامه («مگذار که دور از رخت ای یار بمیرم… مردن به قفس بهتر از آن است که در باغ» و «نالم همه دم که همدمی نیست مرا») در صفحهٔ شعرهای گل‌های رنگارنگ آمده است، با «گفتی که دریغ از تو غم خویش ندارم» از برنامهٔ ۳۱۰ و «خاشاک» رهی از برنامهٔ ۳۰۲؛ پس این برنامه‌ها پیش از بهمن ۱۳۴۱ پخش شده بودند."
     sources:
       - title: "مجلهٔ رادیو ایران، بهمن ۱۳۴۱، ص ۲۱ (آرشیو مطبوعات ایران)"
