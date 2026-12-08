@@ -22,6 +22,14 @@
 // the last one, also when the next is a line sung before) and fills up as
 // the gap goes by. The choice is remembered in
 // localStorage.
+//
+// Links (TimeLinks.js): while following, the line being sung has a small
+// share button, which shares a link to that line's start (this time it's
+// sung, if it's sung more than once). A link opened to a time shows its line
+// (scrolls to it and marks it for a few seconds) whether following is on or
+// not: whoever sent it wanted that line seen.
+
+import { shareMoment, programTitle } from './TimeLinks.js';
 
 const STORAGE_KEY = 'golha:lyricsFollow';
 
@@ -30,6 +38,8 @@ const STORAGE_KEY = 'golha:lyricsFollow';
 // the page URL already says which program, and the state is in the name.
 //   lyrics-follow-off / lyrics-follow-on  the reader flipped the switch
 //   lyrics-line-tap                       the reader tapped a line to play it
+//   share-line                            the reader shared the line being sung
+//                                         (share-moment, time-link-open: TimeLinks.js)
 //   lyrics-pulled-back                    the page scrolled the reader back to
 //                                         the current line after they had
 //                                         scrolled away (at most 5 per page)
@@ -138,6 +148,20 @@ export async function initializeLyricsSync() {
   gap.innerHTML = '<span class="music-gap-bar"><span class="music-gap-fill"></span></span>';
   const gapFill = gap.querySelector('.music-gap-fill');
 
+  // Share button on the line being sung.
+  const lineShare = document.createElement('button');
+  lineShare.type = 'button';
+  lineShare.className = 'line-share';
+  lineShare.title = 'اشتراک این بیت';
+  lineShare.setAttribute('aria-label', 'اشتراک این بیت');
+  lineShare.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+  let activeStart = 0;
+  lineShare.addEventListener('click', (e) => {
+    e.stopPropagation(); // not a tap on the line (which would play it)
+    const text = `«${active?.textContent.trim() ?? ''}»\n${programTitle(player)}`;
+    shareMoment(activeStart, text, 'share-line');
+  });
+
   let follow = true;
   try { follow = localStorage.getItem(STORAGE_KEY) !== 'off'; } catch {}
   let active = null;
@@ -161,8 +185,9 @@ export async function initializeLyricsSync() {
     if (line === active) return;
     active?.classList.remove('is-active');
     active = line;
-    if (!line) return;
+    if (!line) return lineShare.remove();
     line.classList.add('is-active');
+    line.append(lineShare);
     autoScroll(line);
   };
 
@@ -247,6 +272,7 @@ export async function initializeLyricsSync() {
     if (!follow) return;
     const t = audio.currentTime;
     const cue = [...track.activeCues].find((c) => pairs.has(c));
+    if (cue) activeStart = cue.startTime;
     setActive(cue ? pairs.get(cue) : null);
     if (cue) gap.remove();
     else showGap(t);
@@ -299,10 +325,28 @@ export async function initializeLyricsSync() {
     audio.play().catch(() => {});
   });
 
+  // A link to a time: show its line (the one sung then, or the next one).
+  const showLinked = (t) => {
+    const entry = timeline.find((c) => t >= c.start && t < c.end) || timeline.find((c) => c.start > t);
+    if (!entry) return;
+    manualScrollAt = 0;
+    parked = false;
+    content.querySelectorAll('.lyric-line.is-linked').forEach((l) => l.classList.remove('is-linked'));
+    entry.line.classList.add('is-linked');
+    setTimeout(() => entry.line.classList.remove('is-linked'), 4000);
+    // Once more after the smooth scroll: by then the player has stuck to the
+    // top and shrunk, and the web fonts may have moved the text.
+    scrollToLine(entry.line);
+    setTimeout(() => (document.fonts?.ready ?? Promise.resolve()).then(() => scrollToLine(entry.line)), 700);
+  };
+  audio.addEventListener('golha:timelink', (e) => showLinked(e.detail.t));
+
   toggle.addEventListener('click', () => {
     setFollow(!follow);
     trackEvent(follow ? 'lyrics-follow-on' : 'lyrics-follow-off');
   });
   toggle.hidden = false;
   setFollow(follow);
+  // A link opened while the lyrics were still loading.
+  if (audio.dataset.linkedTime) showLinked(parseFloat(audio.dataset.linkedTime));
 }

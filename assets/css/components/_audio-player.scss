@@ -28,61 +28,6 @@
   margin: 1rem auto 0;
 }
 
-.download-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 4px;
-  background: ButtonText;
-  color: ButtonFace;
-  transition: all 0.2s ease;
-  border: 1px solid var(--border-color);
-  padding: 0;
-  margin: 0;
-  margin-top: 1rem;
-}
-
-.download-button svg {
-  color: white;
-}
-
-.download-button:hover {
-  background: Highlight;
-  color: HighlightText;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(var(--primary-rgb), 0.1);
-}
-
-.download-button svg {
-  width: 18px;
-  height: 18px;
-}
-
-/* Dark theme: system colors flip under color-scheme dark (ButtonText becomes
-   white), so give the button the site's own dark surface instead. */
-@media (prefers-color-scheme: dark) {
-  .download-button {
-    background: var(--performer-bg);
-    border-color: var(--input-border);
-    color: var(--text-color);
-
-    svg {
-      color: var(--text-color);
-    }
-
-    &:hover {
-      background: var(--hover-color);
-      border-color: var(--accent-color);
-
-      svg {
-        color: var(--accent-color);
-      }
-    }
-  }
-}
-
 /* Keep the player in view while the lyrics scroll (program pages). Once it's
    stuck (.is-stuck, set by assets/js/components/StickyPlayer.js) it gets
    compact and shows a one-line title. */
@@ -117,16 +62,102 @@
     display: block;
   }
 
-  .lyrics-follow {
+  .lyrics-follow,
+  .player-action {
     margin-top: 0.25rem;
     padding-block: 0;
     font-size: 0.8rem;
   }
 }
 
-.program .audio-container audio,
-.program .download-button {
+.program .audio-container audio {
   margin-top: 0;
+}
+
+/* The row under the controls: «همراهی با شعر», «اشتراک», «دانلود». Kept
+   out of the controls' row so the audio controls get the full width (on
+   phones Chrome hides the progress bar when they're narrow). */
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.75rem;
+}
+
+
+/* «اشتراک» (shares the current moment, TimeLinks.js) and «دانلود» */
+.player-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0.4rem;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  svg {
+    color: var(--accent-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* Small phones: keep the three on one line, so the stuck player stays short. */
+@media (max-width: 380px) {
+  .player-actions {
+    column-gap: 0.25rem;
+  }
+
+  .player-actions .lyrics-follow,
+  .player-action {
+    gap: 0.3rem;
+    padding-inline: 0.15rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* A shared link (#t=…) the browser won't start by itself: one tap plays. */
+.play-from {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0.35rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.share-toast {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+
+  &[hidden] {
+    display: none;
+  }
 }
 
 /* «همراهی با شعر» toggle, shown only when the program has timed lyrics */
@@ -192,6 +223,30 @@
   background: color-mix(in srgb, var(--accent-color) 16%, transparent);
   box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--accent-color) 16%, transparent);
   font-weight: 600;
+}
+
+/* Share button on the line being sung (LyricsSync.js) */
+.line-share {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 0.4em;
+  padding: 0.15em;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent-color);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  }
+}
+
+/* The line a shared link points to, for a few seconds after it opens */
+.lyric-line.is-linked {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 0.15em;
 }
 
 /* Between lines, while only the music plays: a thin bar where the text is
