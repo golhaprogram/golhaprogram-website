@@ -1561,8 +1561,8 @@
   precision_days: 25
   fixed: false
 '533':
-  estimate: '1349-06-01'
-  gregorian: '1970-08-23'
+  estimate: '1349-06-02'
+  gregorian: '1970-08-24'
   precision_days: 34
   fixed: false
 '534':
@@ -1576,88 +1576,88 @@
   precision_days: 53
   fixed: false
 '536':
-  estimate: '1349-06-25'
-  gregorian: '1970-09-16'
+  estimate: '1349-06-26'
+  gregorian: '1970-09-17'
   precision_days: 63
   fixed: false
 '537':
-  estimate: '1349-07-02'
-  gregorian: '1970-09-24'
+  estimate: '1349-07-04'
+  gregorian: '1970-09-26'
   precision_days: 73
   fixed: false
 '538':
-  estimate: '1349-07-10'
-  gregorian: '1970-10-02'
+  estimate: '1349-07-12'
+  gregorian: '1970-10-04'
   precision_days: 82
   fixed: false
 '539':
-  estimate: '1349-07-18'
-  gregorian: '1970-10-10'
+  estimate: '1349-07-20'
+  gregorian: '1970-10-12'
   precision_days: 92
   fixed: false
 '540':
-  estimate: '1349-07-27'
-  gregorian: '1970-10-19'
+  estimate: '1349-07-29'
+  gregorian: '1970-10-21'
   precision_days: 101
   fixed: false
 '541':
-  estimate: '1349-08-05'
-  gregorian: '1970-10-27'
+  estimate: '1349-08-08'
+  gregorian: '1970-10-30'
   precision_days: 111
   fixed: false
 541B:
-  estimate: '1349-08-14'
-  gregorian: '1970-11-05'
+  estimate: '1349-08-17'
+  gregorian: '1970-11-08'
   precision_days: 120
   fixed: false
 '542':
-  estimate: '1349-08-23'
-  gregorian: '1970-11-14'
+  estimate: '1349-08-26'
+  gregorian: '1970-11-17'
   precision_days: 110
   fixed: false
 '543':
-  estimate: '1349-09-03'
-  gregorian: '1970-11-24'
+  estimate: '1349-09-06'
+  gregorian: '1970-11-27'
   precision_days: 99
   fixed: false
 '544':
-  estimate: '1349-09-13'
-  gregorian: '1970-12-04'
+  estimate: '1349-09-16'
+  gregorian: '1970-12-07'
   precision_days: 88
   fixed: false
 '545':
-  estimate: '1349-09-23'
-  gregorian: '1970-12-14'
+  estimate: '1349-09-27'
+  gregorian: '1970-12-18'
   precision_days: 77
   fixed: false
 545B:
-  estimate: '1349-10-05'
-  gregorian: '1970-12-26'
+  estimate: '1349-10-08'
+  gregorian: '1970-12-29'
   precision_days: 66
   fixed: false
 '546':
-  estimate: '1349-10-17'
-  gregorian: '1971-01-07'
+  estimate: '1349-10-20'
+  gregorian: '1971-01-10'
   precision_days: 55
   fixed: false
 '547':
-  estimate: '1349-10-29'
-  gregorian: '1971-01-19'
+  estimate: '1349-11-02'
+  gregorian: '1971-01-22'
   precision_days: 44
   fixed: false
 '548':
-  estimate: '1349-11-13'
-  gregorian: '1971-02-02'
+  estimate: '1349-11-15'
+  gregorian: '1971-02-04'
   precision_days: 33
   fixed: false
 '549':
-  estimate: '1349-11-28'
-  gregorian: '1971-02-17'
+  estimate: '1349-11-29'
+  gregorian: '1971-02-18'
   precision_days: 22
   fixed: false
 '550':
-  estimate: '1349-12-13'
-  gregorian: '1971-03-04'
+  estimate: '1349-12-14'
+  gregorian: '1971-03-05'
   precision_days: 11
   fixed: false
 '551':
@@ -1666,24 +1666,29 @@
   precision_days: 0
   fixed: true
 '552':
-  estimate: '1350-01-24'
-  gregorian: '1971-04-13'
-  precision_days: 31
+  estimate: '1350-01-21'
+  gregorian: '1971-04-10'
+  precision_days: 26
   fixed: false
 '553':
-  estimate: '1350-02-28'
-  gregorian: '1971-05-18'
-  precision_days: 61
+  estimate: '1350-02-18'
+  gregorian: '1971-05-08'
+  precision_days: 53
   fixed: false
 '554':
-  estimate: '1350-04-04'
-  gregorian: '1971-06-25'
-  precision_days: 92
+  estimate: '1350-03-19'
+  gregorian: '1971-06-09'
+  precision_days: 79
+  fixed: false
+555B:
+  estimate: '1350-05-20'
+  gregorian: '1971-08-11'
+  precision_days: 53
   fixed: false
 '556':
-  estimate: '1350-06-11'
-  gregorian: '1971-09-02'
-  precision_days: 31
+  estimate: '1350-06-14'
+  gregorian: '1971-09-05'
+  precision_days: 26
   fixed: false
 '557':
   estimate: '1350-06-30'
