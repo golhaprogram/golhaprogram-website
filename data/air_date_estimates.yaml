@@ -1450,6 +1450,11 @@
   gregorian: '1970-02-05'
   precision_days: 54
   fixed: false
+'513':
+  estimate: '1348-11-28'
+  gregorian: '1970-02-17'
+  precision_days: 40
+  fixed: false
 '514':
   estimate: '1348-12-09'
   gregorian: '1970-02-28'
