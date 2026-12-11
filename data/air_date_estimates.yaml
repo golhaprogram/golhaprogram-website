@@ -1680,6 +1680,11 @@
   gregorian: '1971-06-25'
   precision_days: 92
   fixed: false
+'555':
+  estimate: '1350-05-11'
+  gregorian: '1971-08-02'
+  precision_days: 61
+  fixed: false
 '556':
   estimate: '1350-06-11'
   gregorian: '1971-09-02'
