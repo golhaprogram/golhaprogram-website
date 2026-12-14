@@ -23,7 +23,26 @@
   {{- with $page.Params.date_aired }}
   <div class="credit-row credit-aired">
     <dt>تاریخ پخش</dt>
-    <dd>{{ partial "fa-month-year" . }}<a class="estimate-mark" href="/blog/air-dates/" title="تاریخ تقریبی است؛ چگونه برآورد شده؟" aria-label="تاریخ تقریبی؛ توضیح">*</a></dd>
+    <dd>{{ partial "fa-month-year" . }}<a class="estimate-mark" href="/blog/air-dates/" title="تاریخ تقریبی است؛ چگونه برآورد شده؟" aria-label="تاریخ تقریبی؛ توضیح">*</a>
+      {{- /* Evidence about this program itself, if any (data/air_dates.yaml). */ -}}
+      {{- $id := $page.File.ContentBaseName -}}
+      {{- $kinds := dict "aired" "پخش" "not_before" "نه پیش از" "released_by" "نه پس از" -}}
+      {{- $status := dict "confirmed" "قطعی" "likely" "محتمل" "possible" "احتمالی" -}}
+      {{- $ev := where (index site.Data.air_dates (path.Base $page.File.Dir) | default slice) "program" $id -}}
+      {{- with $ev }}
+      <details class="air-date-evidence">
+        <summary>شاهد این تاریخ</summary>
+        <ul>
+          {{- range . }}
+          <li>
+            <span class="evidence-meta">{{ with .date }}{{ partial "fa-month-year" . }}، {{ end }}{{ index $kinds (.kind | default "aired") }}، {{ index $status .status }}:</span>
+            {{ .basis_fa }}{{ partial "air-date-sources.html" . }}
+          </li>
+          {{- end }}
+        </ul>
+      </details>
+      {{- end }}
+    </dd>
   </div>
   {{- end }}
   {{- with $page.Params.mode }}

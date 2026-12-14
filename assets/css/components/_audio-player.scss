@@ -369,6 +369,25 @@
   }
 }
 
+/* «دانلود» is what about one visit in seven comes for (Umami, Dec 2026), so
+   it's a filled button, not a link like «اشتراک». */
+.player-actions a.player-action.download-button {
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: var(--player-background);
+
+  svg {
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 85%, var(--text-color));
+    color: var(--player-background);
+  }
+}
+
 /* Small phones: keep the three on one line, so the stuck player stays short. */
 @media (max-width: 380px) {
   .player-actions {
@@ -380,6 +399,10 @@
     gap: 0.3rem;
     padding-inline: 0.15rem;
     font-size: 0.8rem;
+  }
+
+  .player-actions a.player-action.download-button {
+    padding-inline: 0.5rem;
   }
 }
 

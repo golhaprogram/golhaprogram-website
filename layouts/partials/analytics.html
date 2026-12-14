@@ -1,3 +1,5 @@
 {{ if site.Params.umami.enable }}
-<script defer src="{{ site.Params.umami.scriptURL }}" data-website-id="{{ site.Params.umami.dataWebsiteId }}"></script>
+{{ range site.Params.umami.scriptURLs }}
+<script defer src="{{ . }}" data-website-id="{{ site.Params.umami.dataWebsiteId }}"></script>
+{{ end }}
 {{ end }}

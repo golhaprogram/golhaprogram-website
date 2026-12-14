@@ -95,3 +95,37 @@
   vertical-align: super;
   font-size: 0.8em;
 }
+
+.credits .air-date-evidence {
+  margin-top: 0.3em;
+  font-size: 0.85em;
+
+  summary {
+    cursor: pointer;
+    color: var(--secondary);
+  }
+
+  ul {
+    margin: 0.4em 0 0;
+    padding-inline-start: 1.2em;
+  }
+
+  li {
+    margin-bottom: 0.4em;
+    line-height: 1.7;
+  }
+
+  .evidence-meta {
+    font-weight: 600;
+  }
+}
+
+.evidence-sources {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.9em;
+
+  &::before {
+    content: "منبع: ";
+  }
+}
