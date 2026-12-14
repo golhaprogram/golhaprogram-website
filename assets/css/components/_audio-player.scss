@@ -39,6 +39,12 @@
   max-width: 760px;
 }
 
+@media (max-width: 600px) {
+  .program .audio-player.has-controls:not(.is-stuck) {
+    padding-block: 1rem;
+  }
+}
+
 .pc {
   flex: 1;
   display: grid;
@@ -210,17 +216,6 @@
   height: 18px;
 }
 
-.pc-speed {
-  min-width: 2.9em;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-
-  &.is-changed {
-    color: var(--accent-color);
-    font-weight: 600;
-  }
-}
-
 .pc-volume {
   width: 72px;
   accent-color: var(--accent-color);
@@ -343,7 +338,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 0.6rem;
+  margin-top: 0.35rem;
   padding: 0.25rem 0.4rem;
   border: none;
   border-radius: 4px;
@@ -370,12 +365,13 @@
 }
 
 /* «دانلود» is what about one visit in seven comes for (Umami, Dec 2026), so
-   it's a filled button, not a link like «اشتراک». */
+   it's a button (outlined, so play stays the one solid shape), not a link
+   like «اشتراک». */
 .player-actions a.player-action.download-button {
   padding-inline: 0.75rem;
+  border: 1.5px solid var(--accent-color);
   border-radius: 999px;
-  background: var(--accent-color);
-  color: var(--player-background);
+  color: var(--accent-color);
 
   svg {
     color: inherit;
@@ -383,13 +379,13 @@
 
   &:hover,
   &:focus-visible {
-    background: color-mix(in srgb, var(--accent-color) 85%, var(--text-color));
-    color: var(--player-background);
+    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+    color: var(--accent-color);
   }
 }
 
-/* Small phones: keep the three on one line, so the stuck player stays short. */
-@media (max-width: 380px) {
+/* Phones: keep the three on one line, so the player stays short. */
+@media (max-width: 420px) {
   .player-actions {
     column-gap: 0.25rem;
   }
@@ -406,10 +402,8 @@
   }
 }
 
-/* A shared link (#t=…) the browser won't start by itself: one tap plays.
-   Same look: «ادامه از …», going back to where this browser left off. */
-.play-from,
-.resume-from {
+/* A shared link (#t=…) the browser won't start by itself: one tap plays. */
+.play-from {
   display: block;
   margin: 0.6rem auto 0;
   padding: 0.35rem 1rem;
@@ -420,6 +414,29 @@
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* «▶ ادامه از …»: back to where this browser left off. A quiet link under
+   the controls, not a button: it's an offer, not a control. */
+.resume-from {
+  display: block;
+  margin: 0.15rem auto 0;
+  padding: 0.15rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
 
   &[hidden] {
     display: none;
@@ -442,7 +459,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 0.6rem;
+  margin-top: 0.35rem;
   padding: 0.25rem 0.5rem;
   border: none;
   background: none;

@@ -2,7 +2,7 @@
 // (which keeps doing the playing, so LyricsSync, TimeLinks, MediaSession and
 // the download/share row work as before).
 //
-//   ⏪ ۱۰  ▶  ۱۰ ⏩   ۳:۲۰ ━━━━━●───────── ۲۸:۰۳   ۱×   🔊
+//   ⏪ ۱۰  ▶  ۱۰ ⏩   ۳:۲۰ ━━━━━●───────── ۲۸:۰۳   🔊
 //
 // - Play/pause, 10 s back and forward.
 // - A progress bar, left to right like other players (the page is RTL, the
@@ -12,10 +12,11 @@
 //   with the keyboard it's a slider (←/→ 5 s, PageUp/PageDown 30 s,
 //   Home/End). While dragging, the time shows where you'd land; the audio
 //   only seeks on release.
-// - Times in Persian digits; a speed button (۱× → ۱٫۲۵× → ۱٫۵× → ۰٫۷۵×);
-//   volume on devices with a mouse (phones use their buttons).
+// - Times in Persian digits; volume on devices with a mouse (phones use their
+//   buttons). No speed control: this is music.
 // - Resume: the position is saved in this browser per program, and a
-//   «ادامه از ۲۳:۱۰» button offers to go back there (not done by itself).
+//   quiet «ادامه از ۲۳:۱۰» link under the controls offers to go back there
+//   (not done by itself).
 // - Keys anywhere on the page, unless typing: ← / → 10 s. Space plays or
 //   pauses when focus is in the player (elsewhere it keeps scrolling the
 //   page, which readers of long lyrics use).
@@ -25,7 +26,6 @@
 
 const SKIP = 10;
 const SNAP_PX = { mouse: 8, touch: 16 }; // how close to a poem mark snaps to it
-const SPEEDS = [1, 1.25, 1.5, 0.75];
 const RESUME_MIN = 30; // seconds: don't offer to resume the first half minute…
 const RESUME_TAIL = 30; // …or the last half minute (that's finished)
 
@@ -77,7 +77,6 @@ function build() {
     </div>
     <span class="pc-time pc-dur" aria-hidden="true">۰:۰۰</span>
     <div class="pc-extra">
-      <button type="button" class="pc-btn pc-speed" aria-label="سرعت پخش" title="سرعت پخش">۱×</button>
       <button type="button" class="pc-btn pc-vol" aria-label="بی‌صدا" title="بی‌صدا">${svg('vol', 20)}</button>
       <input type="range" class="pc-volume" min="0" max="1" step="0.05" value="1" aria-label="بلندی صدا">
     </div>`;
@@ -100,7 +99,6 @@ export function initializePlayerControls() {
   const marks = $('.pc-marks');
   const cur = $('.pc-cur');
   const dur = $('.pc-dur');
-  const speedBtn = $('.pc-speed');
   const volBtn = $('.pc-vol');
   const volume = $('.pc-volume');
 
@@ -248,16 +246,7 @@ export function initializePlayerControls() {
   });
   if (audio._golhaPoems) poemStarts = audio._golhaPoems;
 
-  // --- speed, volume ------------------------------------------------------
-  const showSpeed = () => {
-    speedBtn.textContent = `${fa(audio.playbackRate)}×`;
-    speedBtn.classList.toggle('is-changed', audio.playbackRate !== 1);
-  };
-  speedBtn.addEventListener('click', () => {
-    const i = SPEEDS.indexOf(audio.playbackRate);
-    audio.playbackRate = SPEEDS[(i + 1) % SPEEDS.length];
-  });
-  audio.addEventListener('ratechange', showSpeed);
+  // --- volume ---------------------------------------------------------------
 
   const showVolume = () => {
     const muted = audio.muted || audio.volume === 0;
@@ -298,7 +287,7 @@ export function initializePlayerControls() {
   offer.type = 'button';
   offer.className = 'resume-from';
   offer.hidden = true;
-  player.querySelector('.player-actions')?.after(offer);
+  container.after(offer);
   let saved = 0;
   try { saved = parseFloat(localStorage.getItem(key)) || 0; } catch {}
   const linked = /^#t=/.test(location.hash);
@@ -330,7 +319,6 @@ export function initializePlayerControls() {
   window.addEventListener('pagehide', () => { if (audio.currentTime > 0) save(true); });
 
   showPlaying();
-  showSpeed();
   showVolume();
   if (audio.readyState >= 1) renderDuration();
 }
