@@ -7,28 +7,42 @@
 
     // Dark mode: paint remark42's surfaces with our own palette instead of its
     // neutral grays. Values are read from the CSS variables in _variables.scss,
-    // so they follow any change there. Only in dark mode: remark42's --color7 is
-    // also its text color in the light theme. The widget reads them once at
-    // load, so a light/dark switch with the page open keeps them until reload.
-    // remark42 variable -> our variable
+    // so they follow any change there. remark42 (v1.19+) wants them as "r, g, b".
+    // They're passed as custom_properties_dark, which the widget applies in its
+    // dark theme only. Our variables hold the dark values only while the page is
+    // dark, so they're read only then; a page opened in light mode and switched
+    // to dark gets remark42's own dark colors until reload.
+    // remark42 variable -> our variable (where remark42 uses it)
     var PALETTE = {
-      '--color7': '--surface-muted',   // form panel, toolbar
-      '--color8': '--surface-color',   // text box, dropdowns
-      '--color22': '--hover-color',    // inputs
-      '--color18': '--divider-color',  // dividers
-      '--color19': '--divider-color',  // pinned comments
-      '--color36': '--border-color'    // comment borders
+      '--secondary-background-color': '--surface-muted', // form panel, toolbar, inputs
+      '--primary-background-color': '--surface-color',   // comment form, text box, dropdowns
+      '--highlight-color': '--hover-color',              // pinned and highlighted comments
+      '--line-color': '--divider-color',                 // dividers, input borders
+      '--line-brighter-color': '--border-color'          // borders on hover, thread line
     };
 
     function ours(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
 
+    // Any CSS color ("#eee", "#1a2129", "rgb(...)") -> "r, g, b", or "" if unreadable.
+    var ctx = document.createElement('canvas').getContext('2d');
+    function rgb(color) {
+      if (!ctx || !color) return '';
+      ctx.fillStyle = '#000';
+      ctx.fillStyle = color;
+      var c = ctx.fillStyle;  // normalized to "#rrggbb" or "rgba(r, g, b, a)"
+      var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c);
+      if (m) return [m[1], m[2], m[3]].map(function (h) { return parseInt(h, 16); }).join(', ');
+      m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);
+      return m ? m[1] + ', ' + m[2] + ', ' + m[3] : '';
+    }
+
     function start() {
       var colors = {};
       if (dark) {
         for (var k in PALETTE) {
-          var v = ours(PALETTE[k]);
+          var v = rgb(ours(PALETTE[k]));
           if (v) colors[k] = v;
         }
       }
@@ -37,11 +51,10 @@
         site_id: "{{ .Site.Params.remark42.commentsSiteId }}",
         components: ["embed"],
         max_shown_comments: 10,
-        // Follow the visitor's light/dark setting; the listener below switches
-        // if the setting changes.
-        theme: dark ? 'dark' : 'light',
+        // Follows the visitor's light/dark setting, also when it changes.
+        theme: 'auto',
         locale: "fa",
-        custom_properties: colors
+        custom_properties_dark: colors
       };
 
       var s = document.createElement('script');
@@ -57,13 +70,5 @@
       if (ours('--surface-color') || ++tries > 30) start();
       else setTimeout(wait, 100);
     })();
-
-    try {
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        if (window.REMARK42 && window.REMARK42.changeTheme) {
-          window.REMARK42.changeTheme(e.matches ? 'dark' : 'light');
-        }
-      });
-    } catch (e) {}
   })();
 </script>
