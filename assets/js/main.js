@@ -5,6 +5,7 @@ import { initializeThisMonth } from './components/ThisMonth.js';
 import { initializeLyricsSync } from './components/LyricsSync.js';
 import { initializeStickyPlayer } from './components/StickyPlayer.js';
 import { initializeMediaSession } from './components/MediaSession.js';
+import { initializeListenEvents } from './components/ListenEvents.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -50,6 +51,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeMediaSession();
   } catch (err) {
     console.error('Error initializing media session:', err);
+  }
+
+  // Umami: audio-play (first play per page view), audio-finished (past 90%)
+  try {
+    initializeListenEvents();
+  } catch (err) {
+    console.error('Error initializing listen events:', err);
   }
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)
