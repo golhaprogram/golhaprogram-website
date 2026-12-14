@@ -309,11 +309,14 @@
     display: block;
   }
 
-  .lyrics-follow,
   .player-action {
     margin-top: 0.25rem;
-    padding-block: 0;
+    padding-block: 0.05rem;
     font-size: 0.8rem;
+  }
+
+  .resume-from {
+    display: none;
   }
 }
 
@@ -333,29 +336,31 @@
 }
 
 
-/* «اشتراک» (shares the current moment, TimeLinks.js) and «دانلود» */
+/* «همراهی با شعر», «اشتراک» and «دانلود»: matching outlined pills, so play
+   stays the one solid shape. «همراهی با شعر» is a toggle: tinted while on. */
 .player-action {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.35rem;
-  padding: 0.25rem 0.4rem;
-  border: none;
-  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 999px;
   background: none;
-  color: var(--text-color);
+  color: var(--accent-color);
   font: inherit;
   font-size: 0.9rem;
+  line-height: 1.4;
   cursor: pointer;
 
   svg {
-    color: var(--accent-color);
+    color: inherit;
   }
 
   &:hover,
   &:focus-visible {
     background: color-mix(in srgb, var(--accent-color) 12%, transparent);
-    color: var(--text-color);
+    color: var(--accent-color);
     text-decoration: none;
   }
 
@@ -364,24 +369,14 @@
   }
 }
 
-/* «دانلود» is what about one visit in seven comes for (Umami, Dec 2026), so
-   it's a button (outlined, so play stays the one solid shape), not a link
-   like «اشتراک». */
+.player-action.lyrics-follow[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  font-weight: 600;
+}
+
+/* The download link keeps the pill look over the site's link styles. */
 .player-actions a.player-action.download-button {
-  padding-inline: 0.75rem;
-  border: 1.5px solid var(--accent-color);
-  border-radius: 999px;
   color: var(--accent-color);
-
-  svg {
-    color: inherit;
-  }
-
-  &:hover,
-  &:focus-visible {
-    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
-    color: var(--accent-color);
-  }
 }
 
 /* Phones: keep the three on one line, so the player stays short. */
@@ -390,15 +385,10 @@
     column-gap: 0.25rem;
   }
 
-  .player-actions .lyrics-follow,
   .player-action {
-    gap: 0.3rem;
-    padding-inline: 0.15rem;
-    font-size: 0.8rem;
-  }
-
-  .player-actions a.player-action.download-button {
+    gap: 0.25rem;
     padding-inline: 0.5rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -451,55 +441,6 @@
 
   &[hidden] {
     display: none;
-  }
-}
-
-/* «همراهی با شعر» toggle, shown only when the program has timed lyrics */
-.lyrics-follow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
-  padding: 0.25rem 0.5rem;
-  border: none;
-  background: none;
-  color: var(--text-color);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-
-  &[hidden] {
-    display: none;
-  }
-}
-
-.lyrics-follow-switch {
-  position: relative;
-  width: 2.2rem;
-  height: 1.25rem;
-  border-radius: 999px;
-  background: var(--border-color);
-  transition: background 0.2s;
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0.15rem;
-    inset-inline-start: 0.15rem;
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    transition: inset-inline-start 0.2s;
-  }
-}
-
-.lyrics-follow[aria-pressed="true"] .lyrics-follow-switch {
-  background: var(--accent-color);
-
-  &::after {
-    inset-inline-start: 1.1rem;
   }
 }
 
@@ -584,9 +525,7 @@
     animation: none;
   }
 
-  .lyric-line,
-  .lyrics-follow-switch,
-  .lyrics-follow-switch::after {
+  .lyric-line {
     transition: none;
   }
 }
