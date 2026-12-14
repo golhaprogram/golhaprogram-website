@@ -369,9 +369,19 @@
   }
 }
 
+/* On: tinted, bold and glowing. Off: grey, so a reader who turned it off a
+   while ago can still tell at a glance. */
 .player-action.lyrics-follow[aria-pressed="true"] {
   background: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent),
+    0 0 14px color-mix(in srgb, var(--accent-color) 55%, transparent);
   font-weight: 600;
+}
+
+.player-action.lyrics-follow[aria-pressed="false"] {
+  border-color: color-mix(in srgb, var(--text-color) 35%, transparent);
+  color: color-mix(in srgb, var(--text-color) 60%, transparent);
 }
 
 /* The download link keeps the pill look over the site's link styles. */
