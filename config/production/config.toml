@@ -13,5 +13,12 @@ commentsVersion = "1.18"
 
 [params.umami]
 enable = true
-scriptURL = "https://cloud.umami.is/script.js"
-dataWebsiteId = "88ad3b34-cf8e-4f6d-adce-f33cde48f580" 
+dataWebsiteId = "88ad3b34-cf8e-4f6d-adce-f33cde48f580"
+# Every script gets the same website ID. Running self-hosted (golhaprogram-apps/umami) and Cloud
+# side by side until the migration; then delete the Cloud line.
+# Order matters: window.umami.track() (e.g. the lyrics events) only reaches the FIRST script, so
+# self-hosted comes first. Page views and data-umami-event clicks go to both.
+scriptURLs = [
+  "https://s.golhaprogram.com/script.js",
+  "https://cloud.umami.is/script.js",
+]
