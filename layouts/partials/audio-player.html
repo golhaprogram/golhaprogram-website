@@ -28,8 +28,12 @@
       {{- end }}
       Your browser does not support the audio element.
     </audio>
+    {{- /* data-umami-event is tracked by every umami script on the page (Cloud and self-hosted);
+           window.umami.track() would only reach the first. target=_blank stops umami from
+           taking over the navigation. */}}
     <a href="{{ $audioURL }}" download="{{ path.Base $audioURL }}" class="download-button" title="دانلود"
-      onclick="event.preventDefault(); try { window.umami?.track('audio-download'); } catch (e) {} window.open(this.href, '_blank');">
+      target="_blank" data-umami-event="audio-download"
+      onclick="event.preventDefault(); window.open(this.href, '_blank');">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
