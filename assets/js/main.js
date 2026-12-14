@@ -8,6 +8,7 @@ import { initializeTimeLinks } from './components/TimeLinks.js';
 import { initializeMediaSession } from './components/MediaSession.js';
 import { initializePlayerControls } from './components/PlayerControls.js';
 import { initializeListenEvents } from './components/ListenEvents.js';
+import { initializeNotFound } from './components/NotFound.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -75,6 +76,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeListenEvents();
   } catch (err) {
     console.error('Error initializing listen events:', err);
+  }
+
+  // Umami: 404 with the path and the referring site
+  try {
+    initializeNotFound();
+  } catch (err) {
+    console.error('Error reporting 404:', err);
   }
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)

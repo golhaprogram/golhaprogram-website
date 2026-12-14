@@ -29,6 +29,7 @@
 // (scrolls to it and marks it for a few seconds) whether following is on or
 // not: whoever sent it wanted that line seen.
 
+import { track } from './track.js';
 import { shareMoment, programTitle } from './TimeLinks.js';
 
 const STORAGE_KEY = 'golha:lyricsFollow';
@@ -43,9 +44,6 @@ const STORAGE_KEY = 'golha:lyricsFollow';
 //   lyrics-pulled-back                    the page scrolled the reader back to
 //                                         the current line after they had
 //                                         scrolled away (at most 5 per page)
-function trackEvent(name) {
-  try { window.umami?.track(name); } catch {}
-}
 const MANUAL_SCROLL_PAUSE_MS = 5000;
 
 // Compare lines ignoring spacing, nim-fasele, punctuation, diacritics and
@@ -183,7 +181,7 @@ export async function initializeLyricsSync() {
   lineShare.addEventListener('click', (e) => {
     e.stopPropagation(); // not a tap on the line (which would play it)
     const text = `«${active?.textContent.trim() ?? ''}»\n${programTitle(player)}`;
-    shareMoment(activeStart, text, 'share-line');
+    shareMoment(activeStart, text, 'line');
   });
 
   let follow = true;
@@ -307,7 +305,7 @@ export async function initializeLyricsSync() {
       // Count it only if the reader had scrolled away since we last moved them.
       if (manualScrollAt > lastPullBack && pullBacks < 5) {
         pullBacks++;
-        trackEvent('lyrics-pulled-back');
+        track('lyrics-pulled-back');
       }
       lastPullBack = Date.now();
     }
@@ -345,7 +343,7 @@ export async function initializeLyricsSync() {
     if (!line || e.target.closest('a')) return;
     audio.currentTime = parseFloat(line.dataset.start);
     manualScrollAt = 0;
-    trackEvent('lyrics-line-tap');
+    track('lyrics-line-tap');
     audio.play().catch(() => {});
   });
 
@@ -367,7 +365,7 @@ export async function initializeLyricsSync() {
 
   toggle.addEventListener('click', () => {
     setFollow(!follow);
-    trackEvent(follow ? 'lyrics-follow-on' : 'lyrics-follow-off');
+    track(follow ? 'lyrics-follow-on' : 'lyrics-follow-off');
   });
   toggle.hidden = false;
   setFollow(follow);

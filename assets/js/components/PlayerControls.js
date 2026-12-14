@@ -24,6 +24,7 @@
 // Without JS, or if the audio fails to load, the browser's own controls stay
 // (they're only hidden once this has started, and come back on an error).
 
+import { track } from './track.js';
 const SKIP = 10;
 const SNAP_PX = { mouse: 8, touch: 16 }; // how close to a poem mark snaps to it
 const RESUME_MIN = 30; // seconds: don't offer to resume the first half minute…
@@ -40,9 +41,6 @@ function clock(t) {
   return fa(h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`);
 }
 
-function trackEvent(name) {
-  try { window.umami?.track(name); } catch {}
-}
 
 const ICONS = {
   play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
@@ -130,8 +128,13 @@ export function initializePlayerControls() {
   };
   const toggle = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
   playBtn.addEventListener('click', toggle);
-  $('.pc-back').addEventListener('click', () => seek(audio.currentTime - SKIP));
-  $('.pc-fwd').addEventListener('click', () => seek(audio.currentTime + SKIP));
+  // Umami: skip { dir: back | forward, via: button | key }
+  const skip = (dir, via) => {
+    seek(audio.currentTime + (dir === 'back' ? -SKIP : SKIP));
+    track('skip', { dir, via });
+  };
+  $('.pc-back').addEventListener('click', () => skip('back', 'button'));
+  $('.pc-fwd').addEventListener('click', () => skip('forward', 'button'));
   audio.addEventListener('play', showPlaying);
   audio.addEventListener('pause', showPlaying);
   audio.addEventListener('waiting', () => playBtn.classList.add('is-loading'));
@@ -208,6 +211,8 @@ export function initializePlayerControls() {
   const endDrag = (e) => {
     if (dragging == null) return;
     const t = e.type === 'pointercancel' ? null : timeAt(e.clientX, e.pointerType);
+    // Umami: poem-jump { poem: the poet label, t } when the bar landed on a mark
+    if (t != null && snapped) track('poem-jump', { poem: snapped.label || '', t: Math.round(t) });
     dragging = null;
     snapped = null;
     marks.querySelectorAll('.is-snapped').forEach((el) => el.classList.remove('is-snapped'));
@@ -273,7 +278,7 @@ export function initializePlayerControls() {
     if (e.altKey || e.ctrlKey || e.metaKey || typing()) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       if (document.activeElement === bar) return; // the slider's own steps
-      seek(audio.currentTime + (e.key === 'ArrowRight' ? SKIP : -SKIP));
+      skip(e.key === 'ArrowRight' ? 'forward' : 'back', 'key');
       e.preventDefault();
     } else if (e.key === ' ' && ui.contains(document.activeElement) && document.activeElement.tagName !== 'BUTTON') {
       toggle();
@@ -297,7 +302,7 @@ export function initializePlayerControls() {
     offer.addEventListener('click', () => {
       seek(saved);
       audio.play().catch(() => {});
-      trackEvent('resume');
+      track('resume', { t: Math.round(saved) });
     });
   }
   audio.addEventListener('play', () => { offer.hidden = true; });
