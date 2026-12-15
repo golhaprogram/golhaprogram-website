@@ -30,6 +30,10 @@
 {{ else }}
 {{ with .Site.Params.defaultImage }}
 <meta property="og:image" content="{{ . | absURL }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $.Site.Title }}">
 {{ end }}
 {{ end }}
 
@@ -47,6 +51,7 @@
 {{ else }}
 {{ with .Site.Params.defaultImage }}
 <meta name="twitter:image" content="{{ . | absURL }}">
+<meta name="twitter:image:alt" content="{{ $.Site.Title }}">
 {{ end }}
 {{ end }}
 
