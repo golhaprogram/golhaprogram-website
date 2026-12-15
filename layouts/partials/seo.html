@@ -25,20 +25,36 @@
 {{ else }}
 <meta property="og:type" content="website">
 {{ end }}
-{{ with .Params.image }}
-<meta property="og:image" content="{{ . | absURL }}">
-{{ else }}
-{{ with .Site.Params.defaultImage }}
-<meta property="og:image" content="{{ . | absURL }}">
+{{- /* Share image. In order: the page's own `image`; for a program in a
+     series with a podcast (Golha-ye Rangarang), its episode cover
+     (1400x1400, the same image as in the podcast feed and on the lock
+     screen, see podcast-art.html); otherwise the site's 1200x630 default. */ -}}
+{{- $img := dict -}}
+{{- with .Params.image -}}
+  {{- $img = dict "url" (. | absURL) -}}
+{{- else -}}
+  {{- if and (eq .Section "programs") .IsPage .Parent.Params.podcast -}}
+    {{- $img = dict "url" (partial "podcast-art.html" .).url "w" 1400 "h" 1400 "alt" (partial "program-title" .) -}}
+  {{- else -}}
+    {{- with .Site.Params.defaultImage -}}
+      {{- $img = dict "url" (. | absURL) "w" 1200 "h" 630 "alt" site.Title -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}
+{{ with $img.url }}
+<meta property="og:image" content="{{ . }}">
+{{- if $img.w }}
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ $.Site.Title }}">
-{{ end }}
+<meta property="og:image:width" content="{{ $img.w }}">
+<meta property="og:image:height" content="{{ $img.h }}">
+<meta property="og:image:alt" content="{{ $img.alt }}">
+{{- end }}
 {{ end }}
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
+{{- /* A square cover would be cropped to 2:1 in a large card, cutting off
+     its title and number, so square images get the small "summary" card. */}}
+<meta name="twitter:card" content="{{ if and $img.w (eq $img.w $img.h) }}summary{{ else }}summary_large_image{{ end }}">
 <meta name="twitter:title"
   content="{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
 <meta name="twitter:description"
@@ -46,13 +62,11 @@
 {{ with .Site.Params.twitter }}
 <meta name="twitter:site" content="@{{ . }}">
 {{ end }}
-{{ with .Params.image }}
-<meta name="twitter:image" content="{{ . | absURL }}">
-{{ else }}
-{{ with .Site.Params.defaultImage }}
-<meta name="twitter:image" content="{{ . | absURL }}">
-<meta name="twitter:image:alt" content="{{ $.Site.Title }}">
-{{ end }}
+{{ with $img.url }}
+<meta name="twitter:image" content="{{ . }}">
+{{- with $img.alt }}
+<meta name="twitter:image:alt" content="{{ . }}">
+{{- end }}
 {{ end }}
 
 <!-- JSON-LD structured data -->
