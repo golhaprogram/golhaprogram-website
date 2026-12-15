@@ -7,6 +7,11 @@
 }
 
 .program-section {
+  /* <main> centres its children (flex, align-items: center), so without this
+     the section was only as wide as what had loaded so far, and widened and
+     moved sideways as the long table arrived (layout shift). */
+  width: 100%;
+
   &-header {
     text-align: center;
     margin-bottom: 3rem;
