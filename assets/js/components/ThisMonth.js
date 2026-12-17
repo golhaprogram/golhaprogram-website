@@ -44,31 +44,33 @@ function pickForWeek(programs, now) {
   return programs[Math.round(((week - 1) * (programs.length - 1)) / 3)];
 }
 
-export function initializeThisMonth() {
-  document.querySelectorAll('.this-month').forEach(section => {
-    const data = JSON.parse(section.querySelector('.tm-data').textContent || '[]');
-    const now = today();
-    const items = data.filter(p => p.m === now.m).sort((a, b) => a.k - b.k);
-    if (!items.length) return;
+// Fills one section. Runs from an inline script right after the section
+// (see layouts/partials/this-month.html), not from main.js: main.js runs after
+// the page has been drawn, and showing the section then pushed the program
+// table below it down the page (PageSpeed "layout shift": 0.5 on phones).
+export function fillThisMonth(section) {
+  const data = JSON.parse(section.querySelector('.tm-data').textContent || '[]');
+  const now = today();
+  const items = data.filter(p => p.m === now.m).sort((a, b) => a.k - b.k);
+  if (!items.length) return;
 
-    section.querySelectorAll('.tm-month').forEach(s => { s.textContent = MONTHS[now.m - 1]; });
-    const years = [...new Set(items.map(p => p.y))].sort((a, b) => b - a); // latest year first
+  section.querySelectorAll('.tm-month').forEach(s => { s.textContent = MONTHS[now.m - 1]; });
+  const years = [...new Set(items.map(p => p.y))].sort((a, b) => b - a); // latest year first
 
-    const weekList = section.querySelector('.tm-week-list');
-    years.forEach(y => {
-      weekList.appendChild(programItem(pickForWeek(items.filter(p => p.y === y), now), now, true));
-    });
-
-    const list = section.querySelector('.tm-list');
-    years.forEach(y => {
-      const group = el('div', { class: 'tm-year' });
-      group.appendChild(el('h3', {}, `${MONTHS[now.m - 1]} ${fa(y)}`));
-      group.lastChild.appendChild(el('span', { class: 'tm-ago' }, ` (${fa(now.y - y)} سال پیش)`));
-      const ul = el('ul');
-      items.filter(p => p.y === y).forEach(p => ul.appendChild(programItem(p, now, false)));
-      group.appendChild(ul);
-      list.appendChild(group);
-    });
-    section.hidden = false;
+  const weekList = section.querySelector('.tm-week-list');
+  years.forEach(y => {
+    weekList.appendChild(programItem(pickForWeek(items.filter(p => p.y === y), now), now, true));
   });
+
+  const list = section.querySelector('.tm-list');
+  years.forEach(y => {
+    const group = el('div', { class: 'tm-year' });
+    group.appendChild(el('h3', {}, `${MONTHS[now.m - 1]} ${fa(y)}`));
+    group.lastChild.appendChild(el('span', { class: 'tm-ago' }, ` (${fa(now.y - y)} سال پیش)`));
+    const ul = el('ul');
+    items.filter(p => p.y === y).forEach(p => ul.appendChild(programItem(p, now, false)));
+    group.appendChild(ul);
+    list.appendChild(group);
+  });
+  section.hidden = false;
 }

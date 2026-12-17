@@ -3,7 +3,9 @@
        for how the week picks a program), plus a collapsed list of the whole
        month. The date is only known in the browser, so this outputs the data
        and an empty, hidden section; assets/js/components/ThisMonth.js fills
-       it in. */ -}}
+       it in, from the inline script right after it: filled later from
+       main.js, the section appeared after the page was drawn and pushed the
+       table down (PageSpeed "layout shift"). */ -}}
 {{- $items := slice -}}
 {{- range $p, $v := site.Data.air_date_estimates -}}
   {{- with site.GetPage (printf "/programs/golhaye-rangarang/%s" $p) -}}
@@ -22,3 +24,5 @@
   </details>
   <script type="application/json" class="tm-data">{{ $items | jsonify | safeJS }}</script>
 </section>
+{{- $js := resources.Get "js/this-month.js" | js.Build (dict "minify" true "format" "iife") }}
+<script>{{ $js.Content | safeJS }}</script>

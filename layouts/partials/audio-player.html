@@ -56,12 +56,13 @@
       </svg>
       اشتراک
     </button>
-    {{- /* data-umami-event is tracked by every umami script on the page (Cloud and self-hosted);
-           window.umami.track() would only reach the first. target=_blank stops umami from
-           taking over the navigation. */}}
+    {{- /* The tap is counted by our own onclick, not data-umami-event: umami's click handler
+           missed about a third of taps here (both trackers fell from ~600 to ~400 a day when
+           #314 switched to it). window.umami.track() reaches only the first umami script, the
+           self-hosted one. */}}
     <a href="{{ $audioURL }}" download="{{ path.Base $audioURL }}" class="player-action download-button" title="دانلود فایل صوتی"
-      target="_blank" data-umami-event="audio-download"
-      onclick="event.preventDefault(); window.open(this.href, '_blank');">
+      target="_blank"
+      onclick="event.preventDefault(); try { window.umami?.track('audio-download'); } catch (e) {} window.open(this.href, '_blank');">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

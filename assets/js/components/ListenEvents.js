@@ -3,14 +3,20 @@
 //
 //   audio-play      the first play on this page view (pausing and playing
 //                   again, or seeking, don't count again)
+//   audio-half      playback reached 50% of the program, once per page view
 //   audio-finished  playback reached 90% of the program, once per page view
+//
+// Both marks go by the playback position, so seeking past one counts it.
 //
 // window.umami.track() reaches only the first umami script on the page, the
 // self-hosted one (see [params.umami] in config/production/config.toml).
 
 import { track } from './track.js';
-const FINISHED = 0.9;
 
+const MARKS = [
+  [0.5, 'audio-half'],
+  [0.9, 'audio-finished'],
+];
 
 export function initializeListenEvents() {
   const audio = document.querySelector('.program .audio-player audio');
@@ -18,13 +24,15 @@ export function initializeListenEvents() {
 
   audio.addEventListener('play', () => track('audio-play'), { once: true });
 
-  let finished = false;
+  const pending = [...MARKS];
   const check = () => {
-    if (finished || !isFinite(audio.duration) || audio.duration <= 0) return;
-    if (audio.currentTime >= audio.duration * FINISHED) {
-      finished = true;
-      track('audio-finished');
+    if (!pending.length || !isFinite(audio.duration) || audio.duration <= 0) return;
+    while (pending.length && audio.currentTime >= audio.duration * pending[0][0]) {
+      track(pending.shift()[1]);
+    }
+    if (!pending.length) {
       audio.removeEventListener('timeupdate', check);
+      audio.removeEventListener('ended', check);
     }
   };
   audio.addEventListener('timeupdate', check);

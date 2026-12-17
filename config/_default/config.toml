@@ -148,7 +148,7 @@ notAlternative = true
 # Common parameters
 audioHost = "music.golhaprogram.com"
 description = "آرشیو کامل برنامه‌های ماندگار رادیو ایران شامل گل‌های رنگارنگ، گل‌های تازه، گل‌های جاویدان، برگ سبز و یک شاخه گل. مجموعه‌ای ارزشمند از موسیقی و شعر کلاسیک ایرانی."
-defaultImage = "/images/golha-og-image.jpg"                                                                                                                                     # Default image for social sharing
+defaultImage = "/images/golha-og-image.jpg?v=2"                                                                                                                                     # Default image for social sharing
 twitter = "golhaprogram"                                                                                                                                                        # Twitter username without @
 
 # Podcast feeds (one per series; a series has one when its _index.md has a
