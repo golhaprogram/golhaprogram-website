@@ -36,49 +36,54 @@
   precision_days: 29
   fixed: false
 '185':
-  estimate: '1337-01-15'
-  gregorian: '1958-04-04'
-  precision_days: 137
+  estimate: '1337-01-13'
+  gregorian: '1958-04-02'
+  precision_days: 134
   fixed: false
 '190':
-  estimate: '1337-02-28'
-  gregorian: '1958-05-18'
-  precision_days: 193
+  estimate: '1337-02-23'
+  gregorian: '1958-05-13'
+  precision_days: 188
+  fixed: false
+195B:
+  estimate: '1337-04-22'
+  gregorian: '1958-07-13'
+  precision_days: 140
   fixed: false
 '196':
-  estimate: '1337-04-30'
-  gregorian: '1958-07-21'
-  precision_days: 133
+  estimate: '1337-05-03'
+  gregorian: '1958-07-25'
+  precision_days: 129
   fixed: false
 196B:
-  estimate: '1337-05-12'
-  gregorian: '1958-08-03'
-  precision_days: 120
+  estimate: '1337-05-15'
+  gregorian: '1958-08-06'
+  precision_days: 117
   fixed: false
 '197':
-  estimate: '1337-05-26'
-  gregorian: '1958-08-17'
-  precision_days: 108
+  estimate: '1337-05-28'
+  gregorian: '1958-08-19'
+  precision_days: 105
   fixed: false
 197B:
-  estimate: '1337-06-09'
-  gregorian: '1958-08-31'
-  precision_days: 96
+  estimate: '1337-06-11'
+  gregorian: '1958-09-02'
+  precision_days: 94
   fixed: false
 '200':
-  estimate: '1337-07-25'
-  gregorian: '1958-10-17'
-  precision_days: 60
+  estimate: '1337-07-27'
+  gregorian: '1958-10-19'
+  precision_days: 58
   fixed: false
 200B:
-  estimate: '1337-08-13'
-  gregorian: '1958-11-04'
-  precision_days: 48
+  estimate: '1337-08-14'
+  gregorian: '1958-11-05'
+  precision_days: 47
   fixed: false
 '201':
-  estimate: '1337-09-01'
-  gregorian: '1958-11-22'
-  precision_days: 36
+  estimate: '1337-09-02'
+  gregorian: '1958-11-23'
+  precision_days: 35
   fixed: false
 '203':
   estimate: '1337-10-11'
