@@ -33,7 +33,7 @@
 
 </head>
 
-<body dir="rtl">
+<body dir="rtl"{{ if eq .Kind "404" }} data-page="404"{{ end }}>
   <header>
     <nav class="main-nav">
       {{ partial "navigation.html" . }}

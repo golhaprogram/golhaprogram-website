@@ -3,8 +3,11 @@ import { initializeTagCloud } from './components/TagCloud.js';
 import { initializeSearch } from './components/Search.js';
 import { initializeLyricsSync } from './components/LyricsSync.js';
 import { initializeStickyPlayer } from './components/StickyPlayer.js';
+import { initializeTimeLinks } from './components/TimeLinks.js';
 import { initializeMediaSession } from './components/MediaSession.js';
+import { initializePlayerControls } from './components/PlayerControls.js';
 import { initializeListenEvents } from './components/ListenEvents.js';
+import { initializeNotFound } from './components/NotFound.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -38,6 +41,21 @@ document.addEventListener('DOMContentLoaded', function() {
     console.error('Error initializing sticky player:', err);
   }
 
+  // The player's own controls (program pages); the browser's stay without JS
+  try {
+    initializePlayerControls();
+  } catch (err) {
+    console.error('Error initializing player controls:', err);
+    document.querySelectorAll('.audio-player audio').forEach((a) => { a.controls = true; });
+  }
+
+  // Links to a moment (#t=…) and the share button (program pages)
+  try {
+    initializeTimeLinks();
+  } catch (err) {
+    console.error('Error initializing time links:', err);
+  }
+
   // Lock screen / notification: title, singers, cover, ±10 s (program pages)
   try {
     initializeMediaSession();
@@ -50,6 +68,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeListenEvents();
   } catch (err) {
     console.error('Error initializing listen events:', err);
+  }
+
+  // Umami: 404 with the path and the referring site
+  try {
+    initializeNotFound();
+  } catch (err) {
+    console.error('Error reporting 404:', err);
   }
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)

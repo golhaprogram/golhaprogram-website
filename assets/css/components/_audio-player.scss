@@ -28,57 +28,249 @@
   margin: 1rem auto 0;
 }
 
-.download-button {
+/* The player's own controls (assets/js/components/PlayerControls.js), over
+   the same <audio>. Left to right like other players. One row on wide
+   screens; on phones the bar gets its own row, except when stuck. */
+.has-controls .audio-container audio {
+  display: none;
+}
+
+.has-controls .audio-container {
+  max-width: 760px;
+}
+
+@media (max-width: 600px) {
+  .program .audio-player.has-controls:not(.is-stuck) {
+    padding-block: 1rem;
+  }
+}
+
+.pc {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-areas: "buttons cur bar dur extra";
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.1rem;
+  min-width: 0;
+  color: var(--text-color);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pc-buttons {
+  grid-area: buttons;
   display: flex;
   align-items: center;
+  gap: 0.15rem;
+}
+
+.pc-cur { grid-area: cur; }
+.pc-bar { grid-area: bar; }
+.pc-dur { grid-area: dur; }
+
+.pc-extra {
+  grid-area: extra;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 4px;
-  background: ButtonText;
-  color: ButtonFace;
-  transition: all 0.2s ease;
-  border: 1px solid var(--border-color);
-  padding: 0;
-  margin: 0;
-  margin-top: 1rem;
+  gap: 1px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0.3rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  }
 }
 
-.download-button svg {
-  color: white;
+.pc-play {
+  width: 44px;
+  height: 44px;
+  margin-inline: 0.15rem;
+  background: var(--accent-color);
+  color: var(--player-background);
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 85%, var(--text-color));
+  }
+
+  &.is-loading {
+    animation: pc-loading 1s ease-in-out infinite;
+  }
 }
 
-.download-button:hover {
-  background: Highlight;
-  color: HighlightText;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(var(--primary-rgb), 0.1);
+@keyframes pc-loading {
+  50% { opacity: 0.55; }
 }
 
-.download-button svg {
+.pc-time {
+  min-width: 3.1em;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.pc-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.pc-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-color) 14%, transparent);
+}
+
+.pc-loaded,
+.pc-played {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 0;
+  border-radius: inherit;
+}
+
+.pc-loaded {
+  background: color-mix(in srgb, var(--text-color) 22%, transparent);
+}
+
+.pc-played {
+  background: var(--accent-color);
+}
+
+/* Where each poem starts */
+.pc-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pc-mark {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--text-color);
+  opacity: 0.5;
+}
+
+/* Snapped to while dragging */
+.pc-mark.is-snapped {
+  top: -7px;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  background: var(--accent-color);
+  opacity: 1;
+}
+
+.pc-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--player-background);
+  transform: translate(-50%, -50%);
+  transition: width 0.1s, height 0.1s;
+}
+
+.pc-bar:focus-visible .pc-thumb {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+.pc-bar.is-dragging .pc-thumb {
   width: 18px;
   height: 18px;
 }
 
-/* Dark theme: system colors flip under color-scheme dark (ButtonText becomes
-   white), so give the button the site's own dark surface instead. */
-@media (prefers-color-scheme: dark) {
-  .download-button {
-    background: var(--performer-bg);
-    border-color: var(--input-border);
-    color: var(--text-color);
+.pc-volume {
+  width: 72px;
+  accent-color: var(--accent-color);
+}
 
-    svg {
-      color: var(--text-color);
+/* Phones and tablets use their own volume buttons. */
+@media (pointer: coarse) {
+  .pc-vol,
+  .pc-volume {
+    display: none;
+  }
+}
+
+/* Phones: the bar on its own row, the buttons under it. */
+@media (max-width: 600px) {
+  .pc {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "cur bar dur"
+      "buttons buttons buttons";
+  }
+
+  .pc-buttons {
+    justify-self: center;
+  }
+
+  .pc-extra {
+    grid-area: buttons;
+    justify-self: end;
+  }
+
+  /* Stuck (usually the case while following the lyrics): one row, so the
+     player stays short. Skip buttons stay; the total time and speed go. */
+  .program .audio-player.is-stuck {
+    .pc {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "buttons bar cur";
+      column-gap: 0.35rem;
     }
 
-    &:hover {
-      background: var(--hover-color);
-      border-color: var(--accent-color);
+    .pc-dur,
+    .pc-extra {
+      display: none;
+    }
 
-      svg {
-        color: var(--accent-color);
-      }
+    .pc-btn {
+      min-width: 32px;
+      min-height: 32px;
+      padding: 0.2rem;
+    }
+
+    .pc-play {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
     }
   }
 }
@@ -117,28 +309,108 @@
     display: block;
   }
 
-  .lyrics-follow {
+  .player-action {
     margin-top: 0.25rem;
-    padding-block: 0;
+    padding-block: 0.05rem;
+    font-size: 0.8rem;
+  }
+
+  .resume-from {
+    display: none;
+  }
+}
+
+.program .audio-container audio {
+  margin-top: 0;
+}
+
+/* The row under the controls: «همراهی با شعر», «اشتراک», «دانلود». Kept
+   out of the controls' row so the audio controls get the full width (on
+   phones Chrome hides the progress bar when they're narrow). */
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.75rem;
+}
+
+
+/* «همراهی با شعر», «اشتراک» and «دانلود»: matching outlined pills, so play
+   stays the one solid shape. «همراهی با شعر» is a toggle: tinted while on. */
+.player-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--accent-color);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+
+  svg {
+    color: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+    color: var(--accent-color);
+    text-decoration: none;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* On: tinted, bold and glowing. Off: grey, so a reader who turned it off a
+   while ago can still tell at a glance. */
+.player-action.lyrics-follow[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent),
+    0 0 14px color-mix(in srgb, var(--accent-color) 55%, transparent);
+  font-weight: 600;
+}
+
+.player-action.lyrics-follow[aria-pressed="false"] {
+  border-color: color-mix(in srgb, var(--text-color) 35%, transparent);
+  color: color-mix(in srgb, var(--text-color) 60%, transparent);
+}
+
+/* The download link keeps the pill look over the site's link styles. */
+.player-actions a.player-action.download-button {
+  color: var(--accent-color);
+}
+
+/* Phones: keep the three on one line, so the player stays short. */
+@media (max-width: 420px) {
+  .player-actions {
+    column-gap: 0.25rem;
+  }
+
+  .player-action {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
     font-size: 0.8rem;
   }
 }
 
-.program .audio-container audio,
-.program .download-button {
-  margin-top: 0;
-}
-
-/* «همراهی با شعر» toggle, shown only when the program has timed lyrics */
-.lyrics-follow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-  padding: 0.25rem 0.5rem;
+/* A shared link (#t=…) the browser won't start by itself: one tap plays. */
+.play-from {
+  display: block;
+  margin: 0.6rem auto 0;
+  padding: 0.35rem 1rem;
   border: none;
-  background: none;
-  color: var(--text-color);
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: #fff;
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -148,33 +420,37 @@
   }
 }
 
-.lyrics-follow-switch {
-  position: relative;
-  width: 2.2rem;
-  height: 1.25rem;
-  border-radius: 999px;
-  background: var(--border-color);
-  transition: background 0.2s;
+/* «▶ ادامه از …»: back to where this browser left off. A quiet link under
+   the controls, not a button: it's an offer, not a control. */
+.resume-from {
+  display: block;
+  margin: 0.15rem auto 0;
+  padding: 0.15rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
 
-  &::after {
-    content: "";
-    position: absolute;
-    top: 0.15rem;
-    inset-inline-start: 0.15rem;
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    transition: inset-inline-start 0.2s;
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  &[hidden] {
+    display: none;
   }
 }
 
-.lyrics-follow[aria-pressed="true"] .lyrics-follow-switch {
-  background: var(--accent-color);
+.share-toast {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
 
-  &::after {
-    inset-inline-start: 1.1rem;
+  &[hidden] {
+    display: none;
   }
 }
 
@@ -192,6 +468,30 @@
   background: color-mix(in srgb, var(--accent-color) 16%, transparent);
   box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--accent-color) 16%, transparent);
   font-weight: 600;
+}
+
+/* Share button on the line being sung (LyricsSync.js) */
+.line-share {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-inline-start: 0.4em;
+  padding: 0.15em;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent-color);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--accent-color) 20%, transparent);
+  }
+}
+
+/* The line a shared link points to, for a few seconds after it opens */
+.lyric-line.is-linked {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 0.15em;
 }
 
 /* Between lines, while only the music plays: a thin bar where the text is
@@ -235,9 +535,7 @@
     animation: none;
   }
 
-  .lyric-line,
-  .lyrics-follow-switch,
-  .lyrics-follow-switch::after {
+  .lyric-line {
     transition: none;
   }
 }

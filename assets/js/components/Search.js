@@ -1,5 +1,6 @@
 import Fuse from 'fuse.js';
 import { normalizeFa, highlight, firstMatchIndex } from './normalize-fa.js';
+import { track } from './track.js';
 
 // Fields that are searched. Each is normalized (see normalize-fa.js) into a
 // parallel copy of the index, so "حبیب‌الله" matches "حبیبالله", "ياحقي"
@@ -35,6 +36,9 @@ const MAX_RESULTS = 10;
 const MAX_ARTISTS = 3;
 const MAX_SNIPPETS = 3;
 const DEBOUNCE_MS = 150;
+// Umami: a search counts once the reader stops typing for this long, leaves
+// the box, or clicks a result; the half-typed queries in between don't.
+const SEARCH_SETTLED_MS = 2500;
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -224,6 +228,29 @@ export function initializeSearch() {
   // A browser may restore the box's text on back/forward navigation.
   if (searchInput.value.trim()) loadIndex();
 
+  // Umami: search { q, results, artists } (results: 0 is a search that found
+  // nothing: a spelling or name to add), and search-click { q, kind: program |
+  // artist, rank } when a result is opened.
+  let pending = null;
+  let lastSent = '';
+  let settleTimer;
+  function sendSearch() {
+    clearTimeout(settleTimer);
+    if (!pending || pending.q === lastSent) return;
+    lastSent = pending.q;
+    track('search', pending);
+  }
+  searchInput.addEventListener('blur', sendSearch);
+  searchResults.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    sendSearch();
+    const artist = a.closest('.search-artist');
+    const items = [...searchResults.querySelectorAll(artist ? '.search-artist' : '.search-result-item')];
+    const rank = items.indexOf(a.closest(artist ? '.search-artist' : '.search-result-item')) + 1;
+    track('search-click', { q: lastSent, kind: artist ? 'artist' : 'program', rank });
+  });
+
   function runSearch() {
     const query = searchInput.value.trim();
 
@@ -238,7 +265,11 @@ export function initializeSearch() {
       .search(normalizeFa(query), { limit: MAX_RESULTS })
       .map(r => ({ ...r, item: searchData[r.refIndex] }));
 
-    const artists = renderArtists(findArtists(terms, query));
+    const found = findArtists(terms, query);
+    const artists = renderArtists(found);
+    pending = { q: query, results: results.length, artists: found.length };
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(sendSearch, SEARCH_SETTLED_MS);
     if (results.length > 0) {
       searchResults.innerHTML = artists + results.map(r => renderResult(r, query)).join('');
     } else {
