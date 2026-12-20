@@ -13,7 +13,7 @@
 
 <!-- Open Graph tags -->
 <meta property="og:title"
-  content="{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+  content="{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ partial "term-title.html" . }} | {{ .Site.Title }}{{ end }}">
 <meta property="og:description"
   content="{{ partial "program-meta-description.html" . }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -56,7 +56,7 @@
      its title and number, so square images get the small "summary" card. */}}
 <meta name="twitter:card" content="{{ if and $img.w (eq $img.w $img.h) }}summary{{ else }}summary_large_image{{ end }}">
 <meta name="twitter:title"
-  content="{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}">
+  content="{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ partial "term-title.html" . }} | {{ .Site.Title }}{{ end }}">
 <meta name="twitter:description"
   content="{{ partial "program-meta-description.html" . }}">
 {{ with .Site.Params.twitter }}

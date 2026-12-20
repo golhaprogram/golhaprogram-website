@@ -1,5 +1,8 @@
 {{/* Artist / dastgah page: all programs for one term (e.g. /singers/اکبر-گلپایگانی/).
-     Each program shows the same credits block as the program page itself. */}}
+     Each program shows its song (or first line), a play button and the same
+     credits block as the program page itself. An optional
+     content/<role>/<name>/_index.md adds a biography, its sources and a
+     photo (see "Artist pages" in CLAUDE.md). */}}
 {{ define "main" }}
 {{- $plural := .Data.Plural -}}
 {{- $role := index (where site.Data.roles "key" $plural) 0 -}}
@@ -12,13 +15,45 @@
     </p>
   </header>
 
+  {{- if or .Content .Params.image }}
+  <section class="artist-bio">
+    {{- with .Params.image }}
+    <figure>
+      <img src="{{ . | relURL }}" alt="{{ $.Title }}" width="200" loading="lazy">
+      {{- with $.Params.image_credit }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+    {{ .Content }}
+    {{- with .Params.sources }}
+    <p class="artist-sources">منابع: {{ range $i, $s := . }}{{ if $i }}، {{ end }}<a href="{{ $s.url }}">{{ $s.title }}</a>{{ end }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+
   <div class="taxonomy-list">
     {{ range .Pages.ByParam "program_number" }}
     <article class="program-item">
       <h2><a href="{{ .RelPermalink }}">{{ partial "program-title" . }}</a></h2>
+      {{- with partial "program-song.html" . }}
+      <p class="program-song"><span>{{ .label }}:</span> {{ .text }}</p>
+      {{- end }}
+      {{- /* audio_bytes is set only once the MP3 is online. Shown by ListPlayer.js. */}}
+      {{- if .Params.audio_bytes }}
+      <button type="button" class="list-play" aria-pressed="false" hidden
+        data-src="{{ partial "audio-url.html" . }}" data-href="{{ .RelPermalink }}"
+        data-title="{{ partial "program-title" . }}" aria-label="پخش {{ partial "program-title" . }}">
+        <span class="list-play-label">پخش</span>
+      </button>
+      {{- end }}
       {{ partial "credits.html" . }}
     </article>
     {{ end }}
+  </div>
+
+  <div class="list-player" role="region" aria-label="پخش‌کننده" hidden>
+    <a class="list-player-title" href="#"></a>
+    <audio controls preload="none"></audio>
+    <p class="list-player-error" role="alert" hidden>پخش نشد. دوباره امتحان کنید.</p>
   </div>
 </div>
 {{ end }}

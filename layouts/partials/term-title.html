@@ -1,0 +1,11 @@
+{{- /* <title> of an artist page. A singer's page says what's on it, close to what
+       people search for: «حمیرا در گل‌های رنگارنگ» (or «… در گل‌ها» when
+       the programs come from several series). Other roles: just the name. */ -}}
+{{- $title := .Title -}}
+{{- if and (eq .Kind "term") (eq .Data.Plural "singers") -}}
+  {{- $series := slice -}}
+  {{- range .Pages }}{{ with .Params.program_type }}{{ $series = $series | append (replace . "-" " ") }}{{ end }}{{ end -}}
+  {{- $series = uniq $series -}}
+  {{- $title = printf "%s در %s" .Title (cond (eq (len $series) 1) (index $series 0) "گل‌ها") -}}
+{{- end -}}
+{{- return $title -}}

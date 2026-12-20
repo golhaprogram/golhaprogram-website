@@ -36,7 +36,7 @@ ROLES = [r["key"] for r in yaml.safe_load((ROOT / "data" / "roles.yaml").read_te
 REQUIRED = ["program_type", "program_number", "dastgah", "singers"]
 # Reported as warnings: shown on the PR but don't fail it.
 WANTED = ["date"]
-OTHER_FIELDS = ["date_aired", "draft", "mode", "audio_bytes", "audio_duration"]
+OTHER_FIELDS = ["songs", "date_aired", "draft", "mode", "audio_bytes", "audio_duration"]
 KNOWN = set(REQUIRED) | set(WANTED) | set(ROLES) | set(OTHER_FIELDS)
 
 

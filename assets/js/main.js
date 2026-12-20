@@ -7,6 +7,7 @@ import { initializeTimeLinks } from './components/TimeLinks.js';
 import { initializeMediaSession } from './components/MediaSession.js';
 import { initializePlayerControls } from './components/PlayerControls.js';
 import { initializeListenEvents } from './components/ListenEvents.js';
+import { initializeListPlayer } from './components/ListPlayer.js';
 import { initializeNotFound } from './components/NotFound.js';
 
 // Main initialization function
@@ -68,6 +69,13 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeListenEvents();
   } catch (err) {
     console.error('Error initializing listen events:', err);
+  }
+
+  // Artist pages: play buttons and their shared player
+  try {
+    initializeListPlayer();
+  } catch (err) {
+    console.error('Error initializing list player:', err);
   }
 
   // Umami: 404 with the path and the referring site
