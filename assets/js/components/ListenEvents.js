@@ -11,26 +11,24 @@
 // window.umami.track() reaches only the first umami script on the page, the
 // self-hosted one (see [params.umami] in config/production/config.toml).
 
+import { track } from './track.js';
+
 const MARKS = [
   [0.5, 'audio-half'],
   [0.9, 'audio-finished'],
 ];
 
-function trackEvent(name) {
-  try { window.umami?.track(name); } catch {}
-}
-
 export function initializeListenEvents() {
   const audio = document.querySelector('.program .audio-player audio');
   if (!audio) return;
 
-  audio.addEventListener('play', () => trackEvent('audio-play'), { once: true });
+  audio.addEventListener('play', () => track('audio-play'), { once: true });
 
   const pending = [...MARKS];
   const check = () => {
     if (!pending.length || !isFinite(audio.duration) || audio.duration <= 0) return;
     while (pending.length && audio.currentTime >= audio.duration * pending[0][0]) {
-      trackEvent(pending.shift()[1]);
+      track(pending.shift()[1]);
     }
     if (!pending.length) {
       audio.removeEventListener('timeupdate', check);
