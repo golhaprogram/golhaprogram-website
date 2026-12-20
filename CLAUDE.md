@@ -84,6 +84,23 @@ audio_duration: 1834     # seconds, added automatically
 
 `audio_bytes` and `audio_duration` describe the program's MP3 and are filled in by `scripts/audio_metadata.py`, never by hand. On a PR that adds or changes a program, `.github/workflows/audio-metadata.yml` measures the MP3 (HEAD request + ffprobe) and commits the two lines to the PR branch; it fails if a newly added program's MP3 isn't on `music.golhaprogram.com` yet (an edited program only gets a warning). `audio-metadata-backfill.yml` (run by hand) does the same for every program and opens a PR. Both get each program's MP3 URL from `audio-index.json`, built with `hugo -e audioindex` (config/audioindex) from `layouts/partials/audio-url.html`, so the naming rule stays in one place.
 
+### Who sang what
+In Golha one singer often sings the taraneh (a composed song) and another the avaz (free-rhythm singing of a ghazal). `singers` lists everyone and creates the `/singers/…` pages; its order says nothing about who sang what. Two optional lists record that per program:
+```yaml
+taraneh:
+  - title: "قسم به خدا"          # its name, or the line people know it by
+    singers: ["ناهید دایی‌جواد"]
+    guess: true
+avaz:
+  - beyt: ["هزار شکر که دیدم به کام خویش‌ات باز", "تو را به کام خود و با تو خویش را دم‌ساز"]   # first beyt of the ghazal sung
+    singers: ["حسین قوامی"]
+    guess: true
+```
+- `guess: true` means nobody has listened to check it yet. Delete the line once the entry is right. List what's left: `grep -rl "guess: true" content/programs`. Don't show guesses on the site as facts.
+- Leave `singers` out of an entry when it isn't known who sang it. Use several names for a duet.
+- The poet is not stored: it is the name above the poem that contains the title or beyt. Add `poet:` only when that fails (the title's words aren't in the lyrics, or the poem has no name or «؟» above it).
+- `scripts/check_content.py` checks all of this: the singers must be in the program's `singers`, the beyt must be in the lyrics, and a `poet` must not contradict them.
+
 ### Content checks
 `scripts/check_content.py` checks program files; `.github/workflows/content-check.yml` runs it on every PR that adds or changes one. It fixes formatting by itself (trailing spaces in front matter, blank lines in front matter, line endings, final newline) and commits that to the PR. It fails on real problems: invalid front matter; missing `program_type`, `program_number`, `dastgah` or `singers`; a `program_number` that doesn't match the file name (`209B.md` ↔ `۲۰۹ب`, `275C.md` ↔ `۲۷۵ث`); a `program_type` that doesn't match the series folder; unknown fields; and names that are listed twice or have extra spaces or a stray nim-fasele. A missing `date` is only a warning. Run it locally with `python3 scripts/check_content.py [--fix] [FILE...]`. Allowed fields are the roles in `data/roles.yaml` plus those listed at the top of the script.
 

@@ -36,7 +36,9 @@ ROLES = [r["key"] for r in yaml.safe_load((ROOT / "data" / "roles.yaml").read_te
 REQUIRED = ["program_type", "program_number", "dastgah", "singers"]
 # Reported as warnings: shown on the PR but don't fail it.
 WANTED = ["date"]
-OTHER_FIELDS = ["date_aired", "draft", "mode", "audio_bytes", "audio_duration"]
+# Who sang what (see "Who sang what" in CLAUDE.md).
+SUNG = {"taraneh": "title", "avaz": "beyt"}
+OTHER_FIELDS = [*SUNG, "date_aired", "draft", "mode", "audio_bytes", "audio_duration"]
 KNOWN = set(REQUIRED) | set(WANTED) | set(ROLES) | set(OTHER_FIELDS)
 
 
@@ -71,6 +73,80 @@ def tidy(text):
     fm = [l.rstrip() for l in fm if l.strip()]
     out = "\n".join(["---", *fm, "---", *body])
     return out.rstrip("\n") + "\n"
+
+
+def norm(text):
+    """Letters only, so spacing, nim-fasele, marks and punctuation don't matter."""
+    return re.sub(r"[^\w]|[\u064b-\u0655\u0640_]", "", str(text)).replace("آ", "ا")
+
+
+def poems(body):
+    """[(poet or None, normalized text)], split at the --- rules in the lyrics."""
+    out = []
+    for part in re.split(r"(?m)^\s*---\s*$", "\n".join(body)):
+        lines = [l.strip() for l in part.split("\n") if l.strip()]
+        if not lines:
+            continue
+        m = re.fullmatch(r"\((.+)\)", lines[0])
+        poet = m.group(1).strip() if m else None
+        out.append((None if poet == "؟" else poet, norm("".join(lines[1:] if m else lines))))
+    return out
+
+
+def same_poet(a, b):
+    """«سعدی» and «سعدی شیرازی» are the same poet."""
+    a, b = ({norm(w) for w in n.split()} for n in (a, b))
+    return a <= b or b <= a
+
+
+def check_sung(fm, body):
+    """Errors and warnings for the taraneh and avaz entries."""
+    errors, warnings = [], []
+    texts = poems(body)
+    for key, name in SUNG.items():
+        if key not in fm:
+            continue
+        if not isinstance(fm[key], list) or not all(isinstance(e, dict) for e in fm[key]):
+            errors.append(f"{key} should be a list of entries, each starting with \"- {name}:\"")
+            continue
+        for e in fm[key]:
+            value = e.get(name)
+            if key == "taraneh":
+                ok, text = isinstance(value, str) and bool(value.strip()), value
+            else:
+                ok = isinstance(value, list) and len(value) == 2 and all(isinstance(v, str) and v.strip() for v in value)
+                text = "".join(value) if ok else ""
+            if not ok:
+                errors.append(f"{key}: {name} should be " + ("text" if key == "taraneh" else "two hemistichs, like beyt: [\"…\", \"…\"]"))
+                continue
+            label = f"{key} «{value if key == 'taraneh' else value[0]}»"
+            for extra in sorted(set(e) - {name, "singers", "poet", "guess"}):
+                errors.append(f"{label}: unknown field '{extra}'")
+            if "guess" in e and e["guess"] is not True:
+                errors.append(f"{label}: guess is only ever true; delete the line once the entry is checked")
+            singers = e.get("singers", [])
+            if not isinstance(singers, list):
+                errors.append(f"{label}: singers should be a list")
+            else:
+                for s in singers:
+                    if s not in (fm.get("singers") or []):
+                        errors.append(f"{label}: {s} is not in this program's singers")
+            # The poet comes from the name above the poem, unless `poet` is given.
+            found = [poet for poet, poem in texts if norm(text) in poem]
+            named = [p for p in found if p]
+            poet = e.get("poet")
+            if key == "avaz" and not found:
+                errors.append(f"{label}: this beyt is not in the lyrics below")
+            elif poet:
+                if named and not any(same_poet(str(poet), p) for p in named):
+                    errors.append(f"{label}: poet is {poet} here but {named[0]} in the lyrics")
+            elif not found:
+                errors.append(f"{label}: these words are not in the lyrics, so add a poet line")
+            elif not named:
+                warnings.append(f"{label}: the lyrics don't name the poet; add a poet line if you know who it is")
+            elif not all(same_poet(named[0], p) for p in named[1:]):
+                errors.append(f"{label}: matches poems by different poets; add a poet line")
+    return errors, warnings
 
 
 def check(path, types, fix):
@@ -158,6 +234,10 @@ def check(path, types, fix):
     for key in ("audio_bytes", "audio_duration"):
         if key in fm and not (isinstance(fm[key], int) and fm[key] > 0):
             errors.append(f"{key} should be a positive whole number (it is filled in automatically)")
+
+    e, w = check_sung(fm, parts[1])
+    errors += e
+    warnings += w
 
     if not "\n".join(parts[1]).strip():
         warnings.append("no lyrics after the front matter")
