@@ -96,7 +96,8 @@ avaz:
     singers: ["حسین قوامی"]
     guess: true
 ```
-- `guess: true` means nobody has listened to check it yet. Delete the line once the entry is right. List what's left: `grep -rl "guess: true" content/programs`. Don't show guesses on the site as facts.
+- `guess: true` means nobody has checked it yet, by listening or against the Golha Project's listing. Delete the line once the entry is right. List what's left: `grep -rl "guess: true" content/programs`. Don't show guesses on the site as facts.
+- The Golha Project (Jane Lewisohn) lists who sings the taraneh and the avaz in each program, minute by minute: `https://golha.co.uk/fa/programme/<id>/Golha-yi-Rangarang-<n>`. From 419 to 579 the id was n + 937 in every program checked (Dec 2026; not B/C parts); check the number in the page's heading. Take only the facts from there, not its text.
 - Leave `singers` out of an entry when it isn't known who sang it. Use several names for a duet.
 - The poet is not stored: it is the name above the poem that contains the title or beyt. Add `poet:` only when that fails (the title's words aren't in the lyrics, or the poem has no name or «؟» above it).
 - `scripts/check_content.py` checks all of this: the singers must be in the program's `singers`, the beyt must be in the lyrics, and a `poet` must not contradict them.
