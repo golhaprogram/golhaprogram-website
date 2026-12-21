@@ -1,6 +1,15 @@
-{{- /* One entry per taxonomy term: name, role label, URL, program count.
-       Roles and labels come from data/roles.yaml, in that order. */ -}}
+{{- /* One entry per series (role «مجموعه», k: series) and per taxonomy term:
+       name, role label, URL, program count. Term roles and labels come from
+       data/roles.yaml, in that order. */ -}}
 {{- $out := slice -}}
+{{- with site.GetPage "/programs" -}}
+  {{- range .Sections -}}
+    {{- $n := len .RegularPages -}}
+    {{- if gt $n 0 -}}{{/* skip series with no programs yet */}}
+      {{- $out = $out | append (dict "n" .Title "r" "مجموعه" "u" .RelPermalink "c" $n "k" "series") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- range site.Data.roles -}}
   {{- $role := . -}}
   {{- with index site.Taxonomies .key -}}
