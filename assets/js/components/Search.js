@@ -115,14 +115,20 @@ const faNum = n => String(n).replace(/\d/g, d => FA_DIGITS[d]);
 // پرویز یاحقی), or, for a multi-word query, when one of its words is a whole
 // name ("حمیرا یاحقی" → حمیرا). Exact names come first, then the most
 // programs.
+// Spaces are ignored when comparing, since people often type a space where
+// the name has a nim-fasele: «سه گاه» finds «سه‌گاه», «گل های رنگارنگ» finds
+// «گل‌های رنگارنگ» (normalizeFa drops the nim-fasele but keeps spaces).
+const noSpace = s => s.replace(/ /g, '');
+
 function findArtists(terms, query) {
   const q = normalizeFa(query).trim().replace(/\s+/g, ' ');
   if (q.length < 3) return [];
+  const q0 = noSpace(q);
   const words = new Set(q.split(' ').filter(w => w.length > 1));
   const hits = [];
   for (const t of terms) {
-    const exact = t.norm === q;
-    if (exact || t.norm.startsWith(q) || t.norm.includes(' ' + q) ||
+    const exact = t.norm0 === q0;
+    if (exact || t.norm0.startsWith(q0) || t.norm.includes(' ' + q) ||
         (words.size > 1 && words.has(t.norm))) {
       hits.push({ t, exact });
     }
@@ -134,7 +140,7 @@ function findArtists(terms, query) {
 function renderArtists(artists) {
   if (!artists.length) return '';
   return `<div class="search-artists">${artists.map(t => `
-    <a class="search-artist" href="${escapeHtml(t.u)}">
+    <a class="search-artist" href="${escapeHtml(t.u)}"${t.k ? ` data-kind="${escapeHtml(t.k)}"` : ''}>
       <span class="search-artist-role">${escapeHtml(t.r)}</span>
       <span class="search-artist-name">${escapeHtml(t.n)}</span>
       <span class="search-artist-count">${faNum(t.c)} برنامه</span>
@@ -187,7 +193,10 @@ export function initializeSearch() {
     fetch('/search-terms.json')
       .then(r => (r.ok ? r.json() : []))
       .then(data => {
-        terms = data.map(t => ({ ...t, norm: normalizeFa(t.n) }));
+        terms = data.map(t => {
+          const norm = normalizeFa(t.n);
+          return { ...t, norm, norm0: noSpace(norm) };
+        });
         if (fuse && searchInput.value.trim()) runSearch();
       })
       .catch(() => {});
@@ -237,6 +246,8 @@ export function initializeSearch() {
   function sendSearch() {
     clearTimeout(settleTimer);
     if (!pending || pending.q === lastSent) return;
+    // A single letter is a query still being typed, not a search.
+    if ([...pending.q.replace(/\s/g, '')].length < 2) return;
     lastSent = pending.q;
     track('search', pending);
   }
@@ -248,7 +259,8 @@ export function initializeSearch() {
     const artist = a.closest('.search-artist');
     const items = [...searchResults.querySelectorAll(artist ? '.search-artist' : '.search-result-item')];
     const rank = items.indexOf(a.closest(artist ? '.search-artist' : '.search-result-item')) + 1;
-    track('search-click', { q: lastSent, kind: artist ? 'artist' : 'program', rank });
+    const kind = artist ? (artist.dataset.kind || 'artist') : 'program';
+    track('search-click', { q: pending ? pending.q : lastSent, kind, rank });
   });
 
   function runSearch() {
