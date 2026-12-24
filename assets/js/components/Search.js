@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import { normalizeFa, highlight, firstMatchIndex } from './normalize-fa.js';
+import { normalizeFa, dropFillerWords, highlight, firstMatchIndex } from './normalize-fa.js';
 import { track } from './track.js';
 
 // Fields that are searched. Each is normalized (see normalize-fa.js) into a
@@ -264,7 +264,9 @@ export function initializeSearch() {
   });
 
   function runSearch() {
-    const query = searchInput.value.trim();
+    const typed = searchInput.value.trim();
+    // «دانلود», «شماره» and the like are ignored (see dropFillerWords).
+    const query = dropFillerWords(typed);
 
     if (!query) {
       searchResults.innerHTML = '';
@@ -279,7 +281,7 @@ export function initializeSearch() {
 
     const found = findArtists(terms, query);
     const artists = renderArtists(found);
-    pending = { q: query, results: results.length, artists: found.length };
+    pending = { q: typed, results: results.length, artists: found.length };
     clearTimeout(settleTimer);
     settleTimer = setTimeout(sendSearch, SEARCH_SETTLED_MS);
     if (results.length > 0) {

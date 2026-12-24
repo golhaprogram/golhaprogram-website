@@ -58,6 +58,21 @@ export function normalizeFa(input) {
   return normalizeWithMap(input).text;
 }
 
+// Words people add out of habit from Google («دانلود گلهای رنگارنگ شماره ۴۲۰»).
+// Search needs every word to match and programs don't contain these, so one
+// of them used to hide every result. Only words that nobody would look for in
+// the lyrics belong here: not «آهنگ», «ترانه», «شعر» or «آواز».
+const FILLER = new Set([
+  'شماره', 'برنامه', 'برنامه‌های', 'دانلود', 'صوتی', 'فایل', 'لینک', 'مستقیم', 'mp3',
+].map(normalizeFa));
+
+// The query without filler words, or as typed if nothing else is in it.
+export function dropFillerWords(query) {
+  const words = String(query ?? '').trim().split(/\s+/);
+  const kept = words.filter(w => !FILLER.has(normalizeFa(w)));
+  return (kept.length ? kept : words).join(' ');
+}
+
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
