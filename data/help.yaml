@@ -1,0 +1,47 @@
+# The help tips: the «؟» panel beside the search box (layouts/partials/help-panel.html)
+# and the page /help/ (layouts/help.html) are both built from this list.
+#
+# To add a tip, add an item under `tips`:
+#   where:   all      every page
+#            program  program pages
+#            timed    only programs with timed lyrics (a .vtt file)
+#   icon:    a name in layouts/partials/help-icon.html
+#   title, text
+#   example: optional, a search to try; tapping it fills the search box
+#
+# To point people to it, change `version` (any new text, e.g. the date): a small
+# dot shows on the «؟» button until they open the help. Leave `version` alone
+# for small wording fixes.
+version: "2026-12"
+
+tips:
+  - where: timed
+    icon: follow
+    title: "همراهی با شعر"
+    text: "هنگام پخش، خطی که خوانده می‌شود پررنگ می‌شود و صفحه با آن پیش می‌رود. با دکمهٔ «همراهی با شعر» می‌توانید آن را خاموش و روشن کنید."
+
+  - where: timed
+    icon: tap
+    title: "پخش از یک خط"
+    text: "وقتی «همراهی با شعر» روشن است، روی هر خط بزنید تا پخش از همان‌جا ادامه یابد. نشانهٔ کنار خطی که خوانده می‌شود، پیوند همان خط را می‌فرستد."
+
+  - where: timed
+    icon: marks
+    title: "رفتن به شعر بعدی"
+    text: "نشانه‌های روی نوار پخش، آغاز هر شعر است. روی آن‌ها بزنید تا به همان‌جا بروید."
+
+  - where: program
+    icon: share
+    title: "اشتراک و دانلود"
+    text: "«اشتراک» پیوند برنامه را از همان لحظه‌ای که می‌شنوید می‌فرستد. «دانلود» فایل صوتی را می‌گیرد تا بدون اینترنت هم بشنوید."
+
+  - where: all
+    icon: search
+    title: "جستجو"
+    text: "نام هنرمند، شمارهٔ برنامه، دستگاه یا چند واژه از شعر را در کادر بالای صفحه بنویسید. می‌توانید چند چیز را با هم بنویسید، مثلاً"
+    example: "حمیرا یاحقی"
+
+  - where: all
+    icon: list
+    title: "فهرست برنامه‌ها و هنرمندان"
+    text: "در بالای صفحه، «برنامه‌ها» را باز کنید و یک مجموعه یا «همه برنامه‌ها» را برگزینید. از «هنرمندان» هم به برنامه‌های هر خواننده، نوازنده یا شاعر می‌رسید."
