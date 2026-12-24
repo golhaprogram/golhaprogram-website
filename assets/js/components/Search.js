@@ -89,11 +89,14 @@ function renderResult(result, query) {
     if (snippets.length >= MAX_SNIPPETS) break;
   }
 
-  const programType = String(item.program_type || '').replace(/-/g, ' ');
+  // Blog posts have a title instead of a series and number.
+  const heading = item.program_type
+    ? `${item.program_type.replace(/-/g, ' ')} ${item.program_number || ''}`
+    : item.title;
   return `
                   <div class="search-result-item">
                   <a href="${escapeHtml(item.permalink)}">
-                  <h3>${escapeHtml(programType)} ${escapeHtml(item.program_number || '')}</h3>
+                  <h3>${escapeHtml(heading)}</h3>
                   <div class="search-meta">
                   ${item.dastgah ? `<span>دستگاه: ${escapeHtml(item.dastgah)}</span>` : ''}
                   ${item.singers && item.singers.length ? `<span>خواننده: ${escapeHtml(item.singers.join('، '))}</span>` : ''}
