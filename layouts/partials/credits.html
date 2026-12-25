@@ -3,10 +3,23 @@
        so they always match the real URLs. */ -}}
 {{- $page := . -}}
 {{- $rows := slice -}}
+{{- $lyr := partialCached "taraneh-lyricists.html" $page $page.RelPermalink -}}
+{{- $lyricists := $lyr.lyricists -}}
+{{- $lyrNames := slice -}}{{- range $lyricists -}}{{- if not (in $lyr.others .LinkTitle) -}}{{- $lyrNames = $lyrNames | append .LinkTitle -}}{{- end -}}{{- end -}}
 {{- range site.Data.roles -}}
   {{- $terms := $page.GetTerms .key -}}
+  {{- /* A lyricist is shown again under شاعران only if they have another poem here. */ -}}
+  {{- if and (eq .key "poets") $lyrNames -}}
+    {{- $rest := slice -}}
+    {{- range $terms -}}{{- if not (in $lyrNames .LinkTitle) -}}{{- $rest = $rest | append . -}}{{- end -}}{{- end -}}
+    {{- $terms = $rest -}}
+  {{- end -}}
   {{- if $terms -}}
     {{- $rows = $rows | append (dict "role" . "terms" $terms) -}}
+  {{- end -}}
+  {{- /* Lyricists aren't a role of their own: they come from the taraneh entries. */ -}}
+  {{- if and (eq .key "arrangers") $lyricists -}}
+    {{- $rows = $rows | append (dict "role" (dict "key" "lyricists" "one" "ترانه‌سرا" "many" "ترانه‌سرایان") "terms" $lyricists) -}}
   {{- end -}}
 {{- end -}}
 {{- with $rows }}
@@ -16,7 +29,7 @@
   <div class="credit-row credit-{{ .role.key }}">
     <dt>{{ $label }}</dt>
     <dd>
-      {{- range $i, $t := .terms }}{{ if $i }}<span class="sep">، </span>{{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end -}}
+      {{- range $i, $t := .terms }}{{ if $i }}<span class="sep">، </span>{{ end }}{{ if $t.RelPermalink }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ else }}{{ $t.LinkTitle }}{{ end }}{{ end -}}
     </dd>
   </div>
   {{- end }}

@@ -30,7 +30,6 @@ poets = "/poets/:slug/"
 announcers = "/announcers/:slug/"
 composers = "/composers/:slug/"
 arrangers = "/arrangers/:slug/"
-lyricists = "/lyricists/:slug/"
 conductors = "/conductors/:slug/"
 dastgah = "/dastgah/:slug/"
 
@@ -44,7 +43,6 @@ player = "players"
 announcer = "announcers"
 composers = "composers"
 arrangers = "arrangers"
-lyricist = "lyricists"
 conductor = "conductors"
 
 [menu]

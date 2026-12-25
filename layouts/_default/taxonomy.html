@@ -12,13 +12,28 @@
     </p>
   </header>
 
-  <div class="taxonomy-list">
-    {{ range .Pages.ByParam "program_number" }}
-    <article class="program-item">
-      <h2><a href="{{ .RelPermalink }}">{{ partial "program-title" . }}</a></h2>
-      {{ partial "credits.html" . }}
-    </article>
-    {{ end }}
-  </div>
+  {{- /* A poet's page puts the programs where they wrote the words of a
+         (checked) taraneh first, under «ترانه‌ها»; the rest after them. Not «شعرها»:
+         many of the rest are taranehs too, just not checked yet. */ -}}
+  {{- $all := .Pages.ByParam "program_number" -}}
+  {{- $songs := slice -}}{{- $rest := slice -}}
+  {{- if eq $plural "poets" -}}
+    {{- $me := .Title -}}
+    {{- range $all -}}
+      {{- if where (partialCached "taraneh-lyricists.html" . .RelPermalink).lyricists "LinkTitle" $me -}}
+        {{- $songs = $songs | append . -}}
+      {{- else -}}
+        {{- $rest = $rest | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $songs }}
+  <h2 class="taxonomy-group">ترانه‌ها</h2>
+  <div class="taxonomy-list">{{ range $songs }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  <h2 class="taxonomy-group">برنامه‌های دیگر</h2>
+  <div class="taxonomy-list">{{ range $rest }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  {{- else }}
+  <div class="taxonomy-list">{{ range $all }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  {{- end }}
 </div>
 {{ end }}

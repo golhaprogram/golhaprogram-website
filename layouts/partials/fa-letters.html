@@ -1,0 +1,5 @@
+{{- /* Letters only, so spacing, nim-fasele, marks and punctuation don't matter
+       (same as norm() in scripts/check_content.py). */ -}}
+{{- $s := replaceRE `[^\p{L}\p{N}]|[\x{064b}-\x{0655}\x{0640}]` "" (string .) -}}
+{{- /* also Arabic ي ك ھ, which turn up in a few poet labels */ -}}
+{{- return replace (replace (replace (replace $s "آ" "ا") "ي" "ی") "ك" "ک") "ھ" "ه" -}}

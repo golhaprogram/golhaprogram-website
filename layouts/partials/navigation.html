@@ -26,7 +26,7 @@
     </li>
     <li>
       <details class="nav-menu">
-        <summary class="nav-link{{ if in (slice "singers" "composers" "arrangers" "players" "poets" "announcers" "lyricists" "conductors" "dastgah") $section }} active{{ end }}">هنرمندان</summary>
+        <summary class="nav-link{{ if in (slice "singers" "composers" "arrangers" "players" "poets" "announcers" "conductors" "dastgah") $section }} active{{ end }}">هنرمندان</summary>
         <ul class="dropdown-menu">
           {{- range site.Data.roles }}
           <li><a href="/{{ .key }}/" class="dropdown-item">{{ .list }}</a></li>
