@@ -1,5 +1,6 @@
 import Fuse from 'fuse.js';
-import { normalizeFa, highlight, firstMatchIndex } from './normalize-fa.js';
+import { normalizeFa, dropFillerWords, highlight, firstMatchIndex } from './normalize-fa.js';
+import { phraseFields, rankByPhrase } from './phrase-rank.js';
 import { track } from './track.js';
 
 // Fields that are searched. Each is normalized (see normalize-fa.js) into a
@@ -81,7 +82,10 @@ function renderResult(result, query) {
   const item = result.item;
   const seen = new Set();
   const snippets = [];
-  for (const match of result.matches || []) {
+  // The field with the whole phrase comes first: it's why the result is here.
+  const matches = [...(result.matches || [])]
+    .sort((a, b) => (b.key === result.phraseKey) - (a.key === result.phraseKey));
+  for (const match of matches) {
     if (seen.has(match.key)) continue; // one snippet per field
     seen.add(match.key);
     const html = renderSnippet(item, match, query);
@@ -89,11 +93,14 @@ function renderResult(result, query) {
     if (snippets.length >= MAX_SNIPPETS) break;
   }
 
-  const programType = String(item.program_type || '').replace(/-/g, ' ');
+  // Blog posts have a title instead of a series and number.
+  const heading = item.program_type
+    ? `${item.program_type.replace(/-/g, ' ')} ${item.program_number || ''}`
+    : item.title;
   return `
                   <div class="search-result-item">
                   <a href="${escapeHtml(item.permalink)}">
-                  <h3>${escapeHtml(programType)} ${escapeHtml(item.program_number || '')}</h3>
+                  <h3>${escapeHtml(heading)}</h3>
                   <div class="search-meta">
                   ${item.dastgah ? `<span>دستگاه: ${escapeHtml(item.dastgah)}</span>` : ''}
                   ${item.singers && item.singers.length ? `<span>خواننده: ${escapeHtml(item.singers.join('، '))}</span>` : ''}
@@ -118,6 +125,8 @@ const faNum = n => String(n).replace(/\d/g, d => FA_DIGITS[d]);
 // Spaces are ignored when comparing, since people often type a space where
 // the name has a nim-fasele: «سه گاه» finds «سه‌گاه», «گل های رنگارنگ» finds
 // «گل‌های رنگارنگ» (normalizeFa drops the nim-fasele but keeps spaces).
+// Another name of the artist (data/tag_aliases.yaml: «سایه» → هوشنگ ابتهاج)
+// counts only when it's the whole query, as it can be an everyday word too.
 const noSpace = s => s.replace(/ /g, '');
 
 function findArtists(terms, query) {
@@ -127,10 +136,11 @@ function findArtists(terms, query) {
   const words = new Set(q.split(' ').filter(w => w.length > 1));
   const hits = [];
   for (const t of terms) {
-    const exact = t.norm0 === q0;
+    const alias = t.aliases.find(a => noSpace(normalizeFa(a)) === q0);
+    const exact = t.norm0 === q0 || !!alias;
     if (exact || t.norm0.startsWith(q0) || t.norm.includes(' ' + q) ||
         (words.size > 1 && words.has(t.norm))) {
-      hits.push({ t, exact });
+      hits.push({ t: alias ? { ...t, alias } : t, exact });
     }
   }
   hits.sort((a, b) => (b.exact - a.exact) || (b.t.c - a.t.c));
@@ -142,7 +152,7 @@ function renderArtists(artists) {
   return `<div class="search-artists">${artists.map(t => `
     <a class="search-artist" href="${escapeHtml(t.u)}"${t.k ? ` data-kind="${escapeHtml(t.k)}"` : ''}>
       <span class="search-artist-role">${escapeHtml(t.r)}</span>
-      <span class="search-artist-name">${escapeHtml(t.n)}</span>
+      <span class="search-artist-name">${escapeHtml(t.n)}${t.alias && !/[a-z]/i.test(t.alias) ? ` (${escapeHtml(t.alias)})` : ''}</span>
       <span class="search-artist-count">${faNum(t.c)} برنامه</span>
     </a>`).join('')}</div>`;
 }
@@ -181,6 +191,7 @@ export function initializeSearch() {
   setupSearchTip(searchInput);
 
   let searchData = [];
+  let phraseData = [];
   let terms = [];
   let fuse;
 
@@ -195,7 +206,7 @@ export function initializeSearch() {
       .then(data => {
         terms = data.map(t => {
           const norm = normalizeFa(t.n);
-          return { ...t, norm, norm0: noSpace(norm) };
+          return { ...t, norm, norm0: noSpace(norm), aliases: t.a || [] };
         });
         if (fuse && searchInput.value.trim()) runSearch();
       })
@@ -207,6 +218,7 @@ export function initializeSearch() {
       })
       .then(data => {
         searchData = data;
+        phraseData = data.map(phraseFields);
         fuse = new Fuse(data.map(normalizeRecord), {
           keys: SEARCH_KEYS,
           includeScore: true,
@@ -264,7 +276,10 @@ export function initializeSearch() {
   });
 
   function runSearch() {
-    const query = searchInput.value.trim();
+    const typed = searchInput.value.trim();
+    // «دانلود», «شماره» and the like are ignored (see dropFillerWords).
+    // Quotation marks aren't needed: a phrase comes first anyway.
+    const query = dropFillerWords(typed.replace(/["«»“”]/g, ' '));
 
     if (!query) {
       searchResults.innerHTML = '';
@@ -273,13 +288,13 @@ export function initializeSearch() {
     }
     if (!fuse) return;
 
-    const results = fuse
-      .search(normalizeFa(query), { limit: MAX_RESULTS })
+    const results = rankByPhrase(fuse.search(normalizeFa(query)), query, r => phraseData[r.refIndex])
+      .slice(0, MAX_RESULTS)
       .map(r => ({ ...r, item: searchData[r.refIndex] }));
 
     const found = findArtists(terms, query);
     const artists = renderArtists(found);
-    pending = { q: query, results: results.length, artists: found.length };
+    pending = { q: typed, results: results.length, artists: found.length };
     clearTimeout(settleTimer);
     settleTimer = setTimeout(sendSearch, SEARCH_SETTLED_MS);
     if (results.length > 0) {

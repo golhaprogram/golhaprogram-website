@@ -106,7 +106,7 @@ Umami, self-hosted at `s.golhaprogram.com`, with Umami Cloud alongside until the
 - Listening: `audio-play` (first play per page view), `audio-half` (past 50%), `audio-finished` (past 90%), `audio-download` (the button's own `onclick`, self-hosted only), `resume` {t}, `skip` {dir: back|forward, via: button|key}, `poem-jump` {poem, t} (the bar snapped to a poem mark).
 - Lyrics: `lyrics-follow-on`/`-off`, `lyrics-line-tap`, `lyrics-pulled-back` (at most 5 per page).
 - Sharing: `share-moment` / `share-line` {t, result: shared|cancelled|copied|shown}, sent once the outcome is known; `time-link-open` {t, via: share|other} when a page opens with `#t=` (via share when the link has `utm_source=share`).
-- Search (`Search.js`): `search` {q, results, artists} once the reader stops typing for 2.5 s, leaves the box or opens a result (results 0: a name or spelling to add to `data/tag_aliases.yaml`); `search-click` {q, kind: program|artist|series, rank}. One-letter queries aren't sent. Above the results, search links up to 3 series, people or dastgahs from `search-terms.json` (`layouts/_default/home.searchterms.json`), matched ignoring spaces, so «سه گاه» finds «سه‌گاه».
+- Search (`Search.js`): `search` {q, results, artists} once the reader stops typing for 2.5 s, leaves the box or opens a result (results 0: maybe another name of an artist, to add to `data/tag_aliases.yaml`); `search-click` {q, kind: program|artist|series, rank}. One-letter queries aren't sent. Above the results, search links up to 3 series, people or dastgahs from `search-terms.json` (`layouts/_default/home.searchterms.json`), matched ignoring spaces, so «سه گاه» finds «سه‌گاه». Filler words («شماره», «برنامه», «دانلود», «صوتی»…; `dropFillerWords` in `normalize-fa.js`) are ignored, since every word of a query must match; `q` is still what was typed. Programs with the whole query as a phrase come first (`phrase-rank.js`).
 - Help (`Help.js`): `help-open` {page: timed|program|other, dot: yes|no}, `help-example` (a tap on the example search).
 - `404` {path, from: referring host} on the not-found page (`data-page="404"` on `<body>` in `baseof.html`; `NotFound.js`).
 
@@ -114,7 +114,7 @@ Umami, self-hosted at `s.golhaprogram.com`, with Umami Cloud alongside until the
 - RTL text direction support
 - Persian number conversion utilities
 - Preserves Persian characters in URLs
-- Tag aliases system in `data/tag_aliases.yaml` for name normalization
+- Other names of artists for the search box (pen names like «سایه» → هوشنگ ابتهاج) in `data/tag_aliases.yaml`; the name in the programs stays the same
 
 ### Persian spelling
 Text follows the Farhangestan's دستور خط فارسی:
