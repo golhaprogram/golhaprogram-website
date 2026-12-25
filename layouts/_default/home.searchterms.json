@@ -1,7 +1,9 @@
 {{- /* One entry per series (role «مجموعه», k: series) and per taxonomy term:
        name, role label, URL, program count. Term roles and labels come from
-       data/roles.yaml, in that order. */ -}}
+       data/roles.yaml, in that order. a: other names of the artist, from
+       data/tag_aliases.yaml. */ -}}
 {{- $out := slice -}}
+{{- $used := slice -}}
 {{- with site.GetPage "/programs" -}}
   {{- range .Sections -}}
     {{- $n := len .RegularPages -}}
@@ -15,9 +17,14 @@
   {{- with index site.Taxonomies .key -}}
     {{- range .ByCount -}}
       {{- with .Page -}}
-        {{- $out = $out | append (dict "n" .Title "r" $role.one "u" .RelPermalink "c" (len .Pages)) -}}
+        {{- $item := dict "n" .Title "r" $role.one "u" .RelPermalink "c" (len .Pages) -}}
+        {{- with index site.Data.tag_aliases .Title }}{{ $item = merge $item (dict "a" .) }}{{ $used = $used | append $item.n }}{{ end -}}
+        {{- $out = $out | append $item -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
+{{- end -}}
+{{- range $name, $_ := site.Data.tag_aliases -}}
+  {{- if not (in $used $name) }}{{ warnf "data/tag_aliases.yaml: no artist is named %q" $name }}{{ end -}}
 {{- end -}}
 {{- $out | jsonify -}}
