@@ -415,6 +415,14 @@ golhaye-rangarang:
     status: likely
     basis: "Azerbaijan Day (21 Azar): Aref's «چه آذرها به جان از عشق آذربایجان دارم», the same line as 329. Its Khaleghi piece was composed in Aban 1340, a month before; the estimates already put 256 at mid-Azar 1340."
     basis_fa: "سالروز آذربایجان (۲۱ آذر): «چه آذرها به جان از عشق آذربایجان دارم» از عارف، همان شعر برنامهٔ ۳۲۹. قطعهٔ خالقی این برنامه یک ماه پیش از آن، در آبان ۱۳۴۰، ساخته شده است."
+  - program: "257"
+    date: "1340-10"               # the estimate; Vaziri turned 75 on 9 Mehr 1340
+    status: possible              # not a fixed point: 256 (Azar 1340) comes before
+    basis: "A tribute to Alinaghi Vaziri (Amir): his songs «بشنو از نی» (in 238 too) and «دل برده‌ای از دستم», Abdolali Vaziri singing, and Alinaghi Vaziri among the players. He was born on 9 Mehr 1265 (abadis.ir; some sources give 1266), so he turned 75 in Mehr 1340. 257 cannot have aired on that day: 256 has a Khaleghi piece composed in Aban 1340 and probably aired on 21 Azar 1340, and 258 has one composed in Bahman 1340. So if it marks his 75th birthday it came about three months late, which fits the estimate of Dey 1340."
+    basis_fa: "برنامه‌ای در بزرگداشت علینقی وزیری: تصنیف‌های او «بشنو از نی» و «دل برده‌ای از دستم» با صدای عبدالعلی وزیری، و خود او در میان نوازندگان. وزیری در ۹ مهر ۱۲۶۵ به دنیا آمد و در مهر ۱۳۴۰ هفتادوپنج ساله شد. ولی این برنامه نمی‌تواند در روز تولد او پخش شده باشد، چون برنامهٔ ۲۵۶ قطعه‌ای از خالقی دارد که در آبان ۱۳۴۰ ساخته شده و احتمالاً در ۲۱ آذر ۱۳۴۰ پخش شده است. اگر به مناسبت سال هفتادوپنجم او باشد، حدود سه ماه بعد، در دی ۱۳۴۰، پخش شده است."
+    sources:
+      - title: "علینقی وزیری (آبادیس)"
+        url: "https://abadis.ir/fatofa/علینقی-وزیری/"
   - program: "258"
     date: "1340-11"               # 1962-01 or later (composed)
     kind: not_before
