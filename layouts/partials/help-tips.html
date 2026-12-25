@@ -6,7 +6,7 @@
     <span class="help-tip-icon">{{ partial "help-icon.html" .icon }}</span>
     <div>
       <strong>{{ .title }}</strong>
-      <p>{{ .text }}{{ with .example }} «<button type="button" class="help-example">{{ . }}</button>».{{ end }}</p>
+      <p>{{ .text }}{{ with .examples }}{{ range $i, $q := . }}{{ if $i }} یا{{ end }} «<button type="button" class="help-example">{{ $q }}</button>»{{ end }}.{{ end }}</p>
     </div>
   </li>
   {{- end }}{{ end }}

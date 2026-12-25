@@ -37,7 +37,7 @@ export function initializeHelp() {
     input.focus({ preventScroll: true });
     input.scrollIntoView({ block: 'center' });
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    track('help-example');
+    track('help-example', { q: input.value });
   });
 
   if (!panel || typeof panel.showModal !== 'function') return;

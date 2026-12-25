@@ -7,7 +7,8 @@
 #            timed    only programs with timed lyrics (a .vtt file)
 #   icon:    a name in layouts/partials/help-icon.html
 #   title, text
-#   example: optional, a search to try; tapping it fills the search box
+#   examples: optional, searches to try, one per line; tapping one fills the
+#            search box
 #
 # To point people to it, change `version` (any new text, e.g. the date): a small
 # dot shows on the «؟» button until they open the help. Leave `version` alone
@@ -39,7 +40,9 @@ tips:
     icon: search
     title: "جستجو"
     text: "نام هنرمند، شمارهٔ برنامه، دستگاه یا چند واژه از شعر را در کادر بالای صفحه بنویسید. می‌توانید چند عبارت را با هم جستجو کنید:"
-    example: "حمیرا یاحقی افتتاح","حمیرا صفای سینه‌ام"
+    examples:
+      - "حمیرا یاحقی افتتاح"
+      - "حمیرا صفای سینه‌ام"
 
   - where: all
     icon: list
