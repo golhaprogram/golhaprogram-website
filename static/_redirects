@@ -12,6 +12,8 @@
 # Points to the current show cover; temporary (302) because the cover's name
 # changes when params.podcast.artVersion is bumped.
 /wp-content/plugins/powerpress/rss_default.jpg  https://music.golhaprogram.com/art/GR_show-62e32c55.jpg  302
+# An old WordPress upload URL of program 422's MP3, still opened directly (Dec 2026).
+/wp-content/uploads/2019/08/GR_422_Roya_Golpa_Badeeie.mp3  https://music.golhaprogram.com/GR_422.mp3  301
 
 /2011/10/25/%DA%AF%D9%84%D9%87%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B2%D9%87-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D9%87-%DB%8C-%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%DB%B1%DB%B1%DB%B1-%D9%85%D8%A7%D9%87%D9%88%D8%B1/ /programs/golhaye-tazeh/111/ 301
 /2010/09/28/%DA%AF%D9%84%D9%87%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B2%D9%87-%DB%B1%DB%B2%DB%B3-%D9%87%D9%85%D8%A7%DB%8C%D9%88%D9%86/ /programs/golhaye-tazeh/123/ 301
@@ -323,11 +325,13 @@
 /tag/%DA%AF%D9%84%D9%BE%D8%A7/ /singers/%D8%A7%DA%A9%D8%A8%D8%B1-%DA%AF%D9%84%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%DB%8C/ 301
 /tag/%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7-%D8%B4%D8%AC%D8%B1%DB%8C%D8%A7%D9%86/ /singers/%D9%85%D8%AD%D9%85%D8%AF%D8%B1%D8%B6%D8%A7-%D8%B4%D8%AC%D8%B1%DB%8C%D8%A7%D9%86/ 301
 /tag/%D9%85%D8%AD%D9%85%D8%AF-%D8%AD%DB%8C%D8%AF%D8%B1%DB%8C/ /players/%D9%85%D8%AD%D9%85%D8%AF-%D8%AD%DB%8C%D8%AF%D8%B1%DB%8C/ 301
+/tag/%D8%A7%D9%85%DB%8C%D8%B1-%D9%85%D8%B9%D8%B2%DB%8C/ /poets/%D8%A7%D9%85%DB%8C%D8%B1-%D9%85%D8%B9%D8%B2%DB%8C-%D8%B3%D9%85%D8%B1%D9%82%D9%86%D8%AF%DB%8C/ 301
 /%D8%A8%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%DB%8C-%DA%AF%D9%84%D9%87%D8%A7%DB%8C-%D8%AA%D8%A7%D8%B2%D9%87/ /programs/golhaye-tazeh/ 301
 /%D8%A8%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%DB%8C-%DA%AF%D9%84%D9%87%D8%A7%DB%8C-%D8%B1%D9%86%DA%AF%D8%A7%D8%B1%D9%86%DA%AF/ /programs/golhaye-rangarang/ 301
 /dastgahs/* /dastgah/:splat 301
 /poets/%D8%BA%D9%84%D8%A7%D9%85%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86-%D8%B1%DB%8C%DB%8C%D8%B3/ /poets/%D8%BA%D9%84%D8%A7%D9%85%D8%B1%D8%B6%D8%A7%D8%AE%D8%A7%D9%86-%D8%B1%D8%A6%DB%8C%D8%B3/ 301
 /composers/%D8%B3%DB%8C%D8%AF%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ /composers/%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ 301
+/composers/%D8%B3%DB%8C%D8%AF-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ /composers/%D9%85%D8%AD%D9%85%D8%AF-%D9%85%DB%8C%D8%B1%D9%86%D9%82%DB%8C%D8%A8%DB%8C/ 301
 /composers/%D8%B3%DB%8C%D8%AF%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D8%AF%DB%8C%D8%B9%D8%B2%D8%A7%D8%AF%D9%87/ /composers/%D8%AC%D9%88%D8%A7%D8%AF-%D8%A8%D8%AF%DB%8C%D8%B9%D8%B2%D8%A7%D8%AF%D9%87/ 301
 /poets/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A7%D9%86-%D8%AC%D8%A7%D9%85%DB%8C/ /poets/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D8%AC%D8%A7%D9%85%DB%8C/ 301
 
@@ -344,3 +348,12 @@
 /web/ /404.html 410
 /web /404.html 410
 /poets/%D8%A7%D8%AF%DB%8C%D8%A8-%D9%86%DB%8C%D8%B4%D8%A7%D8%A8%D9%88%D8%B1%DB%8C/ /poets/%D9%85%DB%8C%D8%B1%D8%B2%D8%A7-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF-%D8%A7%D8%AF%DB%8C%D8%A8-%D9%86%DB%8C%D8%B4%D8%A7%D8%A8%D9%88%D8%B1%DB%8C/ 301
+/singers/%D9%86%D8%A7%D9%87%DB%8C%D8%AF/ /singers/%D9%86%D8%A7%D9%87%DB%8C%D8%AF-%D8%AF%D8%A7%DB%8C%DB%8C%D8%AC%D9%88%D8%A7%D8%AF/ 301
+
+# Old WordPress AMP versions of posts (/2010/09/11/<post>/amp/): drop /amp/, and
+# the post's own rule above then sends it to the program.
+/:year/:month/:day/:slug/amp/ /:year/:month/:day/:slug/ 301
+
+# The lyricists list was folded into poets (Dec 2026); lyricists are now worked out from the taraneh entries.
+/lyricists/ /poets/ 301
+/lyricists/* /poets/:splat 301

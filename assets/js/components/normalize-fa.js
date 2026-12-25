@@ -58,6 +58,21 @@ export function normalizeFa(input) {
   return normalizeWithMap(input).text;
 }
 
+// Words people add out of habit from Google («دانلود گلهای رنگارنگ شماره ۴۲۰»).
+// Search needs every word to match and programs don't contain these, so one
+// of them used to hide every result. Only words that nobody would look for in
+// the lyrics belong here: not «آهنگ», «ترانه», «شعر» or «آواز».
+const FILLER = new Set([
+  'شماره', 'برنامه', 'برنامه‌های', 'دانلود', 'صوتی', 'فایل', 'لینک', 'مستقیم', 'mp3',
+].map(normalizeFa));
+
+// The query without filler words, or as typed if nothing else is in it.
+export function dropFillerWords(query) {
+  const words = String(query ?? '').trim().split(/\s+/);
+  const kept = words.filter(w => !FILLER.has(normalizeFa(w)));
+  return (kept.length ? kept : words).join(' ');
+}
+
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -99,11 +114,16 @@ export function highlight(original, query) {
   return out;
 }
 
-// Index of the first occurrence (in the original text) of any query term,
-// or -1. Used to centre the content snippet around a match.
+// Index (in the original text) of the whole query as a phrase, or else of the
+// first occurrence of any of its terms, or -1. Used to centre the content snippet around a match.
 export function firstMatchIndex(original, query) {
   const terms = normalizeFa(query).split(/\s+/).filter(t => t.length > 1);
   const { text, map } = normalizeWithMap(original);
+  if (terms.length > 1) {
+    const letters = [...terms.join('')].filter(c => /[\p{L}\p{N}]/u.test(c));
+    const m = text.match(new RegExp(letters.join('[^\\p{L}\\p{N}]*'), 'u'));
+    if (m) return map[m.index];
+  }
   let best = -1;
   for (const term of terms) {
     const pos = text.indexOf(term);

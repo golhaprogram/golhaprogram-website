@@ -1,13 +1,14 @@
 {{- /* Meta description of an artist / dastgah page: its own `description`, else
-       one built from its programs: how many, whose, and the first few songs. */ -}}
+       one built from its programs: how many, whose, and (singers) the first few checked taranehs they sang. */ -}}
 {{- $d := .Description -}}
 {{- if not $d -}}
   {{- $by := dict "singers" "با صدای" "poets" "با شعر" "players" "با نوازندگی"
-        "composers" "با آهنگسازی" "arrangers" "با تنظیم" "lyricists" "با ترانه‌سرایی"
+        "composers" "با آهنگسازی" "arrangers" "با تنظیم"
         "conductors" "به رهبری" "announcers" "با گویندگی" "dastgah" "در دستگاه" -}}
   {{- $d = printf "%s برنامهٔ گل‌ها %s %s، با پخش و دانلود رایگان." (partial "fa-number" (len .Pages)) (index $by .Data.Plural | default "با") .Title -}}
   {{- $songs := slice -}}
-  {{- range .Pages.ByParam "program_number" }}{{ range .Params.songs }}{{ $songs = $songs | append (printf "«%s»" .) }}{{ end }}{{ end -}}
+  {{- $me := .Title -}}
+  {{- range .Pages.ByParam "program_number" }}{{ range where (.Params.taraneh | default slice) "guess" "!=" true }}{{ if in (.singers | default slice) $me }}{{ $songs = $songs | append (printf "«%s»" .title) }}{{ end }}{{ end }}{{ end -}}
   {{- if eq .Data.Plural "singers" }}{{ with first 4 $songs }}{{ $d = printf "%s ترانه‌ها: %s" $d (delimit . "، ") }}{{ end }}{{ end -}}
 {{- end -}}
 {{- return $d -}}

@@ -1,2 +1,12 @@
-شجريان: شجریان
-shajarian: شجریان
+# Other names people search for: pen names, stage names, Latin spellings.
+# Only the search box uses this: typing one of them shows a link to the
+# artist's page. The artist keeps the one name used in the programs, so
+# nothing is renamed and no address changes.
+#
+#   name exactly as in the programs: [other name, …]
+#
+# Not needed for part of a name («ابتهاج») or for spacing and Arabic letters
+# («شجريان»): search already handles those.
+هوشنگ ابتهاج: ["سایه"]
+محمدرضا شجریان: ["shajarian"]
+مولوی: ["مولانا"]

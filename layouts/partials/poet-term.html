@@ -1,0 +1,13 @@
+{{- /* The program's /poets/ term for a name as written above a poem («حافظ
+       شیرازی» → حافظ, «مولانا» → مولوی via data/tag_aliases.yaml).
+       Input: (dict "page" … "name" …). Returns a dict with LinkTitle and
+       RelPermalink, the latter empty when no term matches. */ -}}
+{{- $name := .name -}}
+{{- $entry := dict "LinkTitle" $name "RelPermalink" "" -}}
+{{- range .page.GetTerms "poets" -}}
+  {{- $names := slice .LinkTitle | append (index site.Data.tag_aliases .LinkTitle | default slice) -}}
+  {{- $match := false -}}
+  {{- range $names -}}{{- if partial "same-poet" (slice . $name) -}}{{- $match = true -}}{{- end -}}{{- end -}}
+  {{- if $match -}}{{- $entry = dict "LinkTitle" .LinkTitle "RelPermalink" .RelPermalink -}}{{- end -}}
+{{- end -}}
+{{- return $entry -}}

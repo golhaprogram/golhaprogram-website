@@ -1,14 +1,30 @@
-{{- /* What the program is known by, for lists: its songs (`songs` in the front
-       matter), else the first line of its poems. Returns dict "label" "text". */ -}}
-{{- $out := dict -}}
-{{- with .Params.songs -}}
-  {{- $q := slice }}{{ range . }}{{ $q = $q | append (printf "«%s»" .) }}{{ end -}}
-  {{- $out = dict "label" (cond (gt (len .) 1) "ترانه‌ها" "ترانه") "text" (delimit $q "، ") -}}
-{{- else -}}
-  {{- range split .RawContent "\n" -}}
+{{- /* What a program is known by, for the lists on artist pages. Input:
+       (dict "page" program "term" the artist page). Returns a list of dicts
+       "label" "text":
+       - on a singer's page, that singer's own parts from the program's
+         `taraneh` and `avaz` entries (title; first line of the ghazal),
+       - on other pages, the program's taranehs,
+       - else the first line of the program's poems.
+       Entries still marked `guess: true` are left out: they aren't facts. */ -}}
+{{- $p := .page -}}{{- $term := .term -}}
+{{- $out := slice -}}
+{{- $mine := eq $term.Data.Plural "singers" -}}
+{{- $tar := slice -}}{{- $av := slice -}}
+{{- range where ($p.Params.taraneh | default slice) "guess" "!=" true -}}
+  {{- if or (not $mine) (in (.singers | default slice) $term.Title) -}}{{- $tar = $tar | append (printf "«%s»" .title) -}}{{- end -}}
+{{- end -}}
+{{- if $mine -}}
+  {{- range where ($p.Params.avaz | default slice) "guess" "!=" true -}}
+    {{- if in (.singers | default slice) $term.Title -}}{{- $av = $av | append (printf "«%s»" (index .beyt 0)) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $tar -}}{{- $out = $out | append (dict "label" (cond (gt (len .) 1) "ترانه‌ها" "ترانه") "text" (delimit . "، ")) -}}{{- end -}}
+{{- with $av -}}{{- $out = $out | append (dict "label" "آواز" "text" (delimit . "، ")) -}}{{- end -}}
+{{- if not $out -}}
+  {{- range split $p.RawContent "\n" -}}
     {{- $line := trim . " \t\r*_" -}}
     {{- if and $line (not $out) (not (findRE `^[(\-#<\[]` $line)) -}}
-      {{- $out = dict "label" "آغاز شعر" "text" (printf "«%s»" (strings.TrimRight "،؛" $line)) -}}
+      {{- $out = slice (dict "label" "آغاز شعر" "text" (printf "«%s»" (strings.TrimRight "،؛" $line))) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

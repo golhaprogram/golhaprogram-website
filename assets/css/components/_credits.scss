@@ -71,6 +71,14 @@
   margin: 0 auto;
 }
 
+// On a poet's page: «ترانه‌ها» (songs they wrote the words for), then the rest.
+.taxonomy-group {
+  max-width: 40rem;
+  margin: 2rem auto 0.5rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
 .program-item {
   padding: 1.25rem 0;
   border-top: 1px solid var(--border-color);

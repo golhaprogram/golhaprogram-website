@@ -1,0 +1,13 @@
+{{- /* The tips (data/help.yaml) for the given places, in that order.
+       Input: a slice of `where` values, e.g. (slice "program" "all"). */ -}}
+<ul class="help-tips">
+  {{- range $where := . }}{{ range where site.Data.help.tips "where" $where }}
+  <li class="help-tip">
+    <span class="help-tip-icon">{{ partial "help-icon.html" .icon }}</span>
+    <div>
+      <strong>{{ .title }}</strong>
+      <p>{{ .text }}{{ with .examples }}{{ $last := sub (len .) 1 }}{{ range $i, $q := . }}{{ if $i }} یا{{ end }} <span class="help-quote">«<button type="button" class="help-example">{{ $q }}</button>»{{ if eq $i $last }}.{{ end }}</span>{{ end }}{{ end }}</p>
+    </div>
+  </li>
+  {{- end }}{{ end }}
+</ul>

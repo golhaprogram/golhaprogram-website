@@ -1,8 +1,8 @@
 {{/* Artist / dastgah page: all programs for one term (e.g. /singers/اکبر-گلپایگانی/).
-     Each program shows its song (or first line), a play button and the same
-     credits block as the program page itself. An optional
-     content/<role>/<name>/_index.md adds a biography, its sources and a
-     photo (see "Artist pages" in CLAUDE.md). */}}
+     Each program shows what it's known by (partials/program-song.html), a
+     play button and the same credits block as the program page itself. An
+     optional content/<role>/<name>/_index.md adds a biography, its sources
+     and a photo (see "Artist pages" in CLAUDE.md). */}}
 {{ define "main" }}
 {{- $plural := .Data.Plural -}}
 {{- $role := index (where site.Data.roles "key" $plural) 0 -}}
@@ -30,26 +30,29 @@
   </section>
   {{- end }}
 
-  <div class="taxonomy-list">
-    {{ range .Pages.ByParam "program_number" }}
-    <article class="program-item">
-      <h2><a href="{{ .RelPermalink }}">{{ partial "program-title" . }}</a></h2>
-      {{- with partial "program-song.html" . }}
-      <p class="program-song"><span>{{ .label }}:</span> {{ .text }}</p>
-      {{- end }}
-      {{- /* audio_bytes is set only once the MP3 is online. Shown by ListPlayer.js. */}}
-      {{- if .Params.audio_bytes }}
-      <button type="button" class="list-play" aria-pressed="false" hidden
-        data-src="{{ partial "audio-url.html" . }}" data-href="{{ .RelPermalink }}"
-        data-title="{{ partial "program-title" . }}" aria-label="پخش {{ partial "program-title" . }}">
-        <span class="list-play-label">پخش</span>
-      </button>
-      {{- end }}
-      {{ partial "credits.html" . }}
-    </article>
-    {{ end }}
-  </div>
-
+  {{- /* A poet's page puts the programs where they wrote the words of a
+         (checked) taraneh first, under «ترانه‌ها»; the rest after them. Not «شعرها»:
+         many of the rest are taranehs too, just not checked yet. */ -}}
+  {{- $all := .Pages.ByParam "program_number" -}}
+  {{- $songs := slice -}}{{- $rest := slice -}}
+  {{- if eq $plural "poets" -}}
+    {{- $me := .Title -}}
+    {{- range $all -}}
+      {{- if where (partialCached "taraneh-lyricists.html" . .RelPermalink).lyricists "LinkTitle" $me -}}
+        {{- $songs = $songs | append . -}}
+      {{- else -}}
+        {{- $rest = $rest | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $songs }}
+  <h2 class="taxonomy-group">ترانه‌ها</h2>
+  <div class="taxonomy-list">{{ range $songs }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
+  <h2 class="taxonomy-group">برنامه‌های دیگر</h2>
+  <div class="taxonomy-list">{{ range $rest }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
+  {{- else }}
+  <div class="taxonomy-list">{{ range $all }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
+  {{- end }}
   <div class="list-player" role="region" aria-label="پخش‌کننده" hidden>
     <a class="list-player-title" href="#"></a>
     <audio controls preload="none"></audio>

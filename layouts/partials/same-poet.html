@@ -1,0 +1,8 @@
+{{- /* «سعدی» and «سعدی شیرازی» are the same poet: one name's words are all in
+       the other's (same as same_poet() in scripts/check_content.py).
+       Input: (slice a b). */ -}}
+{{- $a := slice -}}{{- $b := slice -}}
+{{- range split (string (index . 0)) " " -}}{{- with partial "fa-letters" . -}}{{- $a = $a | append . -}}{{- end -}}{{- end -}}
+{{- range split (string (index . 1)) " " -}}{{- with partial "fa-letters" . -}}{{- $b = $b | append . -}}{{- end -}}{{- end -}}
+{{- $n := len (intersect $a $b) -}}
+{{- return (and (gt $n 0) (or (eq $n (len (uniq $a))) (eq $n (len (uniq $b))))) -}}
