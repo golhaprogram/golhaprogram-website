@@ -23,10 +23,24 @@
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 
+  // Elsewhere on the site, links change color and get an underline on hover.
   &:hover,
+  &:focus {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
   &:focus-visible {
     border-color: currentColor;
     color: var(--accent-color);
+  }
+
+  // Not on touch screens, where hover stays on after a tap.
+  @media (hover: hover) {
+    &:hover {
+      border-color: currentColor;
+      color: var(--accent-color);
+    }
   }
 
   // Something new in the help (Help.js).
@@ -152,6 +166,11 @@ ul.help-tips,
   svg {
     display: block;
   }
+}
+
+// Keeps «» on the same line as the example inside them.
+.help-quote {
+  white-space: nowrap;
 }
 
 .help-example {
