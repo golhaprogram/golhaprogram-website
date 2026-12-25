@@ -40,6 +40,9 @@
     </nav>
     <nav class="site-navigation">
       {{ partial "search.html" . }}
+      {{- /* Opens the help panel (Help.js); without JavaScript, the page /help/.
+             Beside the search box: on phones the menu has no room left. */}}
+      <a href="/help/" class="help-button" aria-label="راهنما" title="راهنما" data-version="{{ site.Data.help.version }}">؟</a>
     </nav>
   </header>
 
@@ -50,6 +53,8 @@
   <footer>
     {{ partial "footer.html" . }}
   </footer>
+
+  {{ partial "help-panel.html" . }}
 
   {{ partial "scripts.html" . }}
 
