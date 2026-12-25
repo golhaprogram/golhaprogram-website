@@ -1,0 +1,20 @@
+{{- /* The help panel: opened by the «؟» beside the search box (Help.js), closed until
+       then. Tips come from data/help.yaml, those for this kind of page first. */ -}}
+{{- $page := "other" -}}
+{{- $places := slice "all" -}}
+{{- if and (eq .Section "programs") .IsPage -}}
+  {{- $page = "program" -}}
+  {{- $places = slice "program" "all" -}}
+  {{- if partial "lyrics-vtt.html" . -}}
+    {{- $page = "timed" -}}
+    {{- $places = slice "timed" "program" "all" -}}
+  {{- end -}}
+{{- end -}}
+<dialog id="help-panel" class="help-panel" aria-labelledby="help-title" data-page="{{ $page }}">
+  <div class="help-panel-head">
+    <h2 id="help-title" tabindex="-1" autofocus>راهنما</h2>
+    <button type="button" class="help-close" aria-label="بستن">✕</button>
+  </div>
+  {{ partial "help-tips.html" $places }}
+  <a class="help-more" href="/help/">راهنمای کامل</a>
+</dialog>

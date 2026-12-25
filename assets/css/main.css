@@ -19,6 +19,7 @@
 @import 'components/_taxonomy.scss';
 @import 'components/_tag-cloud.scss';
 @import 'components/search';
+@import 'components/help';
 
 /* Layouts */
 @import "layouts/_program.scss";
