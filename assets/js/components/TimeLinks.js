@@ -70,10 +70,10 @@ export async function shareMoment(t, text, kind) {
   }
   try {
     await navigator.clipboard.writeText(url);
-    toast('پیوند کپی شد');
+    toast('لینک کپی شد');
     done('copied');
   } catch {
-    window.prompt('پیوند این لحظه:', url);
+    window.prompt('لینک این لحظه:', url);
     done('shown');
   }
 }
