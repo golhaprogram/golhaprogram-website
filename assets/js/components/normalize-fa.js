@@ -114,11 +114,16 @@ export function highlight(original, query) {
   return out;
 }
 
-// Index of the first occurrence (in the original text) of any query term,
-// or -1. Used to centre the content snippet around a match.
+// Index (in the original text) of the whole query as a phrase, or else of the
+// first occurrence of any of its terms, or -1. Used to centre the content snippet around a match.
 export function firstMatchIndex(original, query) {
   const terms = normalizeFa(query).split(/\s+/).filter(t => t.length > 1);
   const { text, map } = normalizeWithMap(original);
+  if (terms.length > 1) {
+    const letters = [...terms.join('')].filter(c => /[\p{L}\p{N}]/u.test(c));
+    const m = text.match(new RegExp(letters.join('[^\\p{L}\\p{N}]*'), 'u'));
+    if (m) return map[m.index];
+  }
   let best = -1;
   for (const term of terms) {
     const pos = text.indexOf(term);
