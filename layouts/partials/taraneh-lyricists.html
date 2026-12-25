@@ -1,11 +1,15 @@
 {{- /* Lyricists of a program, worked out from its taraneh entries (see "Who
        sang what" in CLAUDE.md): an entry's `poet`, or else the name above the
        poem that holds its title. Entries still marked `guess: true` are left
-       out, so nothing unchecked is shown as fact. Returns a list of
-       dicts with LinkTitle and RelPermalink (empty when the name has no
-       /poets/ page), shaped like taxonomy terms for credits.html. */ -}}
+       out, so nothing unchecked is shown as fact.
+       Returns (dict "lyricists" … "others" …):
+         lyricists  dicts with LinkTitle and RelPermalink (empty when the name
+                    has no /poets/ page), shaped like taxonomy terms
+         others     LinkTitles of poets who also have a poem in the program
+                    that isn't one of those taranehs (Rahi often has both),
+                    so credits.html keeps them under شاعران as well */ -}}
 {{- $p := . -}}
-{{- $out := slice -}}
+{{- $out := slice -}}{{- $others := slice -}}
 {{- $sung := where ($p.Params.taraneh | default slice) "guess" "!=" true -}}
 {{- if $sung -}}
   {{- $poems := slice -}}
@@ -20,26 +24,28 @@
       {{- $poems = $poems | append (dict "poet" (cond (eq $label "؟") "" $label) "text" (partial "fa-letters" (delimit $text ""))) -}}
     {{- end -}}
   {{- end -}}
-  {{- $seen := slice -}}
+  {{- $seen := slice -}}{{- $taranehPoems := slice -}}
   {{- range $sung -}}
     {{- $name := .poet | default "" -}}
-    {{- if not $name -}}
-      {{- $t := partial "fa-letters" .title -}}
-      {{- $found := false -}}
-      {{- range $poems -}}{{- if and (not $found) (in .text $t) -}}{{- $name = .poet -}}{{- $found = true -}}{{- end -}}{{- end -}}
+    {{- $t := partial "fa-letters" .title -}}
+    {{- $found := false -}}
+    {{- range $i, $poem := $poems -}}
+      {{- if and (not $found) (in $poem.text $t) -}}
+        {{- $found = true -}}{{- $taranehPoems = $taranehPoems | append $i -}}
+        {{- if not $name -}}{{- $name = $poem.poet -}}{{- end -}}
+      {{- end -}}
     {{- end -}}
     {{- with $name -}}
-      {{- $entry := dict "LinkTitle" . "RelPermalink" "" -}}
-      {{- range $p.GetTerms "poets" -}}
-        {{- $names := slice .LinkTitle | append (index site.Data.tag_aliases .LinkTitle | default slice) -}}
-        {{- $match := false -}}
-        {{- range $names -}}{{- if partial "same-poet" (slice . $name) -}}{{- $match = true -}}{{- end -}}{{- end -}}
-        {{- if $match -}}{{- $entry = dict "LinkTitle" .LinkTitle "RelPermalink" .RelPermalink -}}{{- end -}}
-      {{- end -}}
+      {{- $entry := partial "poet-term" (dict "page" $p "name" .) -}}
       {{- if not (in $seen $entry.LinkTitle) -}}
         {{- $seen = $seen | append $entry.LinkTitle -}}{{- $out = $out | append $entry -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
+  {{- range $i, $poem := $poems -}}
+    {{- if and $poem.poet (not (in $taranehPoems $i)) -}}
+      {{- $others = $others | append (partial "poet-term" (dict "page" $p "name" $poem.poet)).LinkTitle -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
-{{- return $out -}}
+{{- return (dict "lyricists" $out "others" ($others | uniq)) -}}

@@ -3,11 +3,12 @@
        so they always match the real URLs. */ -}}
 {{- $page := . -}}
 {{- $rows := slice -}}
-{{- $lyricists := partialCached "taraneh-lyricists.html" $page $page.RelPermalink -}}
-{{- $lyrNames := slice -}}{{- range $lyricists -}}{{- $lyrNames = $lyrNames | append .LinkTitle -}}{{- end -}}
+{{- $lyr := partialCached "taraneh-lyricists.html" $page $page.RelPermalink -}}
+{{- $lyricists := $lyr.lyricists -}}
+{{- $lyrNames := slice -}}{{- range $lyricists -}}{{- if not (in $lyr.others .LinkTitle) -}}{{- $lyrNames = $lyrNames | append .LinkTitle -}}{{- end -}}{{- end -}}
 {{- range site.Data.roles -}}
   {{- $terms := $page.GetTerms .key -}}
-  {{- /* A lyricist is shown once, under ترانه‌سرا, not again under شاعران. */ -}}
+  {{- /* A lyricist is shown again under شاعران only if they have another poem here. */ -}}
   {{- if and (eq .key "poets") $lyrNames -}}
     {{- $rest := slice -}}
     {{- range $terms -}}{{- if not (in $lyrNames .LinkTitle) -}}{{- $rest = $rest | append . -}}{{- end -}}{{- end -}}

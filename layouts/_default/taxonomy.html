@@ -20,7 +20,7 @@
   {{- if eq $plural "poets" -}}
     {{- $me := .Title -}}
     {{- range $all -}}
-      {{- if where (partialCached "taraneh-lyricists.html" . .RelPermalink) "LinkTitle" $me -}}
+      {{- if where (partialCached "taraneh-lyricists.html" . .RelPermalink).lyricists "LinkTitle" $me -}}
         {{- $songs = $songs | append . -}}
       {{- else -}}
         {{- $rest = $rest | append . -}}
