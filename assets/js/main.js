@@ -8,6 +8,7 @@ import { initializeMediaSession } from './components/MediaSession.js';
 import { initializePlayerControls } from './components/PlayerControls.js';
 import { initializeListenEvents } from './components/ListenEvents.js';
 import { initializeNotFound } from './components/NotFound.js';
+import { initializeHelp } from './components/Help.js';
 
 // Main initialization function
 document.addEventListener('DOMContentLoaded', function() {
@@ -79,6 +80,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // «همراهی با شعر»: highlight the line being sung (programs with a .vtt)
   initializeLyricsSync().catch(err => console.error('Error initializing lyrics sync:', err));
+
+  // The «؟» beside the search box: help panel
+  try {
+    initializeHelp();
+  } catch (err) {
+    console.error('Error initializing help:', err);
+  }
 
   // Initialize search
   try {

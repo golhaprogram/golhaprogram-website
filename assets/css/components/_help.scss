@@ -1,0 +1,191 @@
+/* Help: the «؟» beside the search box, its panel, and the page /help/.
+   The tips are in data/help.yaml. */
+.help-button {
+  position: relative;
+  flex: none;
+  // Level with the search box (its container has a 1rem margin), also when a
+  // search tip shows above it.
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.5rem 1rem 0;
+  border: 1px solid var(--input-border);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: var(--surface-color);
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  // Elsewhere on the site, links change color and get an underline on hover.
+  &:hover,
+  &:focus {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    border-color: currentColor;
+    color: var(--accent-color);
+  }
+
+  // Not on touch screens, where hover stays on after a tap.
+  @media (hover: hover) {
+    &:hover {
+      border-color: currentColor;
+      color: var(--accent-color);
+    }
+  }
+
+  // Something new in the help (Help.js).
+  &.has-news::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--accent-color);
+  }
+}
+
+.help-panel {
+  box-sizing: border-box;
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--input-border);
+  background: var(--surface-color);
+  color: var(--text-color);
+  direction: rtl;
+  text-align: right;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  // Phones: a sheet at the bottom.
+  width: 100%;
+  max-width: 100%;
+  max-height: 80vh;
+  max-height: 80dvh;
+  margin: auto 0 0;
+  border-width: 1px 0 0;
+  border-radius: 14px 14px 0 0;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+
+  // Wider screens: a small panel under the button (Help.js sets where).
+  @media (min-width: 600px) {
+    width: 24rem;
+    max-height: calc(100vh - var(--help-top, 7rem) - 1rem);
+    margin: var(--help-top, 7rem) auto auto var(--help-left, 1rem);
+    border-width: 1px;
+    border-radius: 10px;
+    padding-bottom: 1.25rem;
+    box-shadow: 0 8px 28px var(--shadow-color-strong);
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  &[open] {
+    animation: help-in 0.18s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes help-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.help-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h2 {
+    margin: 0;
+    text-align: right !important; // over _base.scss
+    font-size: 1.1rem;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
+
+.help-close {
+  margin-inline-end: -0.6rem;
+  padding: 0.6rem;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+ul.help-tips,
+.help-page ul.help-tips {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-tip {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+
+  p {
+    margin: 0;
+    color: var(--text-label);
+  }
+}
+
+.help-tip-icon {
+  flex: none;
+  padding-top: 0.2rem;
+  color: var(--accent-color);
+
+  svg {
+    display: block;
+  }
+}
+
+// Keeps «» on the same line as the example inside them.
+.help-quote {
+  white-space: nowrap;
+}
+
+.help-example {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-dark);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.help-more {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}

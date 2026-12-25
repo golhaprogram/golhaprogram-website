@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{- /* /help/: every tip in data/help.yaml, grouped by where it applies. */}}
+<article class="post help-page">
+  <h1>{{ .Title }}</h1>
+  <h2>در همهٔ صفحه‌ها</h2>
+  {{ partial "help-tips.html" (slice "all") }}
+  <h2>در صفحهٔ هر برنامه</h2>
+  {{ partial "help-tips.html" (slice "program") }}
+  <h2>در برنامه‌هایی که «همراهی با شعر» دارند</h2>
+  <p>این امکان تازه است و کم‌کم به برنامه‌های بیشتری افزوده می‌شود.</p>
+  {{ partial "help-tips.html" (slice "timed") }}
+</article>
+{{ end }}
