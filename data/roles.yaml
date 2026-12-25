@@ -19,11 +19,6 @@
   many: تنظیم‌کنندگان
   list: تنظیم‌کنندگان
   cloud: true
-- key: lyricists
-  one: ترانه‌سرا
-  many: ترانه‌سرایان
-  list: ترانه‌سرایان
-  cloud: false
 - key: poets
   one: شاعر
   many: شاعران

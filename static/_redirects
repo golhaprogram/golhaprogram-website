@@ -353,3 +353,7 @@
 # Old WordPress AMP versions of posts (/2010/09/11/<post>/amp/): drop /amp/, and
 # the post's own rule above then sends it to the program.
 /:year/:month/:day/:slug/amp/ /:year/:month/:day/:slug/ 301
+
+# The lyricists list was folded into poets (Dec 2026); lyricists are now worked out from the taraneh entries.
+/lyricists/ /poets/ 301
+/lyricists/* /poets/:splat 301

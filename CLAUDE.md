@@ -101,6 +101,7 @@ avaz:
 - The entries still marked `guess: true` were compared (Dec 2026) with a collector's list of Golha-ye Rangarang, https://manarefam.blogfa.com/post/146 (avaz and taraneh opening lines and singers; https://ghadimiya.rozblog.com/page/gr1 looks like a copy of it), and their singers with https://iranvocals.blogfa.com/post/582. Where they disagreed with a guess the list won, but the list has mistakes too, so `guess` stays.
 - Leave `singers` out of an entry when it isn't known who sang it. Use several names for a duet.
 - The poet is not stored: it is the name above the poem that contains the title or beyt. Add `poet:` only when that fails (the title's words aren't in the lyrics, or the poem has no name or «؟» above it).
+- The lyricist (ترانه‌سرا) is not stored either. `layouts/partials/taraneh-lyricists.html` works it out the same way (the `poet`, or the name above the poem holding the title, matched to the program's `poets`, also by the other names in `data/tag_aliases.yaml`), only for entries without `guess: true`. Program pages show it as «ترانه‌سرا» in the credits; a poet's page lists those programs first, under «ترانه‌ها». Everyone who wrote words, classical poets included (Hafez for a taraneh on his ghazal), goes in `poets`; there is no `lyricists` field (folded into `poets` in Dec 2026, `/lyricists/*` redirects to `/poets/*`).
 - `scripts/check_content.py` checks all of this: the singers must be in the program's `singers`, the beyt must be in the lyrics, and a `poet` must not contradict them.
 
 ### Content checks
