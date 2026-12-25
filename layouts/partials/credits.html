@@ -4,8 +4,15 @@
 {{- $page := . -}}
 {{- $rows := slice -}}
 {{- $lyricists := partialCached "taraneh-lyricists.html" $page $page.RelPermalink -}}
+{{- $lyrNames := slice -}}{{- range $lyricists -}}{{- $lyrNames = $lyrNames | append .LinkTitle -}}{{- end -}}
 {{- range site.Data.roles -}}
   {{- $terms := $page.GetTerms .key -}}
+  {{- /* A lyricist is shown once, under ترانه‌سرا, not again under شاعران. */ -}}
+  {{- if and (eq .key "poets") $lyrNames -}}
+    {{- $rest := slice -}}
+    {{- range $terms -}}{{- if not (in $lyrNames .LinkTitle) -}}{{- $rest = $rest | append . -}}{{- end -}}{{- end -}}
+    {{- $terms = $rest -}}
+  {{- end -}}
   {{- if $terms -}}
     {{- $rows = $rows | append (dict "role" . "terms" $terms) -}}
   {{- end -}}
