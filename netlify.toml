@@ -17,8 +17,10 @@ command = "hugo --gc --minify -e production"
 # (config/beta): noindex, and comments from comments-beta.golhaprogram.com.
 [context.branch-deploy]
 # HUGO_PARAMS_HAMAHANG_SITE: Hamahang links load lyrics.txt and .vtt from this
-# deploy itself, not from production (see [params.hamahang]).
-command = "HUGO_PARAMS_HAMAHANG_SITE=\"$DEPLOY_PRIME_URL\" hugo --gc --minify -e beta --baseURL /"
+# deploy itself, not from production. HUGO_PARAMS_HAMAHANG_BRANCH: the branch
+# being deployed ($HEAD), so Hamahang adds the .vtt to that branch and its
+# pull request instead of opening a new one (see [params.hamahang]).
+command = "HUGO_PARAMS_HAMAHANG_SITE=\"$DEPLOY_PRIME_URL\" HUGO_PARAMS_HAMAHANG_BRANCH=\"$HEAD\" hugo --gc --minify -e beta --baseURL /"
 
 [context.branch-deploy.environment]
 HUGO_ENV = "beta"
@@ -26,8 +28,10 @@ HUGO_ENV = "beta"
 # Deploy previews (PRs)
 [context.deploy-preview]
 # HUGO_PARAMS_HAMAHANG_SITE: Hamahang links load lyrics.txt and .vtt from this
-# deploy itself, not from production (see [params.hamahang]).
-command = "HUGO_PARAMS_HAMAHANG_SITE=\"$DEPLOY_PRIME_URL\" hugo --gc --minify -e beta --baseURL /"
+# deploy itself, not from production. HUGO_PARAMS_HAMAHANG_BRANCH: the branch
+# being deployed ($HEAD), so Hamahang adds the .vtt to that branch and its
+# pull request instead of opening a new one (see [params.hamahang]).
+command = "HUGO_PARAMS_HAMAHANG_SITE=\"$DEPLOY_PRIME_URL\" HUGO_PARAMS_HAMAHANG_BRANCH=\"$HEAD\" hugo --gc --minify -e beta --baseURL /"
 
 [context.deploy-preview.environment]
 HUGO_ENV = "beta"

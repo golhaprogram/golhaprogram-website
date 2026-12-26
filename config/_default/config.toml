@@ -156,7 +156,9 @@ twitter = "golhaprogram"                                                        
 # site: where Hamahang fetches lyrics.txt and existing .vtt files from. It must
 # be absolute (deploy previews are built with a relative baseURL), so previews
 # and branch deploys set it to their own URL in netlify.toml
-# (HUGO_PARAMS_HAMAHANG_SITE=$DEPLOY_PRIME_URL).
+# (HUGO_PARAMS_HAMAHANG_SITE=$DEPLOY_PRIME_URL). They also set branch (unset in
+# production) to the branch being deployed, so Hamahang adds the .vtt to that
+# branch and its pull request (HUGO_PARAMS_HAMAHANG_BRANCH=$HEAD).
 [params.hamahang]
 url = "https://golhaprogram.github.io/hamahang/"
 site = "https://golhaprogram.com"
