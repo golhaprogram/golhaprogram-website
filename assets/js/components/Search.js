@@ -288,7 +288,7 @@ export function initializeSearch() {
     }
     if (!fuse) return;
 
-    const results = rankByPhrase(fuse.search(normalizeFa(query)), query, r => phraseData[r.refIndex])
+    const results = rankByPhrase(fuse.search(normalizeFa(query)), query, phraseData)
       .slice(0, MAX_RESULTS)
       .map(r => ({ ...r, item: searchData[r.refIndex] }));
 

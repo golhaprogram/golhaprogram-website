@@ -79,8 +79,23 @@ function escapeHtml(s) {
   }[c]));
 }
 
+// From this many letters on, spaces in a query don't matter: «ازسرکوی توگیرم»
+// finds «از سر کوی تو گیرم». Not for shorter ones: with the spaces gone, the
+// end of a word and the start of the next can look like a name («خدا بی تو»
+// has «ابی» in it).
+const MIN_PHRASE_LETTERS = 8;
+const lettersOf = query => [...normalizeFa(query)].filter(c => /[\p{L}\p{N}]/u.test(c));
+export const ignoresSpaces = query => lettersOf(query).length >= MIN_PHRASE_LETTERS;
+
+// Matches the query as a phrase in normalized text, whatever the spaces and
+// punctuation between its letters.
+function phraseRegExp(query) {
+  return new RegExp(lettersOf(query).join('[^\\p{L}\\p{N}]*'), 'gu');
+}
+
 // Wraps every occurrence of any query term in <mark>, matching on the
-// normalized form but returning the original text (HTML-escaped).
+// normalized form but returning the original text (HTML-escaped). If a term
+// isn't there because of its spacing, the phrase is wrapped as a whole.
 export function highlight(original, query) {
   const src = String(original ?? '');
   const terms = normalizeFa(query).split(/\s+/).filter(t => t.length > 1);
@@ -88,17 +103,25 @@ export function highlight(original, query) {
 
   const { text, map } = normalizeWithMap(src);
   const marked = new Array(src.length).fill(false);
+  const mark = (pos, length) => {
+    const start = map[pos];
+    // Also cover characters normalization dropped right after the match
+    // (hamza above, harakat, ZWNJ + ezafe yeh), so a combining mark is never
+    // split from its letter by </mark>.
+    const next = pos + length;
+    const end = next < map.length ? map[next] - 1 : src.length - 1;
+    for (let k = start; k <= end; k++) marked[k] = true;
+  };
+  if (ignoresSpaces(query) && terms.some(t => !text.includes(t))) {
+    for (const m of text.matchAll(phraseRegExp(query))) {
+      if (m[0]) mark(m.index, m[0].length);
+    }
+  }
   for (const term of terms) {
     let from = 0;
     let pos;
     while ((pos = text.indexOf(term, from)) !== -1) {
-      const start = map[pos];
-      // Also cover characters normalization dropped right after the match
-      // (hamza above, harakat, ZWNJ + ezafe yeh), so a combining mark is never
-      // split from its letter by </mark>.
-      const next = pos + term.length;
-      const end = next < map.length ? map[next] - 1 : src.length - 1;
-      for (let k = start; k <= end; k++) marked[k] = true;
+      mark(pos, term.length);
       from = pos + term.length;
     }
   }
@@ -115,14 +138,14 @@ export function highlight(original, query) {
 }
 
 // Index (in the original text) of the whole query as a phrase, or else of the
-// first occurrence of any of its terms, or -1. Used to centre the content snippet around a match.
+// first occurrence of any of its terms, or -1. Used to
+// centre the content snippet around a match.
 export function firstMatchIndex(original, query) {
   const terms = normalizeFa(query).split(/\s+/).filter(t => t.length > 1);
   const { text, map } = normalizeWithMap(original);
-  if (terms.length > 1) {
-    const letters = [...terms.join('')].filter(c => /[\p{L}\p{N}]/u.test(c));
-    const m = text.match(new RegExp(letters.join('[^\\p{L}\\p{N}]*'), 'u'));
-    if (m) return map[m.index];
+  if (terms.length > 1 || ignoresSpaces(query)) {
+    const m = phraseRegExp(query).exec(text);
+    if (m && m[0]) return map[m.index];
   }
   let best = -1;
   for (const term of terms) {

@@ -1,7 +1,7 @@
 // Puts programs that contain the query as a phrase ahead of those that only
 // have its words somewhere. Fuse scores each word by itself, so «آتش دل»
 // listed 171 programs, and the ones with that phrase came 18th or later.
-import { normalizeFa } from './normalize-fa.js';
+import { normalizeFa, ignoresSpaces } from './normalize-fa.js';
 
 // Letters and digits only: a phrase may run over a comma or a line break, and
 // «نمی بینم» should find «نمی‌بینم».
@@ -16,18 +16,30 @@ export function phraseFields(rec) {
   return out;
 }
 
-// Stable: within each group Fuse's order is kept. A result that has the
-// phrase gets phraseKey, the field it's in. fieldsOf(result) returns its
-// phraseFields.
-export function rankByPhrase(results, query, fieldsOf) {
-  if (query.trim().split(/\s+/).length < 2) return results;
+// Programs with the whole query as a phrase first, including, for a long query,
+// ones Fuse missed because of the spacing; then the rest. Otherwise each
+// group keeps Fuse's order. fields[refIndex] is a program's phraseFields. A
+// result that has the phrase gets phraseKey, the field it's in.
+export function rankByPhrase(results, query, fields) {
   const phrase = squash(query);
+  const oneWord = query.trim().split(/\s+/).length < 2;
+  const long = ignoresSpaces(query);
+  if (oneWord && !long) return results;
+
+  const find = i => fields[i].find(f => f.text.includes(phrase))?.key;
   const first = [];
   const rest = [];
   for (const r of results) {
-    const hit = fieldsOf(r).find(f => f.text.includes(phrase));
-    if (hit) first.push({ ...r, phraseKey: hit.key });
+    const phraseKey = find(r.refIndex);
+    if (phraseKey) first.push({ ...r, phraseKey });
     else rest.push(r);
+  }
+  if (long) {
+    const known = new Set(results.map(r => r.refIndex));
+    fields.forEach((_, refIndex) => {
+      const phraseKey = known.has(refIndex) ? null : find(refIndex);
+      if (phraseKey) first.push({ refIndex, phraseKey, matches: [{ key: phraseKey }] });
+    });
   }
   return [...first, ...rest];
 }
