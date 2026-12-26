@@ -14,6 +14,11 @@
   "path" (path.Join "content" .File.Dir (printf "%s.vtt" .File.ContentBaseName))
   "title" (printf "Timed lyrics: %s %s" (replace .Params.program_type "-" " ") .Params.program_number)
 -}}
+{{- with $p.branch -}}
+  {{- /* Previews and branch deploys: add the .vtt to the branch being deployed
+     and its pull request, not a new one. */ -}}
+  {{- $args = $args | append "branch" . -}}
+{{- end -}}
 {{- with partial "lyrics-vtt.html" . -}}
   {{- $args = $args | append "vtt" (printf "%s%s" $p.site .RelPermalink) -}}
 {{- end -}}
