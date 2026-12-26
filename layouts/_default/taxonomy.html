@@ -1,5 +1,8 @@
 {{/* Artist / dastgah page: all programs for one term (e.g. /singers/اکبر-گلپایگانی/).
-     Each program shows the same credits block as the program page itself. */}}
+     Each program shows what it's known by (partials/program-song.html), a
+     play button and the same credits block as the program page itself. An
+     optional content/<role>/<name>/_index.md adds a biography, its sources
+     and a photo (see "Artist pages" in CLAUDE.md). */}}
 {{ define "main" }}
 {{- $plural := .Data.Plural -}}
 {{- $role := index (where site.Data.roles "key" $plural) 0 -}}
@@ -11,6 +14,21 @@
       {{ partial "fa-number" (len .Pages) }} برنامه
     </p>
   </header>
+
+  {{- if or .Content .Params.image }}
+  <section class="artist-bio">
+    {{- with .Params.image }}
+    <figure>
+      <img src="{{ . | relURL }}" alt="{{ $.Title }}" width="200" loading="lazy">
+      {{- with $.Params.image_credit }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+    {{ .Content }}
+    {{- with .Params.sources }}
+    <p class="artist-sources">منابع: {{ range $i, $s := . }}{{ if $i }}، {{ end }}<a href="{{ $s.url }}">{{ $s.title }}</a>{{ end }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
 
   {{- /* A poet's page puts the programs where they wrote the words of a
          (checked) taraneh first, under «ترانه‌ها»; the rest after them. Not «شعرها»:
@@ -29,11 +47,16 @@
   {{- end -}}
   {{- if $songs }}
   <h2 class="taxonomy-group">ترانه‌ها</h2>
-  <div class="taxonomy-list">{{ range $songs }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  <div class="taxonomy-list">{{ range $songs }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
   <h2 class="taxonomy-group">برنامه‌های دیگر</h2>
-  <div class="taxonomy-list">{{ range $rest }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  <div class="taxonomy-list">{{ range $rest }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
   {{- else }}
-  <div class="taxonomy-list">{{ range $all }}{{ partial "taxonomy-item.html" . }}{{ end }}</div>
+  <div class="taxonomy-list">{{ range $all }}{{ partial "taxonomy-item.html" (dict "page" . "term" $) }}{{ end }}</div>
   {{- end }}
+  <div class="list-player" role="region" aria-label="پخش‌کننده" hidden>
+    <a class="list-player-title" href="#"></a>
+    <audio controls preload="none"></audio>
+    <p class="list-player-error" role="alert" hidden>پخش نشد. دوباره امتحان کنید.</p>
+  </div>
 </div>
 {{ end }}

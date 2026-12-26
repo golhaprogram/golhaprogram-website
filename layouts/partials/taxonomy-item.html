@@ -1,4 +1,17 @@
+{{- /* One program in an artist / dastgah list. Input: (dict "page" … "term" …). */ -}}
+{{- $p := .page -}}
 <article class="program-item">
-  <h2><a href="{{ .RelPermalink }}">{{ partial "program-title" . }}</a></h2>
-  {{ partial "credits.html" . }}
+  <h2><a href="{{ $p.RelPermalink }}">{{ partial "program-title" $p }}</a></h2>
+  {{- range partial "program-song.html" . }}
+  <p class="program-song"><span>{{ .label }}:</span> {{ .text }}</p>
+  {{- end }}
+  {{- /* audio_bytes is set only once the MP3 is online. Shown by ListPlayer.js. */}}
+  {{- if $p.Params.audio_bytes }}
+  <button type="button" class="list-play" aria-pressed="false" hidden
+    data-src="{{ partial "audio-url.html" $p }}" data-href="{{ $p.RelPermalink }}"
+    data-title="{{ partial "program-title" $p }}" aria-label="پخش {{ partial "program-title" $p }}">
+    <span class="list-play-label">پخش</span>
+  </button>
+  {{- end }}
+  {{ partial "credits.html" $p }}
 </article>
