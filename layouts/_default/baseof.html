@@ -9,7 +9,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f8f9fa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#12171d" media="(prefers-color-scheme: dark)">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else if and (eq .Section "programs") .IsPage }}{{ partial "program-title" . }} | {{ .Site.Title }}{{ else }}{{ partial "term-title.html" . }} | {{ .Site.Title }}{{ end }}</title>
 
   {{ partial "csp.html" . }}
   {{ partial "debug.html" . }}
