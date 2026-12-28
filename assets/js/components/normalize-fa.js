@@ -64,11 +64,16 @@ export function normalizeFa(input) {
 // the lyrics belong here: not «آهنگ», «ترانه», «شعر» or «آواز».
 const FILLER = new Set([
   'شماره', 'برنامه', 'برنامه‌های', 'دانلود', 'صوتی', 'فایل', 'لینک', 'مستقیم', 'mp3',
+  'دستگاه',
 ].map(normalizeFa));
+
+// A number typed right after a Persian word («رنگارنگ۴۲۰») is a word of its own.
+// Not the other way round: «۲۴۱ب» is one program number.
+const NUMBER_AFTER_WORD = /([\u0621-\u064A\u066E-\u06D3])\u200c?(?=[0-9٠-٩۰-۹])/g;
 
 // The query without filler words, or as typed if nothing else is in it.
 export function dropFillerWords(query) {
-  const words = String(query ?? '').trim().split(/\s+/);
+  const words = String(query ?? '').replace(NUMBER_AFTER_WORD, '$1 ').trim().split(/\s+/);
   const kept = words.filter(w => !FILLER.has(normalizeFa(w)));
   return (kept.length ? kept : words).join(' ');
 }
