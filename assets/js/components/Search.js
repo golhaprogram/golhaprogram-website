@@ -136,6 +136,7 @@ function findArtists(terms, query) {
   const words = new Set(q.split(' ').filter(w => w.length > 1));
   const hits = [];
   for (const t of terms) {
+    if (!t.c) continue; // a series with no programs yet (see findEmptySeries)
     const alias = t.aliases.find(a => noSpace(normalizeFa(a)) === q0);
     const exact = t.norm0 === q0 || !!alias;
     if (exact || t.norm0.startsWith(q0) || t.norm.includes(' ' + q) ||
@@ -145,6 +146,20 @@ function findArtists(terms, query) {
   }
   hits.sort((a, b) => (b.exact - a.exact) || (b.t.c - a.t.c));
   return hits.slice(0, MAX_ARTISTS).map(h => h.t);
+}
+
+// A series named in the query that has no programs on the site yet, like
+// «برگ سبز ۲۷۵»: when nothing is found, the reader is told that's why.
+function findEmptySeries(terms, query) {
+  const q0 = noSpace(normalizeFa(query));
+  return terms.find(t => t.k === 'series' && !t.c && q0.includes(t.norm0));
+}
+
+function renderNoResults(series) {
+  const text = series
+    ? `هنوز برنامه‌ای از «${escapeHtml(series.n)}» در سایت نیست`
+    : 'نتیجه‌ای یافت نشد';
+  return `<div class="no-results">${text}</div>`;
 }
 
 function renderArtists(artists) {
@@ -300,7 +315,7 @@ export function initializeSearch() {
     if (results.length > 0) {
       searchResults.innerHTML = artists + results.map(r => renderResult(r, query)).join('');
     } else {
-      searchResults.innerHTML = artists + '<div class="no-results">نتیجه‌ای یافت نشد</div>';
+      searchResults.innerHTML = artists + renderNoResults(findEmptySeries(terms, query));
     }
     searchResults.style.display = 'block';
   }
