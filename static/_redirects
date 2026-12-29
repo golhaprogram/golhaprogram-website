@@ -754,6 +754,11 @@
 # the post's own rule above then sends it to the program.
 /:year/:month/:day/:slug/amp/ /:year/:month/:day/:slug/ 301
 
+# Page 2, 3... of an old WordPress tag or category (/tag/<artist>/page/2/): drop
+# /page/N/, and the tag's or category's own rule above then sends it on.
+/tag/:name/page/:num/ /tag/:name/ 301
+/category/:name/page/:num/ /category/:name/ 301
+
 # The lyricists list was folded into poets (Dec 2026); lyricists are now worked out from the taraneh entries.
 /lyricists/ /poets/ 301
 /lyricists/* /poets/:splat 301
