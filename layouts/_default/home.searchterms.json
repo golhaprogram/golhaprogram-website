@@ -7,9 +7,8 @@
 {{- with site.GetPage "/programs" -}}
   {{- range .Sections -}}
     {{- $n := len .RegularPages -}}
-    {{- if gt $n 0 -}}{{/* skip series with no programs yet */}}
-      {{- $out = $out | append (dict "n" .Title "r" "مجموعه" "u" .RelPermalink "c" $n "k" "series") -}}
-    {{- end -}}
+    {{- /* c is 0 for a series with no programs yet: search says so instead of linking it */ -}}
+    {{- $out = $out | append (dict "n" .Title "r" "مجموعه" "u" .RelPermalink "c" $n "k" "series") -}}
   {{- end -}}
 {{- end -}}
 {{- range site.Data.roles -}}
