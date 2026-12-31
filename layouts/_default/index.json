@@ -9,6 +9,7 @@
         "singers" .Params.singers
         "players" .Params.players
         "composers" .Params.composers
+        "arrangers" .Params.arrangers
         "poets" .Params.poets
         "announcers" .Params.announcers
         "content" .Plain
