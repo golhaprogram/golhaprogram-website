@@ -14,6 +14,7 @@ const SEARCH_KEYS = [
   { name: 'singers', weight: 0.7 },
   { name: 'players', weight: 0.7 },
   { name: 'composers', weight: 0.7 },
+  { name: 'arrangers', weight: 0.7 },
   { name: 'poets', weight: 0.7 },
   { name: 'announcers', weight: 0.7 },
   { name: 'dastgah', weight: 0.6 },
@@ -29,6 +30,7 @@ const FIELD_LABELS = {
   players: 'نوازنده',
   announcers: 'گوینده',
   composers: 'آهنگساز',
+  arrangers: 'تنظیم‌کننده',
   poets: 'شاعر',
   content: 'محتوا',
 };

@@ -10,7 +10,7 @@ export const squash = s => normalizeFa(s).replace(/[^\p{L}\p{N}]/gu, '');
 // One record of the index -> [{ key, text }], each text a place for a phrase.
 export function phraseFields(rec) {
   const out = [{ key: 'program_number', text: squash(`${rec.program_type ?? ''} ${rec.program_number ?? ''}`) }];
-  for (const key of ['title', 'singers', 'players', 'composers', 'poets', 'announcers', 'dastgah', 'content']) {
+  for (const key of ['title', 'singers', 'players', 'composers', 'arrangers', 'poets', 'announcers', 'dastgah', 'content']) {
     for (const v of [rec[key]].flat()) if (v) out.push({ key, text: squash(v) });
   }
   return out;
